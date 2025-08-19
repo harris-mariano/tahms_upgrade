@@ -49,7 +49,8 @@ gem 'rails-backbone' # old, not maintained
 gem 'i18n-js', '~> 3.9', '>= 3.9.2' # gem 'i18n-js', '3.0.0.rc11'
 gem 'activerecord-session_store'
 gem 'activerecord-import'
-gem 'paper_trail', '~> 10.3', '>= 10.3.1' # gem 'paper_trail'
+gem 'paper_trail', '~> 12.3' # gem 'paper_trail'
+gem 'paper_trail-association_tracking', '~> 2.3'
 gem 'rails_admin_history_rollback'
 gem 'hairtrigger', '~> 0.2.25' # gem 'hairtrigger', '0.2.17'
 
@@ -111,11 +112,11 @@ group :development, :test do
   gem 'rspec-rails', '~> 3.0'
   gem 'rspec-its', '~> 1.2.0'
   gem 'shoulda-matchers'
-  gem 'factory_girl_rails'
+  gem 'factory_bot_rails' # gem 'factory_girl_rails'
   gem 'database_cleaner'
   gem 'capybara'
   gem 'selenium-webdriver'
   gem 'rails-clean-logs'
   gem 'pry'
-  gem 'chromedriver-helper'
+  gem 'webdrivers' # gem 'chromedriver-helper'
 end
