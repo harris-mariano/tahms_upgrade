@@ -1,0 +1,11 @@
+<%= CSV.generate_line(["#{t("labels.from")}: #{params[:from]}", "#{t("labels.to")}: #{params[:to]}", "#{Branch.model_name.human}: #{Branch.where(id: params[:branch_id]).first.try(:name) || t("labels.all_model", model_name: Branch.model_name.human)}"]).html_safe -%>
+<%= CSV.generate_line([
+  "#{Game.model_name.human}: #{Game.where(id: params[:game_id]).first.try(:name) || t("labels.all_model", model_name: Game.model_name.human)}",
+  "#{Company.model_name.human}: #{Company.where(id: params[:company_id]).first.try(:name) || t("labels.all_model", model_name: Company.model_name.human)}",
+  "#{I18n.t('labels.sort_by')}: #{t("labels.#{params[:sort]}")}"
+]).html_safe -%>
+
+<%= CSV.generate_line(["#", User.model_name.human, I18n.t('labels.total_work_time'), I18n.t('labels.total_average_time'), I18n.t('labels.total_count')].map(&:titleize)).html_safe -%>
+<% @items.each_with_index do |item, index| %>
+  <%= CSV.generate_line([(index + 1), (item[:user_name] || ""), (duration_string(item[:total_work_time].to_i)), duration_string(item[:average_work_time].to_i), item[:total_count]]).html_safe -%>
+<% end -%>

@@ -1,0 +1,245 @@
+<%= javascript_include_tag "https://www.google.com/jsapi" %>
+
+<%= form_tag(rails_admin.user_today_status_path, method: :get, class: "form-horizontal", id: "user-today-status-filter-form") do -%>
+<div class="well">
+  <div class="row hidden-form-contents form-filter-contents">
+    <%= hidden_field_tag :submitted, 1 %>
+
+    <div class="col-md-12 date-collect">
+      <div class="col-md-6">
+        <%= render partial: 'from_to_selector' %>
+      </div>
+
+      <div class="col-md-6">
+        <%= render partial: 'filter_branch', locals: { include_blank: I18n.t("labels.all_model", model_name: Branch.model_name.human), branches: Branch.all.map{|branch| [branch.name, branch.id]} } %>
+      </div>
+    </div>
+    <br />
+    <hr />
+    <br />
+    <div class="col-md-12">
+      <div class="col-md-6">
+        <div class="col-md-12">
+          <div class="form-group">
+            <label class="col-sm-4 control-label"><%= I18n.t("labels.chart") %>:</label>
+            <div class="col-sm-8">
+              <div class="switch-field">
+                <%= radio_button_tag :chart_type, Admin::Fields::TodayStatus::BAR_GRAPH, (params[:chart_type].blank? ? true : params[:chart_type] == Admin::Fields::TodayStatus::BAR_GRAPH) %>
+                <label for="chart_type_<%= Admin::Fields::TodayStatus::BAR_GRAPH %>" data-toggle="tooltip" data-placement="top" title="<%= I18n.t('labels.bar_chart') %>">
+                  <i class="fa fa-bar-chart"></i> <span class="text"><%= I18n.t('labels.bar_chart') %></span>
+                </label>
+
+                <%= radio_button_tag :chart_type, Admin::Fields::TodayStatus::PIE_GRAPH, params[:chart_type] == Admin::Fields::TodayStatus::PIE_GRAPH %>
+                <label for="chart_type_<%= Admin::Fields::TodayStatus::PIE_GRAPH %>" data-toggle="tooltip" data-placement="top" title="<%= I18n.t('labels.pie_chart') %>">
+                  <i class="fa fa-pie-chart"></i> <span class="text"><%= I18n.t('labels.pie_chart') %></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12">
+          <div class="form-group">
+            <%= label_tag :scope, I18n.t("labels.scope"), class: "col-sm-4 control-label" %>
+            <div class="col-sm-8">
+              <div class="switch-field">
+                <%= radio_button_tag :scope, Admin::Fields::TodayStatus::TEAM_SCOPE, params[:chart_type].blank? ? true : params[:scope] == Admin::Fields::TodayStatus::TEAM_SCOPE %>
+                <label for="scope_<%= Admin::Fields::TodayStatus::TEAM_SCOPE %>" data-toggle="tooltip" data-placement="top" title="<%= UserTeam.model_name.human %>">
+                  <i class="fa fa-users"></i> <span class="text"><%= UserTeam.model_name.human %></span>
+                </label>
+
+                <%= radio_button_tag :scope, Admin::Fields::TodayStatus::USER_SCOPE, params[:scope] == Admin::Fields::TodayStatus::USER_SCOPE %>
+                <label for="scope_<%= Admin::Fields::TodayStatus::USER_SCOPE %>" data-toggle="tooltip" data-placement="top" title="<%= User.model_name.human %>">
+                  <i class="fa fa-user"></i> <span class="text"><%= User.model_name.human %></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12">
+          <div class="form-group">
+            <%= label_tag :show_no_data, I18n.t("labels.show_users_no_data"), class: "col-sm-6 control-label" %>
+            <div class="col-sm-6">
+              <div class="switch-field">
+                <%= radio_button_tag :show_no_data, RadioScope::YES, params[:show_no_data] == RadioScope::YES.to_s %>
+                <label for="show_no_data_<%= RadioScope::YES %>" data-toggle="tooltip" data-placement="top" title="<%= I18n.t('labels.yes_label') %>">
+                  <i class="fa fa-thumbs-o-up"></i> <span class="text"><%= I18n.t('labels.yes_label') %></span>
+                </label>
+
+                <%= radio_button_tag :show_no_data, RadioScope::NO, params[:chart_type].blank? ? true : params[:show_no_data] == RadioScope::NO.to_s %>
+                <label for="show_no_data_<%= RadioScope::NO %>" data-toggle="tooltip" data-placement="top" title="<%= I18n.t('labels.no_label') %>">
+                  <i class="fa fa-thumbs-o-down"></i> <span class="text"><%= I18n.t('labels.no_label') %></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 hidable" data-value="<%= Admin::Fields::TodayStatus::TEAM_SCOPE %>">
+        <div class="form-group">
+          <% user_teams = @teams.map{|team| [team.name, team.id]} -%>
+          <%= label_tag :user_team_id, "#{UserTeam.model_name.human}:", class: "col-sm-3 control-label" %>
+          <div class="col-sm-9 select-two-with-controls">
+            <%= select_tag :user_team_id, options_for_select(user_teams, params[:user_team_id] || 0), class: "form-control select-two-item", multiple: true, data: {placeholder: I18n.t("labels.select_model", model_name: UserTeam.model_name.human)} %>
+            <div class="text-right select-two-controls">
+              <small class='counter-box text-muted'><%= I18n.t('messages.nothing_selected') %></small>
+              <span class="btn-group btn-group-sm" role="group">
+                <button type="button" class="select-two-button btn btn-default" data-function="all"><i class="icon-plus"></i> <%= I18n.t('actions.select_all') %></button>
+                <button type="button" class="select-two-button btn btn-default" data-function="none"><i class="icon-remove"></i> <%= I18n.t('actions.select_none') %></button>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 hidable" data-value="<%= Admin::Fields::TodayStatus::USER_SCOPE %>">
+        <div class="form-group">
+          <% users = @users.map{|user| [user.name, user.id]} -%>
+          <%= label_tag :user_id, "#{User.model_name.human}:", class: "col-sm-3 control-label" %>
+          <div class="col-sm-9 select-two-with-controls">
+            <%= select_tag :user_id, options_for_select(users, params[:user_id] || 0), class: "form-control select-two-item", multiple: true, data: {placeholder: I18n.t("labels.select_model", model_name: User.model_name.human)} %>
+            <div class="text-right select-two-controls">
+              <small class='counter-box text-muted'><%= I18n.t('messages.nothing_selected') %></small>
+              <span class="btn-group btn-group-sm" role="group">
+                <button type="button" class="select-two-button btn btn-default" data-function="all"><i class="icon-plus"></i> <%= I18n.t('actions.select_all') %></button>
+                <button type="button" class="select-two-button btn btn-default" data-function="none"><i class="icon-remove"></i> <%= I18n.t('actions.select_none') %></button>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr/>
+    <div class="action-buttons">
+      <div class="text-center">
+        <button class="btn btn-primary" type="submit"><i class="icon-white icon-refresh"></i><%= I18n.t('actions.refresh') %></button>
+        <%= link_to "<i class='icon-remove'></i>#{I18n.t('actions.clear')}".html_safe, rails_admin.user_today_status_path(clear: "true"), {method: :get, class: "btn btn-default"} %>
+      </div>
+    </div>
+  </div>
+</div>
+<% end %>
+<% if @errors.empty? %>
+<div class="search-target-indicator">
+  <div class="alert alert-info alert-dismissible" role="alert">
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+    <%
+    date_string = if params[:clear]
+      t("labels.for_date", date: "<b>#{Date.today.strftime(t('admin.misc.filter_date_format_strftime'))}</b>").html_safe
+    elsif params[:from] == params[:to]
+      t("labels.for_date", date: "<b>#{params[:from]}</b>").html_safe
+    else
+      t("labels.from_first_to_next", first: "<b>#{params[:from]}</b>", next: "<b>#{params[:to]}</b>").html_safe
+    end
+    names_array = @objects.values.map{|value| value[:name]}
+    %>
+
+    <%= t("messages.viewing_status_of_item", item: names_array.collect{|name| "<b>#{name}</b>"}.to_sentence).html_safe %> <%= date_string %>.
+  </div>
+</div>
+<div class="load-error-indicator" style="display: none;">
+  <div class="alert alert-warning alert-dismissible" role="alert">
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+    <i class="fa fa-wifi"></i> <%= t("messages.problem_loading_graphs") %>
+  </div>
+</div>
+
+<div class="chart-list">
+  <% if @objects.blank? %>
+  <div class='list-group'>
+    <div class='list-group-item'>
+      <div class = 'row'>
+        <div class="col-xs-4 col-xs-offset-4">
+          <div class="alert alert-warning" role="alert" style="margin-bottom: 0px;">
+            <%= t("messages.no_data_for_range").html_safe %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <% else %>
+  <% @objects.each do |key, value| %>
+  <% @pie_chart_two_column = params[:chart_type] == Admin::Fields::TodayStatus::PIE_GRAPH %>
+  <div class = 'list-group <%= @pie_chart_two_column ? "col-sm-6" : "" %>'>
+    <% if value[:no_data] %>
+    <div class="list-group-item">Team</div>
+    <div class = 'list-group-item'>
+      <div class = 'row'>
+        <div class="<%= @pie_chart_two_column ? "col-xs-8 col-xs-offset-2" : "col-xs-4 col-xs-offset-4" %>">
+          <div class="alert alert-warning" role="alert" style="margin-bottom: 0px;">
+            <%= t("messages.no_data_for_item_on_range", item: "<b>#{value[:name]}</b>").html_safe %>
+          </div>
+        </div>
+      </div>
+    </div>
+    <% else %>
+    <div class="list-group-item list-group-item-info"><%= "#{(@team_scope.present? ? UserTeam : User).model_name.human} - #{value[:name]}" %></div>
+    <div class = 'list-group-item'>
+      <div class = 'row'>
+        <% value_point_label, graph_data = format_data(value) %>
+        <% height = params[:chart_type] == Admin::Fields::TodayStatus::PIE_GRAPH ? "height: 275px;" : "height: 130px;" %>
+        <%= content_tag :div, id: "status-chart-#{key}", class: "chart-div", data: { point: value_point_label, values: graph_data, value: value.except(:name) }, style: height do %>
+        <div class="loading-graph center-block text-center" style="width: 300px;">
+          <i class="fa fa-spinner fa-spin"></i> <%= t("messages.loading_graph") %>
+        </div>
+        <% end %>
+      </div>
+    </div>
+
+    <% if @team_scope.present? %>
+    <div class = 'list-group-item list-group-item-info'><%= User.model_name.human(count: 0)%></div>
+    <% if value[:users].blank? %>
+    <div class = 'list-group-item'>
+      <div class = 'row'>
+        <div class="col-xs-4 col-xs-offset-4">
+          <div class="alert alert-warning" role="alert" style="margin-bottom: 0px;">
+            <%= t("messages.no_data_for_item_on_range", item: "<b>#{user_value[:name]}</b>").html_safe %>
+          </div>
+        </div>
+      </div>
+    </div>
+    <% else %>
+    <% value[:users].each do |user_key, user_value| %>
+    <% if user_value[:no_data] %>
+    <div class = 'list-group-item'>
+      <div class = 'row'>
+        <div class="<%= @pie_chart_two_column ? "col-xs-8 col-xs-offset-2" : "col-xs-4 col-xs-offset-4" %>">
+          <div class="alert alert-warning" role="alert" style="margin-bottom: 0px;">
+            <%= t("messages.no_data_for_item_on_range", item: "<b>#{user_value[:name]}</b>").html_safe %>
+          </div>
+        </div>
+      </div>
+    </div>
+    <% else %>
+    <div class='list-group-item'>
+      <div class = 'row'>
+        <% user_value_point_label, user_graph_data = format_data(user_value) %>
+        <% height = params[:chart_type] == Admin::Fields::TodayStatus::PIE_GRAPH ? "height: 275px; font-size: 1em;" : "height: 150px; font-size: 1em;" %>
+        <%= content_tag :div, id: "user-status-chart-#{user_key}", class: "chart-div", data: { point: user_value_point_label, values: user_graph_data, value: user_value }, style: height do %>
+        <div class="loading-graph center-block text-center" style="width: 200px;">
+          <i class="fa fa-spinner fa-spin"></i> <%= t("messages.loading_graph") %>
+        </div>
+        <% end %>
+      </div>
+    </div>
+    <% end %>
+    <% end %>
+    <% end %>
+    <% end %>
+    <% end %>
+  </div>
+  <% end %>
+  <% end %>
+</div>
+<%= render partial: 'user_today_status_graphs'%>
+<% else #not empty%>
+<% @errors.each do |error| %>
+<div class="alert alert-warning" role="alert">
+  <%= error %>
+</div>
+<% end %>
+<% end %>
+
+<%= render partial: 'user_today_status_users'%>
+<%= render partial: 'date_script'%>

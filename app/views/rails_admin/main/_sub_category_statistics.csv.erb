@@ -1,0 +1,7 @@
+<%= CSV.generate_line(["#{t("labels.from")}: #{params[:from]}", "#{t("labels.to")}: #{params[:to]}", "#{Branch.model_name.human}: #{Branch.where(id: params[:branch_id]).first.try(:name) || t("labels.all_model", model_name: Branch.model_name.human)}"]).html_safe -%>
+<%= CSV.generate_line(["#{Game.model_name.human}: #{Game.where(id: params[:game_id]).map(&:name).join(',') || t("labels.all_model", model_name: Game.model_name.human)}"]).html_safe -%>
+
+<%= CSV.generate_line(Admin::Fields::DEFAULT_STATISTICS_FIELDS.map{|field| (t("labels.#{field}")).titleize }).html_safe -%>
+<% @objects.each do |item| -%>
+<%= CSV.generate_line([item[:key], duration_string(item[:summary_time] || 0), duration_string((item[:average_time] || 0).to_i), (item[:count] || 0)]).html_safe -%>
+<% end -%>

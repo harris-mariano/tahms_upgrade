@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+  <title><%= I18n.t('project_title') %></title>
+  <meta charset='utf-8' />
+  <%= wicked_pdf_stylesheet_link_tag "pdf" -%>
+  <%= wicked_pdf_stylesheet_link_tag "jquery.jqplot.min" -%>
+  <%= wicked_pdf_stylesheet_link_tag "bootstrap_and_overrides" -%>
+  <%= wicked_pdf_javascript_include_tag "http://code.jquery.com/jquery-1.10.0.min.js" %>
+  <%= wicked_pdf_javascript_include_tag "http://code.jquery.com/ui/1.10.3/jquery-ui.min" %>
+  <%= wicked_pdf_javascript_include_tag "jqplot/jquery.jqplot.min.js" %>
+  <%= wicked_pdf_javascript_include_tag "jqplot/jqplot.pointLabels.min" %>
+  <%= wicked_pdf_javascript_include_tag "jqplot/jqplot.barRenderer.min" %>
+  <%= wicked_pdf_javascript_include_tag "jqplot/jqplot.canvasAxisLabelRenderer.min" %>
+  <%= wicked_pdf_javascript_include_tag "jqplot/jqplot.canvasAxisTickRenderer.min" %>
+  <%= wicked_pdf_javascript_include_tag "jqplot/jqplot.canvasTextRenderer.min" %>
+  <%= wicked_pdf_javascript_include_tag "jqplot/jqplot.categoryAxisRenderer" %>
+  <%= wicked_pdf_javascript_include_tag "jqplot/jqplot.dateAxisRenderer.min" %>
+  <%= wicked_pdf_javascript_include_tag "jqplot/jqplot.enhancedLegendRenderer.min" %>
+  <%= wicked_pdf_javascript_include_tag "jqplot/jqplot.highlighter.min" %>
+  <%= wicked_pdf_javascript_include_tag "rails_admin/custom/customer_cost_graph_pdf" %>
+</head>
+
+<body>
+  <div class="container">
+    <%= yield %>
+  </div>
+</body>
+</html>

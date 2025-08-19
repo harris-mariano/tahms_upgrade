@@ -1,0 +1,39 @@
+<% objects.each do |object| %>
+<tr id="user_<%= object.id %>" class="<%= object.user_work_logs_forced_end ? "forced-end" : "" %>">
+  <td class="col-md-2"><%= object.name %></td>
+  <td class="col-md-2"><%= (object.user_team) %></td>
+  <td class="col-md-4 current-task" id="task-log-<%= object.user_task_logs_id %>">
+    <% if (object.user_task_logs_task_start.present? && object.user_task_logs_task_end.blank?) %>
+    <div class="col-md-10 no-padding">
+      <div class="ellipsis-overflow"><small><%= object.sub_categories_name %> <%= ": #{object.games_name}" unless object.games_name.blank? %></small></div>
+      <div class="ellipsis-overflow"><small><%= I18n.t("labels.from")%> <%= "#{object.user_task_logs_task_start.in_time_zone.strftime("%m/%d/%y %I:%M %P")} <i class='icon-time'></i> #{time_duration(object.user_task_logs_task_start.in_time_zone, Time.current)}".html_safe %></small></div>
+    </div>
+    <% if can_edit?(:current_work_status) %>
+    <div class="col-md-2 no-padding text-center">
+      <%= button_tag "<i class='icon-off text-danger'></i>".html_safe, class: "btn btn-xs btn-warning modaled-button", title: I18n.t('actions.end_task'), data: { purpose: Admin::FormPurpose::TASK_END_CHECK, id: object.user_task_logs_id, toggle: "tooltip", placement: "left" } %>
+    </div>
+    <% end %>
+    <% end %>
+  </td>
+  <td class="col-md-4 current-work" id="work-log-<%= object.user_work_logs_id %>">
+    <% if (object.user_work_logs_work_start.present? && object.user_work_logs_work_end.blank?) %>
+    <div class="col-sm-6 current-work-information">
+      <div><small><%= "#{object.user_work_logs_work_start.in_time_zone.strftime("%m/%d/%y %I:%M %P")}" %></small></div>
+      <div><small><%= "<i class='icon-time'></i> #{time_duration(object.user_work_logs_work_start.in_time_zone, Time.current)}".html_safe %></small></div>
+    </div>
+    <% if can_edit?(:current_work_status) %>
+    <div class="col-sm-6 current-work-information">
+      <%= button_tag "<i class='icon-white icon-off'></i> #{I18n.t('actions.end_work')}".html_safe, class: "btn btn-sm btn-danger modaled-button", disabled: (object.user_task_logs_task_start.present? && object.user_task_logs_task_end.blank?),data: { purpose: Admin::FormPurpose::WORK_END_CHECK, id: object.user_work_logs_id } %>
+    </div>
+    <% end %>
+    <% end %>
+    <div class="col-sm-12 no-current-work <%= 'hidden' if (object.user_work_logs_work_start.present? && object.user_work_logs_work_end.blank?) %>">
+      <small><i><%= I18n.t("labels.no_current_work") %></i></small>
+      <% if object.user_work_logs_forced_end %>
+      <br/>
+      <small><i><%= link_to I18n.t("labels.forced_end"), rails_admin.show_path(model_name: "user_work_log", id: object.user_work_logs_forced_end_id) %></i></small>
+      <% end %>
+    </div>
+  </td>
+</tr>
+<% end %>

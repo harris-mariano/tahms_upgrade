@@ -1,0 +1,28 @@
+<div class="jumbotron">
+  <div class="jumbotron-photo">
+    <div class="filler">
+      <h1><i class="fa fa-cogs" aria-hidden="true"></i> <%= I18n.t("labels.wiki") %></h1>
+    </div>
+  </div>
+  <div class="jumbotron-contents form-horizontal">
+    <div class="col-xs-12 setting-section">
+      <h2><i class="fa fa-keyboard-o" aria-hidden="true"></i> <%= I18n.t("labels.shortcut_keys") %></h2>
+      <table class="table table-hover table-striped table-bordered">
+        <thead>
+          <tr>
+            <th class="col-sm-3 text-right"><%= I18n.t("labels.purpose") %></th>
+            <th class="col-sm-9"><%= I18n.t("labels.hotkey") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% hotkey_list.each do |item| %>
+          <tr>
+            <th class="text-right"><%= item[:label] %></th>
+            <td><%= hotkey_combination(item[:data]) %></td>
+          </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

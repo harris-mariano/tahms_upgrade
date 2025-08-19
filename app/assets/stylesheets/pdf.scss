@@ -1,0 +1,12 @@
+#customer-cost-chart-area {
+  min-height: 500px;
+  width: 650px;
+  position: relative;
+  margin-top: 50px;
+}
+
+.nobreak { page-break-inside: avoid; }
+
+tr {
+    page-break-inside: avoid;
+}

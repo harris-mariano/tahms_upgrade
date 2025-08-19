@@ -1,0 +1,27 @@
+var target_td = $('<%= "td[data-year=#{@human_cost.year}][data-month=#{Date::MONTHNAMES.index @human_cost.month}][data-branch=#{@human_cost.branch_id}]"%>');
+
+<% if @human_cost.errors.empty? %>
+target_td.find(".cost-container-span").show().text(<%= @human_cost.cost %>);
+target_td.find(".cost-container-input").hide().val(<%= @human_cost.cost %>);
+target_td.attr("id", '<%= "human-cost-#{@human_cost.id}" %>');
+target_td.find("input[name='human_cost[id]']").val(<%= @human_cost.id %>);
+
+<% else %>
+if($("#errorModal").length == 0){
+  $(document.body).append("<%= escape_javascript(render partial: 'shared/error_modals') %>");
+  $('#errorModal').modal();
+
+  $('#errorModal').on('hidden.bs.modal', function () {
+    $(".modal-body #error-message").empty();
+    target_td.find(".cost-container-input").focus();
+  })
+} else {
+  $('#errorModal').modal("show");
+}
+
+var message = $(".modal-body #error-message");
+
+<% @human_cost.errors.full_messages.each do |error| %>
+  message.append("<%= error %><br />");
+<% end %>
+<% end %>

@@ -1,0 +1,69 @@
+<div class="row">
+  <% if @items.empty? %>
+  <div class="alert alert-warning" role="alert">
+    <%= I18n.t('messages.no_items_found') %>
+  </div>
+  <% else %>
+  <div class="panel panel-success">
+    <div class="panel-heading">
+      <h3><%= get_human_cost_scope_title(params[:scope]) %></h3>
+      <hr />
+      <div class="row">
+        <div class="col-md-12">
+          <div class="col-md-6">
+            <small><%= "#{t("labels.from")}: #{params[:from]}" %></small> <small><%= "#{t("labels.to")}: #{params[:to]}" %></small>
+          </div>
+          <div class="col-md-6">
+            <%= "#{I18n.t("labels.scope")}: #{I18n.t('labels.human_cost_scopes.' + params[:scope])}" %>
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <div class="col-md-6">
+            <%= "#{Branch.model_name.human}: #{Branch.where(id: params[:branch_id]).first.try(:name) || t("labels.all_model", model_name: Branch.model_name.human)}" %>
+          </div>
+          <div class="col-md-6">
+            <%= "#{UserTeam.model_name.human}: #{UserTeam.where(id: params[:team_id]).first.try(:name) || t("labels.all_model", model_name: UserTeam.model_name.human)}" %>
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <div class="col-md-6">
+            <%= "#{Game.model_name.human}: #{Game.where(id: params[:game_id]).map(&:name).join(',') || t("labels.all_model", model_name: Game.model_name.human)}" %>
+          </div>
+          <div class="col-md-6">
+            <%= "#{SubCategory.model_name.human}: #{SubCategory.where(id: params[:action_id]).map(&:name).join(',') || t("labels.all_model", model_name: UserTeam.model_name.human)}" %>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div id="customer-cost-chart-area">
+      </div>
+      <% if @scope == SubCategory %>
+      <div class='subcategory_pdf_data' data-action-names='<%= raw @items.map{|item| item[:item_name] }.to_json %>' data-total-cost='<%= raw @items.map{|item| item[:total_cost] }.to_json %>' ></div>
+      <% else %>
+      <div class='non_subcategory_pdf_data' data-line='<%= raw @items.map{|item| [item[:item_name], item[:item_cost]] }.to_json %>' data-bar='<%= raw @items.map{|item| [item[:item_name], item[:total_cost]] }.to_json %>' ></div>
+      <% end %>
+    </div>
+    <table class="table table-bordered" id="chart-table">
+      <thead>
+        <tr>
+          <% @fields.keys.each do |header| %>
+          <th class="text-center"><%= I18n.t("labels.customer_cost_graph.#{header}") %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% @items.each do |item| %>
+        <tr>
+          <% @fields.keys.each do |key| %>
+          <td><%= format_chart_text_value key, item[key.to_sym] %></td>
+          <% end %>
+        </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <% end %>
+</div>

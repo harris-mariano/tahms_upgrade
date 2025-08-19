@@ -1,0 +1,12 @@
+%ul.nav.navbar-nav.navbar-right.root_links
+  %li{class: "dashboard_root_link"}= link_to "Admin", '/admin'
+  - if main_app_root_path = (main_app.root_path rescue false)
+    %li= link_to t('admin.home.name'), main_app_root_path
+  - if _current_user
+    - if _current_user.is_permanent?
+      - link_label = content_tag(:span, (SystemNotification.unread.count.zero? ? '' : SystemNotification.unread.count), class: "badge badge-important #{ 'hidden' if SystemNotification.unread.count.zero? }")
+      %li#system-notification-menu= link_to (link_label || '') + "Notifications", index_path(model_name: :system_notification)
+    - if logout_path.present?
+      %li= link_to content_tag('span', t('admin.misc.log_out'), class: 'label label-danger'), logout_path, method: logout_method
+    - if _current_user.respond_to?(:email) && _current_user.email.present?
+      %li= image_tag "#{(request.ssl? ? 'https://secure' : 'http://www')}.gravatar.com/avatar/#{Digest::MD5.hexdigest _current_user.email}?s=30", style: 'padding-top:5px'

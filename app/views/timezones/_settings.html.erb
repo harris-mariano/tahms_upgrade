@@ -1,0 +1,17 @@
+<div id="timezone-settings" class="col-sm-12 setting-section" data-path="<%= timezones_path %>" data-original="<%= current_user.timezone || Timezone::DEFAULT.name %>">
+  <h2><i class="fa fa-clock-o loading-icon" data-icon='fa-clock-o' data-load='fa-spinner fa-pulse'></i> <%= I18n.t("labels.time_zone_settings")%> <i class="fa result-icon" data-done='fa-check' data-fail='fa-times'></i></h2>
+  <div class="col-sm-6 settings-section-content">
+    <div class="form-group">
+      <label for="timezone_philippines" class="pull-left control-label text-right switch-field-outside-label"><span class="text"><%= Timezone::SELECTED_TIMEZONE['philippines'].name %></span></label>
+      <div class="switch-field pull-left">
+        <% Timezone::SELECTED_TIMEZONE.each do |key, timezone| %>
+          <%= radio_button_tag :timezone, key, current_user.timezone.blank? ? timezone == Timezone::DEFAULT : current_user.timezone == key %>
+          <label for="<%= "timezone_#{key}" %>" data-toggle="tooltip" data-placement="top" title="<%= timezone.name %>">
+            <i class="fa fa-<%= "#{Timezone::ICONS[key]} #{Timezone::COLOR[key]}" %>"></i> <span class="text"><%= timezone.name %></span>
+          </label>
+        <% end %>
+      </div>
+      <label for="timezone_japan" class="pull-left control-label text-left switch-field-outside-label text-left"><span class="text"><%= Timezone::SELECTED_TIMEZONE['japan'].name %></span></label>
+    </div>
+  </div>
+</div>

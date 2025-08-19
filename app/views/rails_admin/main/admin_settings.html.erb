@@ -1,0 +1,27 @@
+<div class="panel panel-default">
+  <%= form_tag(rails_admin.admin_settings_path, method: :post, class: "form-inline") do -%>
+  <div class="panel-body">
+    <div class="row">
+      <label class="col-sm-2"><%= Setting.human_attribute_name :auto_end_time %></label>
+      <div class="col-sm-10">
+        <div class="form-group">
+          <%= number_field_tag 'auto_end_hours', Setting.get_auto_end_hours, {class: "form-control #{'disabled' unless can_edit?(:admin_settings) }", min: "0", max: "12", placeholder: "HH", style: "width: 80px;", disabled: !can_edit?(:admin_settings) } %>
+        </div>
+        :
+        <div class="form-group">
+          <%= number_field_tag 'auto_end_minutes', Setting.get_auto_end_minutes, {class: "form-control #{'disabled' unless can_edit?(:admin_settings) }", min: "0", max: "59", placeholder: "MM", style: "width: 80px;", disabled: !can_edit?(:admin_settings)} %> (HH:MM)
+        </div>
+        <span class="help-block"><%= I18n.t("messages.auto_end_time_notice")%></span>
+      </div>
+    </div>
+
+    <% if can_edit?(:admin_settings) %>
+    <div class="row">
+      <div class="col-sm-10 col-sm-offset-2">
+        <button type="submit" class="btn btn-primary"><i class="icon-white icon-ok"></i> <%= t("admin.form.save") %></button>
+      </div>
+    </div>
+    <% end %>
+  </div>
+  <% end %>
+</div>

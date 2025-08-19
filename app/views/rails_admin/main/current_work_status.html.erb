@@ -1,0 +1,160 @@
+<div class="well">
+  <%= form_tag(rails_admin.current_work_status_path, method: :get, class: "form-horizontal", id: "current-work-filter") do -%>
+  <div class="row hidden-form-contents form-filter-contents">
+    <%= hidden_field_tag :submitted, 1 %>
+
+    <div class="col-md-12 date-collect">
+      <div class="col-md-6">
+        <%= render partial: 'filter_branch', locals: { branches: Branch.all.map{|branch| [branch.name, branch.id]} } %>
+      </div>
+      <div class="col-md-6">
+        <%= render partial: 'filter_team', locals: { user_teams: UserTeam.all.map{|team| [team.name, team.id]} } %>
+      </div>
+    </div>
+
+  </div>
+  <hr/>
+  <div class=".col-md-12">
+    <p class="text-center">
+      <button class="btn btn-primary" type="submit"><i class="icon-white icon-refresh"></i><%= t("actions.refresh") %></button>
+      <%= link_to "<i class='icon-remove'></i>#{t("actions.clear")}".html_safe, rails_admin.current_work_status_path(clear: "true"), {method: :get, class: "btn btn-default"} %>
+    </p>
+  </div>
+  <% end%>
+</div>
+
+<div id="error-stuffs"></div>
+
+<table class="table table-condensed table-hover" id="current-work-status-result-table">
+  <thead>
+    <tr>
+      <th><%= User.human_attribute_name :name %></th>
+      <th><%= UserTeam.model_name.human %></th>
+      <th><i class='icon-tasks'></i> <%= I18n.t('labels.current_task')%></th>
+      <th><i class='icon-briefcase'></i> <%= I18n.t('labels.current_work')%></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <%= render partial: 'current_work_status_list', locals: { objects: @result[:objects] } %>
+  </tbody>
+</table>
+
+
+<%
+datepicker = {
+  dateFormat: I18n.t("admin.misc.filter_date_format", default: I18n.t("admin.misc.filter_date_format", locale: :en)),
+  dayNames: RailsAdmin::Config::Fields::Types::Datetime.day_names,
+  dayNamesMin: RailsAdmin::Config::Fields::Types::Datetime.abbr_day_names,
+  dayNamesShort: RailsAdmin::Config::Fields::Types::Datetime.abbr_day_names,
+  firstDay: 1,
+  monthNames: RailsAdmin::Config::Fields::Types::Datetime.month_names,
+  monthNamesShort: RailsAdmin::Config::Fields::Types::Datetime.abbr_month_names,
+  value: Time.current.strftime("%Y-%m-%d")
+}
+
+timepicker = {
+  amPmText: ["", ""],
+  hourText: I18n.t("datetime.prompts.hour"),
+  minuteText: I18n.t("datetime.prompts.minute"),
+  showPeriod: false,
+  value: Time.current.strftime("%H:%M")
+}
+%>
+<div class="modal fade" id="action-modal" tabindex="-1" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title" id="action-modal-title"><%= I18n.t('labels.wait').titleize %>!</h4>
+      </div>
+      <form action="<%= rails_admin.current_work_status_path %>" class="form-horizontal", id="action-modal-form">
+        <div class="validation-errors"></div>
+        <div class="modal-body loading-body">
+          <div>
+            <div class="sk-folding-cube">
+              <div class="sk-cube1 sk-cube"></div>
+              <div class="sk-cube2 sk-cube"></div>
+              <div class="sk-cube4 sk-cube"></div>
+              <div class="sk-cube3 sk-cube"></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-body modal-content-form">
+          <div class="prompt-message">
+            <div class="user-task-log">
+              <p><%= t('messages.end_task_prompt') %></p>
+            </div>
+            <div class="user-work-log">
+              <p><%= t('messages.end_work_prompt') %></p>
+            </div>
+          </div>
+          <div class="form-content">
+            <div class="user-work-log">
+              <div class="page-header">
+                <h4><%= UserTaskLog.model_name.human %> <small><%= I18n.t('labels.attributes')%></small></h4>
+              </div>
+
+              <div class="form-group">
+                <%= label_tag UserWorkLog.human_attribute_name(:work_end), nil, class: "col-sm-3 control-label" %>
+                <div class="col-sm-9 controls controlled-input">
+                  <div class="form-inline">
+                    <%= text_field_tag :work_end, Time.current, data: {datetimepicker: true, showDate: false, options: { datepicker: datepicker, timepicker: timepicker } } %>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="user-task-log">
+              <div class="page-header">
+                <h4><%= UserTaskLog.model_name.human %></h4>
+              </div>
+
+              <div class="form-group">
+                <%= label_tag UserTaskLog.human_attribute_name(:task_end), nil, class: "col-sm-3 control-label" %>
+                <div class="col-sm-9 controls controlled-input">
+                  <div class="form-inline">
+                    <%= text_field_tag :task_end, Time.current, data: {datetimepicker: true, showDate: false, options: { datepicker: datepicker, timepicker: timepicker } } %>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <%= label_tag UserTaskLog.human_attribute_name(:action), nil, class: "col-sm-3 control-label" %>
+                <div class="col-sm-9">
+                  <% action_order = Setting.sub_category_order ? "field(id, #{Setting.sub_category_order})" : "" %>
+                  <% action_list  = SubCategory.all.order("#{action_order}").map{|i| {text: i.name, id: i.id, main_category_id: i.main_category_id}}.group_by{|x| x[:main_category_id]} %>
+                  <%= text_field_tag :action_id, nil, class: "select simple-select", data: { items: action_list, placeholder: t("labels.select_model", model_name: SubCategory.model_name.human) } %>
+                </div>
+              </div>
+
+              <div class="form-group with-main-category-only">
+                <%= label_tag UserTaskLog.human_attribute_name(:count), nil, class: "col-sm-3 control-label" %>
+                <div class="col-sm-9">
+                  <%= number_field_tag :count, 1, :min => 1, :class=>"form-control" %>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <%= label_tag UserTaskLog.human_attribute_name(:comment), nil, class: "col-sm-3 control-label" %>
+                <div class="col-sm-9">
+                  <%= text_area_tag :comment, nil, class: "form-control" %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer modal-content-form">
+          <div class="prompt-message">
+            <button type="button" class="btn btn-default" data-dismiss="modal"><%= I18n.t('actions.close') %></button>
+            <button type="button" class="btn btn-danger yes-control"><%= I18n.t('labels.yes_label') %></button>
+          </div>
+          <div class="form-content">
+            <button type="button" class="btn btn-default" data-dismiss="modal"><%= I18n.t('actions.close') %></button>
+            <button type="submit button" class="btn btn-danger submit-control" id="submit-changes"><%= I18n.t('admin.form.confirmation') %></button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

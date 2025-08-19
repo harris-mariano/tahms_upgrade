@@ -1,0 +1,263 @@
+en:
+  admin:
+    history_rollback:
+      cancel:         "Cancel"
+      confirm:        "Confirm"
+      table_headers:
+        rollback:     "Rollback"
+        field:        "Field"
+        changes:      "Changes"
+
+    page_types:
+      model_pages:    "Record Pages"
+      admin_pages:    "Admin Pages"
+      front_pages:    "Front Pages"
+
+    permission_modal:
+      permissions:     "権限"
+      users:           "ユーザー"
+
+    legends:
+      hidden: "Hidden"
+      read: "Read"
+      edit: "Edit"
+      all_branch: "All Branch"
+      own_branch: "Own Branch"
+
+    js:
+      true: True
+      false: False
+      is_present: Is present
+      is_blank: Is blank
+      date: Date ...
+      between_and_: Between ... and ...
+      today: Today
+      yesterday: Yesterday
+      this_week: This week
+      last_week: Last week
+      number: Number ...
+      contains: Contains
+      is_exactly: Is exactly
+      starts_with: Starts with
+      ends_with: Ends with
+    loading: "Loading..."
+    home:
+      name: "Home"
+    pagination:
+      previous: "&laquo; Prev"
+      next: "Next &raquo;"
+      truncate: "…"
+    misc:
+      filter_date_format: "mm/dd/yy" # a combination of 'dd', 'mm' and 'yy' with any delimiter. No other interpolation will be done!
+      filter_date_format_strftime: "%m/%d/%Y"
+      search: "Search"
+      filter: "Filter"
+      refresh: "Refresh"
+      show_all: "Show all"
+      add_filter: "Add filter"
+      bulk_menu_title: "Selected items"
+      remove: "Remove"
+      add_new: "Add new"
+      chosen: "Chosen %{name}"
+      chose_all: "Choose all"
+      clear_all: "Clear all"
+      up: "Up"
+      down: "Down"
+      navigation: "Navigation"
+      navigation_static_label: "Links"
+      log_out: "Log out"
+      ago: "ago"
+    flash:
+      successful: "%{name} successfully %{action}"
+      error: "%{name} failed to be %{action}"
+      error_delete_user_group: "User Group with members cannot be deleted"
+      noaction: "No actions were taken"
+      model_not_found: "Record '%{model}' could not be found"
+      object_not_found: "%{model} with id '%{id}' could not be found"
+    table_headers:
+      model_name: "Record name"
+      last_used: "Last used"
+      records: "Records"
+      username: "User"
+      changes: "Changes"
+      created_at: "Date/Time"
+      item: "Item"
+      message: "Message"
+      updated_by: "Updated By"
+
+    messages:
+      an_error_occured: "An error occured!"
+      required_no_change: "Required. Can't be changed after creation."
+
+    custom_actions: &custom_actions
+      accomplishment_graph:
+        title:      "Accomplishment Graph"
+        menu:       "Accomplishment Graph"
+        breadcrumb: "Accomplishment Graph"
+      accomplishment_statistics:
+        title:      "Accomplishments"
+        menu:       "Accomplishments"
+        breadcrumb: "Accomplishments"
+      admin_settings:
+        title:      "Settings"
+        menu:       "Settings"
+        breadcrumb: "Settings"
+      branch_time_graph:
+        title:      "Total Result"
+        menu:       "Total Result"
+        breadcrumb: "Total Result"
+      checker_statistics:
+        title:      "Checker Statistics"
+        menu:       "Checker Statistics"
+        breadcrumb: "Checker Statistics"
+      current_work_status:
+        title:      "Work Status"
+        menu:       "Work Status"
+        breadcrumb: "Work Status"
+      customer_cost_graph:
+        title:      "Cost"
+        menu:       "Cost"
+        breadcrumb: "Cost"
+      dashboard:
+        title:      "Site Administration"
+        menu:       "Dashboard"
+        breadcrumb: "Dashboard"
+      game_statistics:
+        title:      "Game Statistics"
+        menu:       "Game Statistics"
+        breadcrumb: "Game Statistics"
+      human_cost_matrix:
+        title:      "Matrix View"
+        menu:       "matrix view"
+        breadcrumb: "matrix"
+      permission_settings:
+        title:      "Permissions"
+        menu:       "Permissions"
+        breadcrumb: "Permissions"
+      set_order:
+        title:      "Rearrange Order"
+        menu:       "Rearrange Order"
+        breadcrumb: "Rearrange Order"
+      site_manual:
+        title:      "Manuals"
+        menu:       "manuals"
+        breadcrumb: "manuals"
+      sub_category_statistics:
+        title:      "Action Statistics"
+        menu:       "Action Statistics"
+        breadcrumb: "Action Statistics"
+      user_ranks:
+        title:      "User Ranks"
+        menu:       "User Ranks"
+        breadcrumb: "User Ranks"
+      user_today_status:
+        title:      "User Today Status"
+        menu:       "User Today Status"
+        breadcrumb: "User Today Status"
+      work_logs_ratio:
+        title:      "Work Logs Ratio"
+        menu:       "Work Logs Ratio"
+        breadcrumb: "Work Logs Ratio"
+      work_log_tsv:
+        title:      "Work Log TSV"
+        menu:       "Work Log TSV"
+        breadcrumb: "Work Log TSV"
+        company_id: "Company ID"
+        company_name: "Company Name"
+        duration: "Duration(Seconds)"
+        employee_name: "Employee Name"
+        game_id: "Game ID"
+        year_month: "Year Month"
+      work_statistics:
+        title:      "Work Statistics"
+        menu:       "Work Statistics"
+        breadcrumb: "Work Statistics"
+
+    actions:
+      <<: *custom_actions
+      index:
+        title: "List of %{model_label_plural}"
+        menu: "List"
+        breadcrumb: "%{model_label_plural}"
+      show:
+        title: "Details for %{model_label} '%{object_label}'"
+        menu: "Show"
+        breadcrumb: "%{object_label}"
+      show_in_app:
+        menu: "Show in app"
+      new:
+        title: "New %{model_label}"
+        menu: "Add new"
+        breadcrumb: "New"
+        link: "Add a new %{model_label}"
+        done: "created"
+      edit:
+        title: "Edit %{model_label} '%{object_label}'"
+        menu: "Edit"
+        breadcrumb: "Edit"
+        link: "Edit this %{model_label}"
+        done: "updated"
+        optional_comments: "Optional. - Comment can be edited"
+      delete:
+        title: "Delete %{model_label} '%{object_label}'"
+        menu: "Delete"
+        breadcrumb: "Delete"
+        link: "Delete '%{object_label}'"
+        done: "deleted"
+      bulk_delete:
+        title: "Delete %{model_label_plural}"
+        menu: "Multiple delete"
+        breadcrumb: "Multiple delete"
+        bulk_link: "Delete selected %{model_label_plural}"
+      export:
+        title: "Export %{model_label_plural}"
+        menu: "Export"
+        breadcrumb: "Export"
+        link: "Export found %{model_label_plural}"
+        bulk_link: "Export selected %{model_label_plural}"
+        done: "exported"
+      history_index:
+        title: "History for %{model_label_plural}"
+        menu: "History"
+        breadcrumb: "History"
+      history_show:
+        title: "History for %{model_label} '%{object_label}'"
+        menu: "History"
+        breadcrumb: "History"
+    form:
+      cancel: "Cancel"
+      basic_info: "Basic info"
+      required: "Required"
+      optional: "Optional"
+      one_char: "character"
+      char_length_up_to: "length up to"
+      char_length_of: "length of"
+      save: "Save"
+      save_and_add_another: "Save and add another"
+      save_and_edit: "Save and edit"
+      all_of_the_following_related_items_will_be_deleted: "? The following related items may be deleted or orphaned:"
+      are_you_sure_you_want_to_delete_the_object: "Are you sure you want to delete this %{model_name}"
+      confirmation: "Yes, I'm sure"
+      bulk_delete: "The following objects will be deleted, which may delete or orphan some of their related dependencies:"
+      new_model: "%{name} (new)"
+    export:
+      confirmation: "Export to %{name}"
+      select: "Select fields to export"
+      select_all_fields: "Select All Fields"
+      select_date: "Select Date Range"
+      fields_from: "Fields from %{name}"
+      fields_from_associated: "Fields from associated %{name}"
+      display: "Display %{name}: %{type}"
+      options_for: "Options for %{name}"
+      empty_value_for_associated_objects: "<empty>"
+      click_to_reverse_selection: 'Click to reverse selection'
+      csv:
+        header_for_root_methods: "%{name}" # 'model' is available
+        header_for_association_methods: "%{name} [%{association}]"
+        encoding_to: "Encode to"
+        encoding_to_help: "Choose output encoding. Leave empty to let current input encoding untouched: (%{name})"
+        skip_header: "No header"
+        skip_header_help: "Do not output a header (no fields description)"
+        default_col_sep: ","
+        col_sep: "Column separator"
+        col_sep_help: "Leave blank for default ('%{value}')" # value is default_col_sep

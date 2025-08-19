@@ -1,0 +1,27 @@
+<%= form_tag(rails_admin.work_statistics_path, method: :post, class: "form-inline") do -%>
+<div class="well">
+  <div>
+    <%= render partial: 'from_to_selector' %>
+    <div class="pull-right">
+      <% main_options = MainCategory.all.map{|category| [category.name, category.id]} + [["All", 0]] -%>
+      <% sub_options = (params[:category_id] && params[:category_id].to_s != "0" ? @categories_list[params[:category_id].to_i] : @categories_list.values.flatten(1) ) + [["All", 0]] -%>
+      <%= label_tag :category_id %>
+      <%= select_tag :category_id, options_for_select(main_options, [params[:category_id] || 0]), class: "form-control", data: { selected: params[:category_id] || 0} %>
+      <%= label_tag :action_id %>
+      <%= select_tag :action_id, options_for_select(sub_options, [params[:action_id] || 0]), class: "form-control", data: { selected: params[:action_id] || 0} %>
+    </div>
+  </div>
+  <hr/>
+  <div class=".col-md-12">
+    <p class="text-center">
+      <button class="btn btn-primary" type="submit"><i class="icon-white icon-refresh"></i>Refresh</button>
+      <%= link_to 'Clear', rails_admin.work_statistics_path, class: "btn btn-default icon-remove" %>
+      <%= link_to "Export", rails_admin.work_statistics_path(format: "csv"), class: "btn btn-default icon-download" %>
+    </p>
+  </div>
+</div>
+<% end -%>
+
+<%= render partial: 'statistics'%>
+<%= render partial: 'date_script'%>
+<%= render partial: 'work_statistics_categories'%>

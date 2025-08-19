@@ -1,0 +1,119 @@
+<br/>
+<%= form_tag(rails_admin.user_ranks_path, method: :get, class: "form-horizontal dual-filter-export-form") do -%>
+  <div class="well">
+    <div class="row" id="user_ranks_filters">
+      <%= hidden_field_tag :submitted, 1 %>
+      <div class="col-md-12">
+        <div class="col-md-6">
+          <%= render partial: 'from_to_selector' %>
+          <br />
+        </div>
+        <div class="col-md-6">
+          <%= render partial: 'filter_branch', locals: { include_blank: I18n.t("labels.all_model", model_name: Branch.model_name.human), branches: Branch.all.map{|branch| [branch.name, branch.id]} } %>
+        </div>
+      </div>
+      <br/>
+      <div class="col-md-12">
+        <div class="col-md-6">
+          <div class="form-group">
+            <% games = Game.all.map{|game| [game.name, game.id]} -%>
+            <%= label_tag :game_id, "#{Game.model_name.human}:", class: "col-sm-3 control-label text-right" %>
+            <div class="col-sm-9">
+              <%= select_tag :game_id, options_for_select(games, params[:game_id] || 0), class: "form-control select-two-item", :include_blank => I18n.t("labels.select_model", model_name: Game.model_name.human), data: {allow_clear: true} %>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group">
+            <% actions = SubCategory.joins(:main_category).where(main_categories: {en_name: DefaultProperties::MainCategories::WORK}).map{|action| [action.name, action.id]} -%>
+            <%= label_tag :action_id, "#{SubCategory.model_name.human}:", class: "col-sm-3 control-label text-right" %>
+            <div class="col-sm-9">
+              <%= select_tag :action_id, options_for_select(actions, params[:action_id] || 0), class: "form-control select-two-item", :include_blank => I18n.t("labels.select_model", model_name: SubCategory.model_name.human), data: {allow_clear: true} %>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12">
+        <div class="col-md-6">
+          <div class="form-group">
+            <% sortings = Admin::Sort::UserRank::ALL_SORTS.map{|sorting| [t("labels.#{sorting}"), sorting]} -%>
+            <%= label_tag :sort, "#{I18n.t('labels.sort_by')}:", class: "col-sm-3 control-label text-right" %>
+            <div class="col-sm-9">
+              <%= select_tag :sort, options_for_select(sortings, params[:sort] || Admin::Sort::UserRank::TOTAL_WORK_TIME), class: "form-control select-two-item", :include_blank => false %>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <%= label_tag :show_no_data, I18n.t("labels.show_users_no_data"), class: "col-sm-6 control-label" %>
+              <div class="col-sm-6">
+                <div class="switch-field">
+                  <%= radio_button_tag :show_no_data, RadioScope::YES, params[:show_no_data] == RadioScope::YES.to_s %>
+                  <label for="show_no_data_<%= RadioScope::YES %>" data-toggle="tooltip" data-placement="top" title="<%= I18n.t('labels.yes_label') %>">
+                    <i class="fa fa-thumbs-o-up"></i> <span class="text"><%= I18n.t('labels.yes_label') %></span>
+                  </label>
+                  <%= radio_button_tag :show_no_data, RadioScope::NO, params[:show_no_data] == 0 ? true : params[:show_no_data] == RadioScope::NO.to_s %>
+                  <label for="show_no_data_<%= RadioScope::NO %>" data-toggle="tooltip" data-placement="top" title="<%= I18n.t('labels.no_label') %>">
+                    <i class="fa fa-thumbs-o-down"></i> <span class="text"><%= I18n.t('labels.no_label') %></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group">
+            <%= render partial: 'filter_team', locals: { user_teams: UserTeam.all.map{|team| [team.name, team.id]} } %>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br/>
+    <div class="row">
+      <p class="text-center">
+        <button class="btn btn-primary" type="submit" data-method="URL" data-url="<%= rails_admin.user_ranks_path %>">
+          <i class="icon-white icon-refresh"></i> <%= t("actions.refresh") %>
+        </button>
+        <%= link_to "<i class='icon-remove'></i> #{I18n.t('actions.clear')}".html_safe, rails_admin.user_ranks_path(clear: "true"), {method: :get, class: "btn btn-default"} %>
+        <button class="btn btn-warning" type="submit" data-method="URL" data-url="<%= rails_admin.user_ranks_path(format: "csv") %>">
+          <i class="icon-white icon-download"></i> <%= t("actions.export") %>
+        </button>
+      </p>
+    </div>
+  </div>
+<% end %>
+
+
+<% if @errors.empty? %>
+<div class="table-responsive">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th><%= User.model_name.human %></th>
+        <% {Admin::Sort::UserRank::TOTAL_WORK_TIME => I18n.t('labels.total_work_time'), Admin::Sort::UserRank::AVERAGE_WORK_TIME => I18n.t('labels.total_average_time_user_rank'), Admin::Sort::UserRank::TOTAL_COUNT => I18n.t('labels.total_count')}.each do |key, value| %>
+        <%= create_sortable_thead(value, key) %>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% @items.each_with_index do |item, index| %>
+      <tr>
+        <th><%= (index + 1) %></th>
+        <td><%= link_to((item[:user_name] || ""), rails_admin.show_path(model_name: User.name.underscore, id: (item[:user_id] || 0)))%></td>
+        <td><%= duration_string item[:total_work_time].to_i %></td>
+        <td><%= duration_string item[:average_work_time].to_i %></td>
+        <td><%= item[:total_count] %></td>
+      </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<% else %>
+  <% @errors.each do |error| %>
+  <div class="alert alert-warning" role="alert">
+    <%= error %>
+  </div>
+  <% end %>
+<% end %>
+
+<%= render partial: 'date_script'%>

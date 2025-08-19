@@ -1,0 +1,34 @@
+<div class="col-sm-12 setting-section">
+  <h2><i class="fa fa-exclamation-triangle"></i> <%= I18n.t("labels.permission_settings")%></h2>
+  <div class="col-sm-12 settings-section-content">
+    <% if @permissions.blank? %>
+    <p><%= I18n.t("labels.no_permissions")%></p>
+    <% else %>
+    <% cat_trans = { Permission::MODEL_CATEGORY => 'model_pages', Permission::ADMIN_CATEGORY => 'admin_pages', Permission::FRONT_CATEGORY => 'front_pages' }%>
+    <% @permissions.group_by(&:category).each do |category, permissions| %>
+    <div class='col-sm-4'>
+      <div class="list-group">
+        <div class='white-text list-group-item list-group-item-<%= permission_color_for(:category, category) %>'>
+          <%= I18n.t("admin.page_types.#{cat_trans[category]}") %>
+        </div>
+
+        <% permissions.each do |permission| %>
+        <% if link_path = permission_link(permission) %>
+         <%= link_to link_path, class: 'list-group-item', target: '_blank' do %>
+         <%= permission_name(permission) %>
+         <span class='pull-right'><%= permission_description_icon(permission) %></span>
+         <% end # link %>
+        <% else %>
+        <%= content_tag :div, class: 'list-group-item' do %>
+        <%= permission_name(permission) %>
+        <span class='pull-right'><%= permission_description_icon(permission) %></span>
+        <% end %>
+        <% end %>
+
+        <% end %>
+      </div>
+    </div>
+    <% end %>
+    <% end %>
+  </div>
+</div>

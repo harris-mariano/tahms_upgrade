@@ -1,0 +1,68 @@
+<div class="panel panel-default scrollable-content">
+  <!-- Default panel contents -->
+  <div class="panel-heading">
+    <%= form_tag(rails_admin.human_cost_matrix_path(model_name: HumanCost.name.underscore), method: :get, class: "form-horizontal") do -%>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="col-md-6">
+          <div class="input-group month input-daterange">
+            <%= label_tag :from, "From:", class: "input-group-addon" %>
+            <%= text_field_tag(:from, params[:from], class: "prevent-input form-control", autocomplete: :off) %>
+            <%= label_tag :to, "To:", class: "input-group-addon" %>
+            <%= text_field_tag(:to, params[:to], class: "prevent-input form-control", autocomplete: :off) %>
+          </div>
+        </div>
+        <div class="col-md-6 text-right">
+          <button class="btn btn-primary" type="submit"><i class="icon-white icon-refresh"></i>Search</button>
+        </div>
+      </div>
+    </div>
+    <% end %>
+  </div>
+  <div class="fill-and-scroll-child">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th rowspan="2">
+          </th>
+          <% @date_map.keys.sort.each do |key| %>
+          <th class="text-center" colspan="<%= @date_map[key].length %>"><%= key %></th>
+          <% end %>
+        </tr>
+        <tr>
+          <% @date_map.keys.sort.each do |key| %>
+          <% @date_map[key].sort.each do |month| %>
+          <th data-month="<%= month %>" data-year="<%= key %>"><%= I18n.t("date.month_names")[month] %></th>
+          <% end %>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% @branches.each do |branch| %>
+        <tr>
+          <th class='limited' data-branch="<%= branch.id%>"><%= link_to branch.name, show_path(model_name: :branch, id: branch.id) %></th>
+          <% @date_map.keys.sort.each do |key| %>
+          <% @date_map[key].sort.each do |month| %>
+          <% target = @human_costs[branch.id][key][Date::MONTHNAMES[month]].last rescue HumanCost.new(year: key, month: Date::MONTHNAMES[month], branch_id: branch.id) %>
+          <td class="human-cost-item" id="human-cost-<%= target.id %>" data-branch="<%= branch.id%>" data-month="<%= month %>" data-year="<%= key %>">
+            <%= form_for target, remote: true, url: rails_admin.human_cost_matrix_path(model_name: HumanCost.name.underscore), method: :post, html: {class: "cost-matrix-form"} do |f| %>
+            <%= f.hidden_field :id %>
+            <% if target.new_record? %>
+            <%= f.hidden_field :month %>
+            <%= f.hidden_field :year %>
+            <%= f.hidden_field :branch_id %>
+            <% end %>
+            <label class="yen-label">&#165;</label>
+            <label class="cost-container-span"> <%= target.cost || "0" %></label>
+            <%= f.text_field :cost, class: "cost-container-input hundred-percent" %>
+            <% end %>
+          </td>
+          <% end %>
+          <% end %>
+        </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%= render partial: 'human_cost_matrix' %>

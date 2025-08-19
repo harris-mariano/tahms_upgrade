@@ -1,0 +1,9 @@
+$("#task_history_logs").html("<%= escape_javascript(render(:partial => "task_history")) %>");
+$('.pagination a').on("click", function() {
+	$('#loading_msg').html('Page is loading...');
+	$.getScript(this.href);
+	return false;
+});
+$('.best_in_place').best_in_place();
+$('.has-tooltip').tooltip();
+$('#errorModal').modal('hide');

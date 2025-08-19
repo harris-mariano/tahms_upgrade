@@ -1,0 +1,55 @@
+<script>
+var checkBetweenFilters = function(e){
+  var result = true;
+
+  $(".filter.form-search").each(function(){
+    var target = $(this);
+    var betweens = target.find(".additional-fieldset.between:visible");
+
+    target.find(".error-message-between").remove();
+
+    if(betweens.length > 0){
+      var upper_value = parseInt(betweens.first().val());
+      var lower_value = parseInt(betweens.last().val());
+
+      if(upper_value > lower_value){
+        betweens.first().parent().append("&nbsp;<p class='text-error text-danger error-message-between'>First number cant be grater than next number</p>");
+
+        result = result && false;
+      } else if(isNaN(upper_value) || isNaN(lower_value)){
+        betweens.first().parent().append("&nbsp;<p class='text-error text-danger error-message-between'>invalid values</p>");
+        result = result && false;
+      }
+    }
+  });
+
+  if(result == false){
+    e.preventDefault();
+    return false;
+  }
+}
+
+var ensureBetweenFiltersAreNumbers = function(e){
+  if ($.inArray(e.keyCode, [46, 8, 9, 27, 13, 110, 190]) !== -1 || (e.keyCode == 65 && ( e.ctrlKey === true || e.metaKey === true ) ) ||  (e.keyCode >= 35 && e.keyCode <= 40)) {
+    return;
+  }
+
+  if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
+    e.preventDefault();
+  }
+}
+
+MutationObserver = window.MutationObserver || window.WebKitMutationObserver;
+
+var filterObserver = new MutationObserver(function(mutations, observer) {
+  $("input[type=integer]").keydown(ensureBetweenFiltersAreNumbers);
+  $(".filter-form").submit(checkBetweenFilters);
+});
+
+// define what element should be observed by the observer
+// and what types of mutations trigger the callback
+filterObserver.observe(document, {
+  subtree: true,
+  attributes: true
+});
+</script>

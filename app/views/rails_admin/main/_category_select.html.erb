@@ -1,0 +1,1 @@
+<%= form.select :category_id, MainCategory.pluck("#{I18n.locale}_name".to_sym, :id), {}, class: "form-control auto-width select-two-item select-trigger", data: { triggered: "user_task_log_action_id"} %>

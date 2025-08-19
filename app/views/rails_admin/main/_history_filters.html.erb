@@ -1,0 +1,105 @@
+<div class="well">
+  <% if @filters.include? "category_id" %>
+  <div class="col-md-12">
+    <div class="col-md-6">
+      <div class="form-group">
+        <% categories = @main_categories.map{|category| [category.name, category.id]} -%>
+        <%= label_tag :category_id, "#{MainCategory.model_name.human}:", class: "col-sm-3 control-label text-right" %>
+        <div class="col-sm-9">
+          <%= select_tag :category_id, options_for_select(categories, params[:category_id] || 0), class: "form-control select-two-item", :include_blank => I18n.t("labels.select_model", model_name: MainCategory.model_name.human), data: {allow_clear: true} %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <% end %>
+
+  <% if @filters.include? "game_id" %>
+  <div class="col-md-12">
+    <div class="col-md-6">
+      <div class="form-group">
+        <% games = @games.map{|game| [game.name, game.id]} -%>
+        <%= label_tag :game_id, "#{Game.model_name.human}:", class: "col-sm-3 control-label text-right" %>
+        <div class="col-sm-9">
+          <%= select_tag :game_id, options_for_select(games, params[:game_id] || 0), class: "form-control select-two-item", :include_blank => I18n.t("labels.select_model", model_name: Game.model_name.human), data: {allow_clear: true} %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <% end %>
+
+  <% if @filters.include? "action_id" %>
+  <div class="col-md-12">
+    <div class="col-md-6">
+      <div class="form-group">
+        <% actions = @sub_categories.map{|action| [action.name, action.id]} -%>
+        <%= label_tag :action_id, "#{SubCategory.model_name.human}:", class: "col-sm-3 control-label text-right" %>
+        <div class="col-sm-9">
+          <%= select_tag :action_id, options_for_select(actions, params[:action_id] || 0), class: "form-control select-two-item", :include_blank => I18n.t("labels.select_model", model_name: SubCategory.model_name.human), data: {allow_clear: true} %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <% end %>
+
+  <% if @filters.include? "count" %>
+  <div class="col-md-12">
+    <div class="col-md-6">
+      <div class="form-group">
+        <%= label_tag :count, "#{UserTaskLog.human_attribute_name(:count)}:", class: "col-sm-3 control-label text-right" %>
+        <div class="col-sm-9">
+          <%= number_field_tag :count, params[:count].presence, class: "form-control" %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <% end %>
+
+  <% if @filters.include? "comment" %>
+  <div class="col-md-12">
+    <div class="col-md-6">
+      <div class="form-group">
+        <%= label_tag :comment, "#{UserTaskLog.human_attribute_name(:comment)}:", class: "col-sm-3 control-label text-right" %>
+        <div class="col-sm-9">
+          <%= text_field_tag :comment, params[:comment].presence, class: "form-control" %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <% end %>
+
+  <% if @filters.include? "user_id" %>
+  <div class="col-md-12">
+    <div class="col-md-6">
+      <div class="form-group">
+        <% users = @users.map{|user| [user.name, user.id]} -%>
+        <%= label_tag :user_id, "#{User.model_name.human}:", class: "col-sm-3 control-label text-right" %>
+        <div class="col-sm-9">
+          <%= select_tag :user_id, options_for_select(users, params[:user_id] || 0), class: "form-control select-two-item", :include_blank => I18n.t("labels.select_model", model_name: User.model_name.human), data: {allow_clear: true, selected_item: params[:user_id]} %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <% end %>
+
+  <div class="col-md-12">
+    <div class="col-md-6">
+      <div class="form-group">
+        <% users = @users.map{|user| [user.name, user.id]} + [Admin::CRON_USER_NAME] -%>
+        <%= label_tag :updated_by_id, t('admin.table_headers.updated_by'), class: "col-sm-3 control-label text-right" %>
+        <div class="col-sm-9">
+          <%= select_tag :updated_by_id, options_for_select(users, params[:updated_by_id] || 0), class: "form-control select-two-item", :include_blank => I18n.t("labels.select_model", model_name: User.model_name.human), data: {allow_clear: true, selected_item: params[:updated_by_id]} %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <br/>
+  <div class="input-group">
+    <div class="col-md-6">
+      <%= button_tag type: "submit", data: {disable_with: "<i class='icon-white icon-refresh'></i> ".html_safe + t("admin.misc.refresh")}, class: "btn btn-primary" do %>
+        <i class="icon-white icon-refresh"></i>
+        <%= t("admin.misc.refresh") %>
+      <% end %>
+    </div>
+  </div>
+</div>

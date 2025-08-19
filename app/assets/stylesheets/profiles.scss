@@ -1,0 +1,41 @@
+// Place all the styles related to the profile controller here.
+// They will automatically be included in application.css.
+// You can use Sass (SCSS) here: http://sass-lang.com/
+.filler {
+  display: inline-block;
+  width: 100%;
+  padding: 20px;
+  background: #F6BB42;
+  color: #F5F7FA;
+  
+  h1 {
+    margin: 0;
+  }
+}
+
+.jumbotron {
+  overflow: hidden;
+}
+
+.switch-field.pull-left {
+  margin-right: 5px;
+  margin-left: 5px;
+}
+
+.form-locale-form {
+  border-left: thin solid #EF8472;
+}
+
+.form-locale-group {
+  display: table;
+
+  .control-label, .switch-field {
+    display: table-cell;
+  }
+
+  .control-label {
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+}
+

@@ -1,0 +1,127 @@
+<div class="panel panel-default">
+  <div class="panel-heading with-loading">
+    <% work_data = { user_work_log: @user_work_log, average_work: get_average_times(current_user).merge(work_log_count: x_endwork) } %>
+
+    <%= content_tag :div, id: "work-log-details", class: "row", data: work_data do %>
+    <div class="loading-on-top">
+      <div class="sk-folding-cube">
+        <div class="sk-cube1 sk-cube"></div>
+        <div class="sk-cube2 sk-cube"></div>
+        <div class="sk-cube4 sk-cube"></div>
+        <div class="sk-cube3 sk-cube"></div>
+      </div>
+    </div>
+    <div class="col-md-5" id="average-times-for-user">
+      <%= render :partial => "average_times" %>
+    </div>
+    <div class="col-md-4 text-center">
+      <p id="current-work-timer" class="big-letter"></p>
+    </div>
+    <div class="col-md-3" id="work-log-actions">
+      <span id="work-log-information" data-worklogs="0"></span>
+      <div class="text-center">
+        <button type="button" class="btn btn-orange btn-lg hidden" data-toggle="modal" data-target="#work-modal" id="btn-work-action" disabled></button>
+      </div>
+    </div>
+    <% end %>
+  </div>
+
+  <% task_form_data = { user_task_log: @user_task_log.serializable_hash.merge({auto_end: @auto_end_time}) } %>
+  <%= content_tag :div, id: "task-form-panel", class: "panel-body with-loading", data: task_form_data do %>
+  <% category_label   = t("labels.select_model", model_name: MainCategory.model_name.human) %>
+  <% action_label     = t("labels.select_model", model_name: SubCategory.model_name.human) %>
+  <% game_label       = t("labels.select_model", model_name: Game.model_name.human) %>
+
+  <button type="button" class="close refresh" aria-label="Refresh">
+    <span aria-hidden="true" class="glyphicon glyphicon-refresh"></span>
+  </button>
+
+  <%= form_for(@user_task_log, url: api_user_task_logs_path, html: { id:'task-log-form', class:'row' }, remote: true) do |f| %>
+  <dl class="col-sm-2 tabled">
+    <dt><%= f.label UserTaskLog.human_attribute_name :category_id, data: {toggle: 'tooltip', placement: 'top'}, title: "ctrl+1" %></dt>
+    <dd><%= f.text_field :category_id, class: "select simple-select compounded-select mousetrap", data: { items: @category_items, placeholder: category_label, focus: 1 }, disabled: true %></dd>
+  </dl>
+  <dl class="col-sm-2 tabled">
+    <dt><%= f.label UserTaskLog.human_attribute_name :action_id, data: {toggle: 'tooltip', placement: 'top'}, title: "ctrl+2" %></dt>
+    <dd><%= f.text_field :action_id, class: "select simple-select mousetrap", data: { items: @action_items, placeholder: action_label, change_trigger: "user_task_log_category_id", trigger_required: true, focus: 2 }, disabled: true %></dd>
+  </dl>
+  <dl class="col-sm-2 tabled">
+    <dt class="with-padded">
+      <%= f.label UserTaskLog.human_attribute_name :game_id, data: {toggle: 'tooltip', placement: 'top'}, title: "ctrl+shift+3" %>
+      <div class="padded pull-right">
+        <small class="switch-label"><%= I18n.t("labels.boost") %></small>
+        <div class="switch">
+          <input id="game-team-toggle" class="cmn-toggle cmn-toggle-round input-toggler" type="checkbox" data-items="<%= (current_user.user_team || UserTeam.new).games.pluck(:id) %>" data-toggled="user_task_log_game_id" data-disable-dependent="user_task_log_game_id" data-focus=3>
+          <label for="game-team-toggle"></label>
+        </div>
+      </div>
+    </dt>
+    <dd><%= f.text_field :game_id, class: "select simple-select toggled mousetrap", data: { items: @game_items, placeholder: game_label, change_trigger: "user_task_log_category_id", trigger_required: true, toggler: "game-team-toggle", focus: 3 }, disabled: true %></dd>
+  </dl>
+  <dl class="col-sm-2 tabled" id="coment-dl">
+    <dt class="with-padded heading-part">
+      <%= f.label :comment %>
+    </dt>
+    <dd class="content-part"><%= f.text_area :comment, class: "textarea-control form-control input-sm-x mousetrap", disabled: true, rows: 1, data: { focus: 4 } %></dd>
+  </dl>
+  <dl class="col-sm-1 tabled">
+    <dt class="hidden-sm-block"><%= f.label :count, id: 'count-label', class: "toggled-control", data: {trigger: "user_task_log_category_id", action: "HIDE", expected: @main_category_id} %></dt>
+    <dd class="text-center">
+      <%= f.number_field :count, :min => 1, :class=>"form-control toggled-control input-sm-x mousetrap", disabled: true, data: {trigger: "user_task_log_category_id", action: "HIDE", expected: @main_category_id, value: 1, focus: 5} %>
+    </dd>
+  </dl>
+  <dl id="btn-task-action-container" class="col-sm-1 tabled text-center">
+    <button type="button" class="btn btn-primary btn-lg hidden input-lg-x" id="btn-task-action" disabled></button>
+  </dl>
+  <div class="col-sm-2 tabled text-center">
+    <p id="current-task-timer" class="mid-letter"></p>
+  </div>
+  <% end %>
+  <% end %>
+
+  <div id="user-task-logs-history" class="panel-table-enclosure with-loading">
+    <ul class="list-group">
+      <li class="list-group-item">
+        <a id="user-task-logs-history-toggle" class="btn btn-link btn-xs link-no-decoration" data-state="close"><%= I18n.t("actions.view_history") %> <span class="glyphicon glyphicon-plus-sign"></span></a>
+        <span class="pull-right per-page-select">
+          <%= select_tag :per_page, options_for_select(Pagination::TaskHistory::ALL, params[:per_page] || cookies[:per_page] || Pagination::TaskHistory::DEFAULT), class: 'input-sm' %>
+          <label for="inputPassword"> <%= I18n.t("labels.per_page") %></label>
+        </span>
+      </li>
+    </ul>
+
+    <div id="user-task-logs-history-table" class="table-responsive hidden">
+      <table class="table table-hover table-striped">
+        <thead>
+          <tr>
+            <th class="col-sm-2"><%= UserTaskLog.human_attribute_name :game %></th>
+            <th class="col-sm-2"><%= UserTaskLog.human_attribute_name :action %></th>
+            <th class="col-sm-1"><%= UserTaskLog.human_attribute_name :duration %> (<%= I18n.t('labels.average')%>)</th>
+            <th class="col-sm-2"><%= UserTaskLog.human_attribute_name :time %></th>
+            <th class="col-sm-1"><%= UserTaskLog.human_attribute_name :count %></th>
+            <th class="col-sm-3"><%= UserTaskLog.human_attribute_name :comment %></th>
+            <th class="col-sm-1 text-center"><span class="glyphicon glyphicon-scissors" aria-hidden="true"></span></th>
+          </tr>
+        </thead>
+        <tbody id="user-task-logs-history-body">
+        </tbody>
+        <thead id="user-task-logs-history-footer">
+          <tr>
+            <td colspan='7'>
+              <div id="user-task-logs-history-pagination" class="panel-table-pagination"></div>
+              <p class="text-center" id="user-task-logs-history-information"><%= I18n.t("messages.no_items_found") %></p>
+            </td>
+          </tr>
+        </thead>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+$(function(){
+  if(!Backbone.History.started){
+    Tasktimer.initialize()
+  }
+});
+</script>

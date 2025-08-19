@@ -1,0 +1,28 @@
+<div class="col-md-12">
+  <% users = ((params[:team_id] && params[:team_id].to_s != "0" ? @users_list[params[:team_id].to_i] : @users_list.values.flatten(1)) || []) -%>
+  <% teams = @teams.map{|team| [team.name, team.id]} -%>
+
+  <div class="col-md-6">
+    <div class="form-group">
+      <%= label_tag :team_id, "#{UserTeam.model_name.human}:", class: "col-sm-3 control-label" %>
+      <div class="col-sm-9">
+        <%= select_tag :team_id, options_for_select(teams, params[:team_id] || 0), class: "form-control select-two-item", :include_blank => I18n.t('labels.all_model', model_name: UserTeam.model_name.human), data: {blank_option: true} %>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="form-group">
+      <%= label_tag :user_id, "#{User.model_name.human}:", class: "col-sm-3 control-label" %>
+      <div class="col-sm-9 select-two-with-controls">
+        <%= select_tag :user_id, options_for_select(users, params[:user_id]), class: "form-control select-two-item", multiple: true, data: {placeholder: I18n.t("labels.select_model", model_name: User.model_name.human), user_data: User.pluck(:id, :name, :user_team_id, :branch_id), selected_item: params[:user_id]} %>
+        <div class="text-right select-two-controls">
+          <small class='counter-box text-muted'><%= I18n.t('messages.nothing_selected') %></small>
+          <span class="btn-group btn-group-sm" role="group">
+            <button type="button" class="select-two-button btn btn-default" data-function="all"><i class="icon-plus"></i> <%= I18n.t('actions.select_all') %></button>
+            <button type="button" class="select-two-button btn btn-default" data-function="none"><i class="icon-remove"></i> <%= I18n.t('actions.select_none') %></button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

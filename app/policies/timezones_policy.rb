@@ -1,0 +1,2 @@
+class TimezonesPolicy < HeadlessPolicy
+end

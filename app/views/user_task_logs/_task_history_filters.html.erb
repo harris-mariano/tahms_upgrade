@@ -1,0 +1,44 @@
+<%= form_tag user_task_logs_path, method: "get", id: "tasklog_filterform", class: "form-horizontal filter", remote: false do |f| %>
+
+  <div class="row">
+    <div class="col-md-12">
+      <div class="col-sm-6">
+        <%= render partial: "shared/date_selector", locals: { to_symbol: :to, from_symbol: :from } %>
+      </div>
+
+      <div class="col-sm-6">
+        <div class="form-group">
+          <%= label_tag "#{MainCategory.model_name.human}:", nil, class: "col-sm-3 control-label", for: :category_id %>
+          <div class="col-sm-9">
+            <%= select_tag :category_id, options_for_select(@categories.collect{ |c| [c.name, c.id] }, params[:category_id]), {:prompt => I18n.t("labels.select_model", model_name: MainCategory.model_name.human)} %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-12">
+      <div class="col-sm-6">
+        <div class="form-group">
+          <%= label_tag "#{SubCategory.model_name.human}:", nil, class: "col-sm-3 control-label" %>
+          <div class="col-sm-9">
+            <%= select_tag :action_id, option_groups_from_collection_for_select(@categories, :sub_categories, :name, :id, :name, params[:action_id]), prompt: I18n.t("labels.select_model", model_name: SubCategory.model_name.human) %>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6">
+        <div class="form-group">
+          <%= label_tag "#{Game.model_name.human}:", nil, class: "col-sm-3 control-label" %>
+          <div class="col-sm-9">
+            <%= select_tag :game_id, options_for_select(@games.collect{ |g| [g.name, g.id] }, params[:game_id]), {:prompt => I18n.t("labels.select_model", model_name: Game.model_name.human)} %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container text-center">
+		<%= submit_tag I18n.t('actions.apply_filters'), :class=>"btn btn-primary btn-xs"%>
+		<%= link_to I18n.t('actions.clear_filters'), user_task_logs_path, :onclick=>"tasklog_clearfilter()", :class=>"btn btn-default btn-xs"%>
+	</div>
+<% end %>

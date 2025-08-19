@@ -1,0 +1,39 @@
+<div class="jumbotron">
+  <div class="jumbotron-photo">
+    <div class="filler">
+      <h1><i class="fa fa-cogs" aria-hidden="true"></i> <%= I18n.t("labels.user_settings_page") %></h1>
+    </div>
+  </div>
+  <div class="jumbotron-contents form-horizontal">
+    <div class="col-sm-12 setting-section">
+      <h2><i class="fa fa-th-list" aria-hidden="true"></i> <%= I18n.t("labels.user_data") %> <small class="text-warning"><%= I18n.t("messages.contact_admin") %></small></h2>
+      <dl class="dl-horizontal">
+        <dt><%= User.human_attribute_name :name %></dt>
+        <dd><%= current_user.name %></dd>
+        <dt><%= User.human_attribute_name :user_id %></dt>
+        <dd><%= current_user.user_id %></dd>
+        <dt><%= Branch.model_name.human %></dt>
+        <dd><%= (current_user.branch || Branch.new).name %></dd>
+        <dt><%= UserTeam.model_name.human %></dt>
+        <dd><%= (current_user.user_team || UserTeam.new).name %></dd>
+      </dl>
+    </div>
+
+    <%= render 'profiles/permissions.html.erb' %>
+
+    <% if can_view?(TimezonesController) %>
+      <%= render 'timezones/settings' %>
+    <% end %>
+
+    <% if can_view?(LocalesController) %>
+      <%= render 'locales/settings' %>
+    <% end %>
+
+    <div id="notification-settings" class="col-sm-12 setting-section" data-path="<%= settings_profiles_path %>">
+      <h2><i class="fa fa-bell-o loading-icon" data-icon='fa-bell-o' data-load='fa-spinner fa-pulse'></i> <%= I18n.t("labels.notification_settings")%> <i class="fa result-icon" data-done='fa-check' data-fail='fa-times'></i></h2>
+      <div class="col-sm-10 settings-section-content">
+        <div class="form-group form-notificatons"></div>
+      </div>
+    </div>
+  </div>
+</div>

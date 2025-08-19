@@ -1,0 +1,53 @@
+<%= form_tag(rails_admin.branch_time_graph_path, method: :get, class: "form-horizontal") do -%>
+<div class="well">
+  <div class="row hidden-form-contents form-filter-contents">
+    <%= hidden_field_tag :submitted, 1 %>
+
+    <div class="col-md-12 date-collect">
+      <div class="col-md-6">
+        <%= render partial: 'from_to_selector' %>
+      </div>
+
+      <div class="col-md-6">
+        <div class="form-group">
+          <%= label_tag :grouping, "#{I18n.t('labels.group_by')}:", class: "col-sm-4 control-label" %>
+          <div class="col-sm-8">
+            <div class="switch-field">
+              <%= radio_button_tag :grouping, 'branch', params[:grouping].blank? ? true : params[:grouping] == "branch" %>
+              <label for="grouping_branch" data-toggle="tooltip" data-placement="top" title="<%= Branch.model_name.human %>">
+                <i class="fa fa-sitemap"></i> <span class="text"><%= Branch.model_name.human %></span>
+              </label>
+
+              <%= radio_button_tag :grouping, 'team', params[:grouping] == 'team' %>
+              <label for="grouping_team" data-toggle="tooltip" data-placement="top" title="<%= UserTeam.model_name.human %>">
+                <i class="fa fa-users"></i> <span class="text"><%= UserTeam.model_name.human %></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr/>
+  <div class=".col-md-12">
+    <p class="text-center">
+      <button class="btn btn-primary" type="submit"><i class="icon-white icon-refresh"></i><%= t("actions.refresh") %></button>
+      <%= link_to "<i class='icon-remove'></i>#{t("actions.clear")}".html_safe, rails_admin.branch_time_graph_path(clear: "true"), {method: :get, class: "btn btn-default"} %>
+    </p>
+  </div>
+</div>
+<% end -%>
+
+<% if @data_hash.size > 0 %>
+  <div class="col-xs-12" style="padding-bottom: 20px;">
+    <div id="chart_container">
+    </div>
+  </div>
+<% else %>
+  <div class="col-xs-4 col-xs-offset-4">
+    <div class="alert alert-warning" role="alert" style="margin-bottom: 0px;"><%= I18n.t('messages.no_data_for_range') %></div>
+  </div>
+<% end %>
+
+<%= render partial: 'date_script'%>
+<%= render partial: 'branch_time_graph'%>

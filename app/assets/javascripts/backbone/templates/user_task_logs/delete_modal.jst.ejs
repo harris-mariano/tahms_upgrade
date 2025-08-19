@@ -1,0 +1,18 @@
+<!-- Modal -->
+<div class="modal fade" id="delete-modal" tabindex="-1" role="dialog" aria-labelledby="delete-modal-dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+        <h4 class="modal-title" id="delete-modal-title"><%= I18n.t("admin.actions.delete.link", {object_label: I18n.t("activerecord.models.user_task_log.one")}) %></h4>
+      </div>
+      <div class="modal-body" id="delete-modal-message">
+         <%= I18n.t("messages.delete_this_task_prompt") %>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal"><%= I18n.t('actions.cancel') %></button>
+        <button type="button" class="btn btn-danger" id="modal-action-delete" data-dismiss="modal"><%= I18n.t('actions.delete') %></button>
+      </div>
+    </div>
+  </div>
+</div>

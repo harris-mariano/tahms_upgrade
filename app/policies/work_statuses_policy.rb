@@ -1,0 +1,2 @@
+class WorkStatusesPolicy < HeadlessPolicy
+end

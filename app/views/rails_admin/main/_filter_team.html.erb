@@ -1,0 +1,4 @@
+<%= label_tag :user_team_id, "#{UserTeam.model_name.human}:", class: "col-sm-3 control-label" %>
+<div class="col-sm-9">
+  <%= select_tag :user_team_id, options_for_select(user_teams, params[:user_team_id] || 0), class: "form-control select-two-item", :include_blank => I18n.t("labels.all_model", model_name: UserTeam.model_name.human), data: {blank_option: true} %>
+</div>

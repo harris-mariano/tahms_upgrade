@@ -1,0 +1,263 @@
+ja:
+  admin:
+    history_rollback:
+      cancel:         "Cancel"
+      confirm:        "Confirm"
+      table_headers:
+        rollback:     "Rollback"
+        field:        "Field"
+        changes:      "変更"
+
+    page_types:
+      model_pages:    "管理メニュー"
+      admin_pages:    "集計機能画面"
+      front_pages:    "入力画面"
+
+    permission_modal:
+      permissions:     "権限"
+      users:           "ユーザー"
+
+    legends:
+      hidden: "非表示"
+      read: "読取り"
+      edit: "編集"
+      all_branch: "全拠点"
+      own_branch: "自分の拠点"
+
+    js:
+      true: True
+      false: False
+      is_present: Is present
+      is_blank: Is blank
+      date: Date ...
+      between_and_: Between ... and ...
+      today: Today
+      yesterday: Yesterday
+      this_week: This week
+      last_week: Last week
+      number: Number ...
+      contains: Contains
+      is_exactly: Is exactly
+      starts_with: Starts with
+      ends_with: Ends with
+    loading: "Loading..."
+    home:
+      name: "ホーム"
+    pagination:
+      previous: "&laquo; 前"
+      next: "次 &raquo;"
+      truncate: "…"
+    misc:
+      filter_date_format: "mm/dd/yy" # a combination of 'dd', 'mm' and 'yy' with any delimiter. No other interpolation will be done!
+      filter_date_format_strftime: "%m/%d/%Y"
+      search: "検索"
+      filter: "フィルタ"
+      refresh: "更新"
+      show_all: "全て表示"
+      add_filter: "フィルタを追加"
+      bulk_menu_title: "選択したアイテム"
+      remove: "削除"
+      add_new: "新規作成"
+      chosen: "%{name}"
+      chose_all: "全て選択"
+      clear_all: "全てクリア"
+      up: "Up"
+      down: "Down"
+      navigation: "ナビゲーション"
+      navigation_static_label: "Links"
+      log_out: "ログアウト"
+      ago: "前"
+    flash:
+      successful: "%{name}の %{action} "
+      error: "%{name} の %{action} に失敗しました"
+      error_delete_user_group: "メンバーとユーザグループを削除することはできません"
+      noaction: "アクションが指定されていません"
+      model_not_found: "モデル '%{model}' が見つかりません"
+      object_not_found: "ID '%{id}' の%{model}が見つかりません"
+    table_headers:
+      model_name: "モデル名"
+      last_used: "Last used"
+      records: "レコード"
+      username: "ユーザ"
+      changes: "Changes"
+      created_at: "日時"
+      item: "アイテム"
+      message: "メッセージ"
+      updated_by: "更新者"
+
+    messages:
+      an_error_occured: "エラーが発生しました。"
+      required_no_change: "必須（作成後に変更することはできません。）"
+
+    custom_actions: &custom_actions
+      accomplishment_graph:
+        title:      "稼働状況グラフ"
+        menu:       "稼働状況グラフ"
+        breadcrumb: "稼働状況グラフ"
+      accomplishment_statistics:
+        title:      "分類別集計"
+        menu:       "分類別集計"
+        breadcrumb: "分類別集計"
+      admin_settings:
+        title:      "設定"
+        menu:       "設定"
+        breadcrumb: "設定"
+      branch_time_graph:
+        title:      "拠点・チームグラフ"
+        menu:       "拠点・チームグラフ"
+        breadcrumb: "拠点・チームグラフ"
+      checker_statistics:
+        title:      "チェックステータス"
+        menu:       "チェックステータス"
+        breadcrumb: "チェックステータス"
+      current_work_status:
+        title:      "稼働状況"
+        menu:       "稼働状況"
+        breadcrumb: "稼働状況"
+      customer_cost_graph:
+        title:      "コストグラフ"
+        menu:       "コストグラフ"
+        breadcrumb: "コストグラフ"
+      dashboard:
+        title:      "Site Administration"
+        menu:       "Dashboard"
+        breadcrumb: "Dashboard"
+      game_statistics:
+        title:      "案件別集計"
+        menu:       "案件別集計"
+        breadcrumb: "案件別集計"
+      human_cost_matrix:
+        title:      "Human Cost Matrix"
+        menu:       "Matrix View"
+        breadcrumb: "Human Cost Matrix"
+      permission_settings:
+        title:      "アクセス制限"
+        menu:       "アクセス制限"
+        breadcrumb: "アクセス制限"
+      set_order:
+        title:      "並び順変更"
+        menu:       "並び順変更"
+        breadcrumb: "並び順変更"
+      site_manual:
+        title:      "マニュアル"
+        menu:       "マニュアル"
+        breadcrumb: "マニュアル"
+      sub_category_statistics:
+        title:      "アクション別集計"
+        menu:       "アクション別集計"
+        breadcrumb: "アクション別集計"
+      user_today_status:
+        title:      "日別業務割合"
+        menu:       "日別業務割合"
+        breadcrumb: "日別業務割合"
+      user_ranks:
+        title:      "ユーザランク"
+        menu:       "ユーザランク"
+        breadcrumb: "ユーザランク"
+      work_logs_ratio:
+        title:      "稼働比率データ"
+        menu:       "稼働比率データ"
+        breadcrumb: "稼働比率データ"
+      work_log_tsv:
+        title:      "稼働時間TSV"
+        menu:       "稼働時間TSV"
+        breadcrumb: "稼働時間TSV"
+        company_id: "クライアントID"
+        company_name: "クライアント名"
+        duration: "投下時間(秒)"
+        employee_name: "社員名"
+        game_id: "案件ID"
+        year_month: "年月(JST)"
+      work_statistics:
+        title:      "Work Statistics"
+        menu:       "Work Statistics"
+        breadcrumb: "Work Statistics"
+
+    actions:
+      <<: *custom_actions
+      index:
+        title: "%{model_label_plural}の一覧"
+        menu: "一覧"
+        breadcrumb: "%{model_label_plural}"
+      show:
+        title: "%{model_label} '%{object_label}' の詳細"
+        menu: "表示"
+        breadcrumb: "%{object_label}"
+      show_in_app:
+        menu: "アプリで表示"
+      new:
+        title: "新規 %{model_label}"
+        menu: "新規作成"
+        breadcrumb: "新規"
+        link: "新規 %{model_label} を作成"
+        done: "作成しました"
+      edit:
+        title: "%{model_label} '%{object_label}' の編集"
+        menu: "編集"
+        breadcrumb: "編集"
+        link: "この %{model_label} を編集"
+        done: "更新しました"
+        optional_comments: "オプション. コメントを編集することができます"
+      delete:
+        title: "%{model_label} '%{object_label}' の削除"
+        menu: "削除"
+        breadcrumb: "削除"
+        link: "'%{object_label}' を削除"
+        done: "削除しました"
+      bulk_delete:
+        title: "%{model_label_plural} の削除"
+        menu: "一括削除"
+        breadcrumb: "一括削除"
+        bulk_link: "選択した%{model_label_plural}の削除"
+      export:
+        title: "%{model_label_plural} のエクスポート"
+        menu: "エクスポート"
+        breadcrumb: "エクスポート"
+        link: "クエリ結果の%{model_label_plural}をエクスポート"
+        bulk_link: "選択した%{model_label_plural}のエクスポート"
+        done: "エクスポートしました"
+      history_index:
+        title: "%{model_label_plural} の履歴"
+        menu: "履歴"
+        breadcrumb: "履歴"
+      history_show:
+        title: "%{model_label} '%{object_label}' の履歴"
+        menu: "履歴"
+        breadcrumb: "履歴"
+    form:
+      cancel: "キャンセル"
+      basic_info: "基本情報"
+      required: "必須"
+      optional: "オプション"
+      one_char: "文字"
+      char_length_up_to: "最大文字数:"
+      char_length_of: "文字数:"
+      save: "保存"
+      save_and_add_another: "保存してもう一つ作成"
+      save_and_edit: "保存して編集画面へ"
+      all_of_the_following_related_items_will_be_deleted: ")を削除してよろしいですか？"
+      are_you_sure_you_want_to_delete_the_object: "本当に%{model_name} ("
+      confirmation: "はい。間違いありません！"
+      bulk_delete: "以下のオブジェクトが削除され、関連する依存オブジェクトも削除されます:"
+      new_model: "%{name} (新規)"
+    export:
+      confirmation: "%{name}としてエクスポート"
+      select: "エクスポートするフィールドの選択"
+      select_all_fields: "全て選択"
+      select_date: "期間選択"
+      fields_from: "%{name}のフィールド"
+      fields_from_associated: "関連%{name}のフィールド"
+      display: "Display %{name}: %{type}"
+      options_for: "%{name}のオプション"
+      empty_value_for_associated_objects: "<空>"
+      click_to_reverse_selection: 'クリックで選択を反転'
+      csv:
+        header_for_root_methods: "%{name}" # 'model' is available
+        header_for_association_methods: "%{name} [%{association}]"
+        encoding_to: "エンコード:"
+        encoding_to_help: "出力エンコードを選択して下さい。空のままにすると現在の入力エンコードのままになります: (%{name})"
+        skip_header: "ヘッダを無し"
+        skip_header_help: "チェックするとヘッダ(フィールドのタイトル)を出力しません。"
+        default_col_sep: ","
+        col_sep: "カラム区切り文字"
+        col_sep_help: "空白にすると標準の '%{value}' になります。" # value is default_col_sep

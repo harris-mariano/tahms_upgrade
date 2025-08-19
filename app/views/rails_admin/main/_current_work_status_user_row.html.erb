@@ -1,0 +1,46 @@
+<td><%= user.branch.name %></td>
+<td><%= user.name %></td>
+<td><%=
+  if user.current_work_log
+    if user.current_task_log
+      user.current_task_log.try(:current_activity)
+    else
+      "<i>#{I18n.t('messages.no_task_yet')}</i>".html_safe
+    end
+  else
+    "<i>#{I18n.t('messages.user_not_working')}</i>".html_safe
+  end
+%></td>
+<td>
+  <% if user.current_task_log.try(:task_start) %>
+  <%= user.current_task_log.task_start %>
+  <br/>
+  <% else %>
+  <% end %>
+</td>
+<td><%= user.current_task_log ? duration_string(user.current_task_log.try(:duration) || 0) : nil %></td>
+<td>
+  <% if user.current_work_log %>
+    <% if user.current_task_log %>
+      <%= link_to I18n.t('actions.end_task'), '', data: {
+        "toggle" => "modal",
+        "target" => "#changeDateModal",
+        "target-type" => "task_log",
+        "target-id" => user.current_task_log.id,
+        "start-date" => user.current_task_log.task_start.strftime("%Y/%m/%d"),
+        "start-time" => user.current_task_log.task_start.strftime("%H:%M"),
+        "end-date" => Time.current.strftime("%Y/%m/%d"),
+        "end-time" => Time.current.strftime("%H:%M") }, class: 'btn btn-default' %>
+    <% else %>
+    <%= link_to I18n.t('actions.end_work'), '', data: {
+      "toggle" => "modal",
+      "target" => "#changeDateModal",
+      "target-type" => "work_log",
+      "target-id" => user.current_work_log.id,
+      "start-date" => user.current_work_log.work_start.strftime("%Y/%m/%d"),
+      "start-time" => user.current_work_log.work_start.strftime("%H:%M"),
+      "end-date" => Time.current.strftime("%Y/%m/%d"),
+      "end-time" => Time.current.strftime("%H:%M") }, class: 'btn btn-danger' %>
+    <% end %>
+  <% end %>
+</td>

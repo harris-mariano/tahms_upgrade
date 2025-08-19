@@ -1,0 +1,44 @@
+    <thead>
+      <tr>
+        <% @fields.each do |field| %>
+          <% if defined?(remove_column_link) && remove_column_link %>
+            <th><%= field.titleize %></th>
+          <% else %>
+            <%= admin_sortable(field) %>
+          <% end %>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody class="peach-bg">
+      <% @objects_hashes.each do |item| %>
+        <tr>
+          <% @fields.each do |field| %>
+            <td>
+              <% if(["average_time", "summary_time"].include?(field)) %>
+                <%= duration_string(item[field.to_sym]) %>
+              <% else %>
+                <%= item[field.to_sym] %>
+              <% end %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+    <% if defined? @totals -%>
+    <thead>
+      <tr class="statistics-totals">
+        <th><%= I18n.t('labels.total_count') %></th>
+        <% @fields.drop(1).each do |field| %>
+          <th>
+            <% if @totals.has_key?(field.to_sym) %>
+              <% if(["average_time", "summary_time"].include?(field)) %>
+                <%= duration_string(@totals[field.to_sym]) %>
+              <% else %>
+                <%= @totals[field.to_sym] %>
+              <% end %>
+            <% end %>
+          </th>
+        <% end %>
+      </tr>
+    </thead>
+    <% end %>

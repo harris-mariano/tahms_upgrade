@@ -1,0 +1,4 @@
+<%= modal_dialog id: "logout-modal",
+         header: { show_close: true, dismiss: 'modal', title: I18n.t("messages.work_in_progress") },
+         body:   { content: I18n.t("messages.logout_prompt") },
+         footer: { content: [content_tag(:button, I18n.t('actions.cancel'), class: 'btn', data: {dismiss:"modal"}), content_tag(:a, I18n.t('actions.logout'), class: 'btn btn-danger', href: destroy_user_session_path, data: {method: :delete})].join.html_safe } %>

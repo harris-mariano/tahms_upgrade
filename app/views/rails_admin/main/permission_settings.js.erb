@@ -1,0 +1,4 @@
+$("#permissions-table").replaceWith("<%= escape_javascript(render(:partial => 'permission_settings_table')) %>");
+$("#user-group-permission-mapping").replaceWith("<%= escape_javascript(render(:partial => 'permission_settings_mapping')) %>");
+
+initialize();

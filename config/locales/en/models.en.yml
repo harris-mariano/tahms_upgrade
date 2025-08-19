@@ -1,0 +1,242 @@
+---
+en:
+  activerecord:
+    models: &models
+      branch:
+        one:    &branch   "Branch"
+        other:  &branches "Branches"
+      company:
+        one:    &company    "Company"
+        other:  &companies  "Companies"
+      game:
+        one:    &game   "Game"
+        other:  &games  "Games"
+      human_cost:
+        one:    &human_cost   "Human Cost"
+        other:  &human_costs  "Human Costs"
+        rails_admin_nav: *human_costs
+      main_category: &main_action
+        one:    &main_category    "Category"
+        other:  &main_categories  "Categories"
+      manual: &manual
+        one:    &manual   "Manual"
+        other:  &manuals  "Manuals"
+      notification:
+        one:    &notification   "notification"
+        other:  &notifications  "notifications"
+      role:
+        one:    &role   "Role"
+        other:  &roles  "Roles"
+      setting:
+        one:    &setting  "Setting"
+        other:  &settings "Settings"
+      sub_category: &sub_action
+        one:    &sub_category "Action"
+        other:  &sub_categories "Actions"
+      system_notification: &system_notification
+        one:    &system_notification "System Notification"
+        other:  &system_notifications "System Notifications"
+      task_log_status:
+        one:    &task_log_status    "Task Log Status"
+        other:  &task_log_statuses  "Task Log Statuses"
+      user:
+        one:    &user   "User"
+        other:  &users  "Users"
+      user_task_log:
+        one:    &user_task_log  "Task Log"
+        other:  &user_task_logs "Task Logs"
+      user_team:
+        one:    &user_team  "Team"
+        other:  &user_teams "Teams"
+      user_work_log:
+        one:    &user_work_log  "Work Log"
+        other:  &user_work_logs "Work Logs"
+      permission:
+        one:    &permission     "Permission"
+        other:  &permissions    "Permissions"
+      user_group:
+        one:    &user_group     "User Group"
+        other:  &user_groups    "User Groups"
+
+    model_plurals: &model_plurals
+      branches:           *branches
+      companies:          *companies
+      games:              *games
+      human_costs:        *human_costs
+      manuals:            *manuals
+      main_categories:    *main_categories
+      notifications:      *notifications
+      roles:              *roles
+      settings:           *settings
+      sub_categories:     *sub_categories
+      system_notifications: *system_notifications
+      task_log_statuses:  *task_log_statuses
+      users:              *users
+      user_task_logs:     *user_task_logs
+      user_teams:         *user_teams
+      user_work_logs:     *user_work_logs
+      permissions:        *permissions
+      user_groups:        *user_groups
+
+    model_singulars: &model_singulars
+      branch:           *branch
+      company:          *company
+      game:             *game
+      human_cost:       *human_cost
+      manual:           *manual
+      main_category:    *main_category
+      notification:     *notification
+      role:             *role
+      setting:          *setting
+      sub_category:     *sub_category
+      system_notification: *system_notification
+      task_log_status:  *task_log_status
+      user:             *user
+      user_task_log:    *user_task_log
+      user_team:        *user_team
+      user_work_log:    *user_work_log
+      permission:       *permission
+      user_group:       *user_group
+
+    common_attributes: &common_attributes
+      <<: *models
+      <<: *model_plurals
+      <<: *model_singulars
+      action_id:        Action
+      category_id:      Category
+      company_id:       Company
+      main_category_id: Category
+      sub_category_id:  Action
+      user_id:          User
+      user_team_id:     Team
+
+      company:    Company
+      created_at: "created at"
+      deleted:    "deleted"
+      deleted_at: "deleted at"
+      game_id:    Game
+      id:         "ID"
+      name:       "name"
+      name_lang:  "Name (%{lang})"
+      updated_at: "updated at"
+      work_end:       Work End
+      work_start:     Work Start
+      task_end:       "task end"
+      task_start:     "Task Start"
+
+      action:
+        <<: *sub_action
+      category:
+        <<: *main_action
+
+    attributes:
+      company:
+        <<: *common_attributes
+        wbd_number: 'C-ID'
+
+      game:
+        <<: *common_attributes
+        oss_number: 'OSS-ID'
+
+      manual:
+        <<: *common_attributes
+        version: Version
+        en_file: English Manual
+        ja_file: Japanese Manual
+        active_flag: Active Flag
+
+      main_category:
+        <<: *common_attributes
+
+      notification:
+        <<: *common_attributes
+        message:            message
+        read_flag:          read
+        sent_flag:          sent
+        notification_type:  type
+        trigger_user:       Trigger User
+        trigger_user_id:    Trigger User
+
+      notification_time:
+        <<: *common_attributes
+        notify_time: notify time
+        comment:     comment
+
+      role:
+        <<: *common_attributes
+
+      setting:
+        <<: *common_attributes
+        auto_end_time: "Auto End Time"
+        edit_time_lock: "Edit Time Lock"
+
+      sub_category:
+        <<: *common_attributes
+
+      system_notification:
+        <<: *common_attributes
+        notification_type:  type
+        message_key:        Message
+        target:             Target
+
+      task_log_status:
+        <<: *common_attributes
+        comment: comment
+        status:  status
+
+      user:
+        <<: *common_attributes
+        current_sign_in_at: current sign in at
+        current_sign_in_ip: current sign in IP
+        employee_number: Employee Number
+        last_sign_in_at:    last sign in at
+        last_sign_in_ip:    Last IP
+        login_name:         Login Name
+        locale:             locale
+        password:           Password
+        password_confirmation: password confirmation
+        remember_me:        remember me
+        sign_in_count:      Sign in count
+        timezone:           Timezone
+        user_id:            User ID
+
+      user_task_log:
+        <<: *common_attributes
+        average_time:   "Average Time"
+        checker:        "Checker"
+        check_status:   "Status"
+        comment:        "comment"
+        count:          "count"
+        date:           "date"
+        duration:       "Duration"
+        link:           "URL"
+        median_time:    "Median Time"
+        task_duration:  "Duration"
+        task_duration_average: "Duration (AVE)"
+        task_end:       "task end"
+        task_start:     "Task Start"
+        time:           "Time"
+
+      user_team:
+        <<: *common_attributes
+        default_main_category:    "Default Category"
+        default_main_category_id: "Default Category"
+
+      user_work_log:
+        work_end:       "Work End"
+        work_duration:  "Work Duration"
+        work_start:     "Work Start"
+        <<: *common_attributes
+
+      permission:
+        <<: *common_attributes
+
+      user_group:
+        <<: *common_attributes
+
+    errors:
+      messages:
+        record_invalid: "Validation failed: %{errors}"
+        restrict_dependent_destroy:
+          has_one:  "Cannot delete record because a dependent %{record} exists"
+          has_many: "Cannot delete record because dependent %{record} exist"

@@ -1,0 +1,95 @@
+<script>
+var action_names     = <%= raw @objects_hashes.map{|item| item[:item_name] }.to_json %>;
+var total_cost_data  = <%= raw @objects_hashes.map{|item| [item[:item_name], item[:total_cost].round(2)] }.to_json %>;
+
+for(i = 0; i < total_cost_data.length; i++){
+  total_cost_data[i][1] = parseFloat(total_cost_data[i][1]);
+}
+
+$(document).ready(function(){
+  $('html,body').animate({
+    scrollTop: $("#customer-cost-chart-area").offset().top - 200
+  }, 500, function(){
+    plot1 = $.jqplot("customer-cost-chart-area", [total_cost_data], {
+      animate: true,
+      animateReplot: true,
+      cursor: {
+        show: true,
+        zoom: true,
+        looseZoom: true,
+        showTooltip: false
+      },
+      legend: {
+        show: true,
+        location: 'n',
+        placement: 'insideGrid',
+        marginLeft: 300,
+        showSwatches: true,
+        labels: [I18n.t("labels.customer_cost_graph.cash_out")]
+      },
+      series:[
+        {
+          pointLabels: { ypadding: 2 },
+          renderer: $.jqplot.BarRenderer,
+          showHighlight: true,
+          rendererOptions: {
+            animation: { speed: 2500 },
+            barWidth: 15,
+            barPadding: -15,
+            barMargin: 0,
+            highlightMouseOver: false
+          }
+        }
+      ],
+      axesDefaults: { pad: 0 },
+      axes: {
+        xaxis: {
+          renderer: $.jqplot.CategoryAxisRenderer,
+          labelRenderer: $.jqplot.CanvasAxisLabelRenderer,
+          tickRenderer: $.jqplot.CanvasAxisTickRenderer,
+          tickOptions: { angle: 60 }
+        },
+        yaxis: {
+          pad: 1.01,
+          label: I18n.t("labels.customer_cost_graph.cash_out"),
+          autoscale: true,
+          labelRenderer: $.jqplot.CanvasAxisLabelRenderer,
+          tickRenderer: $.jqplot.CanvasAxisTickRenderer,
+          tickOptions: {
+            angle: 30,
+            markSize: 10,
+            formatter: function (format, value) {
+              if (value < 0) {
+                return ' ';
+              } else {
+                return value.toFixed(2);
+              }
+            }
+          },
+          rendererOptions: { forceTickAt0: true }
+        }
+      },
+      highlighter: {
+        show: true,
+        showLabel: true,
+        tooltipAxes: 'y',
+        sizeAdjust: 7.5 ,
+        tooltipLocation : 'nw',
+        useAxesFormatters: false,
+        tooltipContentEditor: function(str, seriesIndex, pointIndex, jqPlot) {
+          if(total_cost_data[pointIndex] != null && action_names[pointIndex] != null){
+            return action_names[pointIndex] + ": &#165;" + total_cost_data[pointIndex][1];
+          } else {
+            return "(" + seriesIndex +", " + pointIndex + ")";
+          }
+        }
+      }
+    });
+
+    $(window).resize(function() {
+      plot1.replot( { resetAxes: true } );
+    });
+  });
+});
+
+</script>

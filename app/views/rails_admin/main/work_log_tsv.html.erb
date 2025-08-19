@@ -1,0 +1,41 @@
+<script>
+  $('.nav.nav-pills li[data-model="work_log_tsv"]').addClass('active');
+</script>
+
+<%= form_tag(rails_admin.work_log_tsv_path, method: :post, class: "form-horizontal dual-filter-export-form") do -%>
+<div class="well">
+  <div class="row hidden-form-contents form-filter-contents">
+
+    <%= hidden_field_tag :submitted, 1 %>
+
+    <div class="col-md-12 date-collect">
+      <div class="col-md-3">
+        <div>
+          <div class="input-group">
+            <%= label_tag :year, "#{t("datetime.prompts.year")}:", class: "input-group-addon" %>
+            <%= select_tag :year, options_for_select(@year_filter_options, params[:year]), class: "form-control select-two-item" %>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div>
+          <div class="input-group">
+            <%= label_tag :month, "#{t("datetime.prompts.month")}:", class: "input-group-addon" %>
+            <%= select_tag :month, options_for_select(1..12, params[:month]), class: "form-control select-two-item" %>
+          </div>
+        </div>
+      </div>
+
+      <div class='col-md-6'>
+        <div class="action-buttons">
+          <div class="text-center">
+            <button class="btn btn-warning" type="submit" data-method="URL" data-url="<%= rails_admin.work_log_tsv_path(format: "csv") %>">
+              <i class="icon-white icon-download"></i> <%= t("actions.export") %>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<% end %>

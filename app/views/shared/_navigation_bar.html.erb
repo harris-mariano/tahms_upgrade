@@ -1,0 +1,38 @@
+<%= nav_bar brand: "#{I18n.t('project_title_no_version')} #{Version::CURRENT_VERSION}", brand_link: root_path, responsive: false, fluid: false do %>
+  <%= menu_group do %>
+    <%= menu_item "<i class=\"fa fa-home\"></i>".html_safe, root_path, class: "big-menu-item" %>
+    <% if current_user && current_user.locale == Locale::JAPANESE.to_s %>
+      <%= menu_item image_tag("heart-white.png",  size: "30", alt:"heart-white"), "https://goo.gl/forms/fcqqZhUnOlXPSI9Q2", target: :_blank, class: "big-menu-item" %>
+    <% end %>
+  <% end %>
+
+  <%= menu_group pull: :right do %>
+  <% unless current_user.nil? %>
+  <%= drop_down "#{h current_user.name}<br/><small>#{h (current_user.user_team || UserTeam.new).name} | #{h (current_user.branch || Branch.new).name}</small>".html_safe do %>
+
+    <%= menu_item("<i class=\"fa fa-tasks\"></i> #{UserTaskLog.model_name.human}".html_safe, user_task_logs_path) if can_view?(UserTaskLogsController) %>
+
+    <%= menu_item("<i class=\"fa fa-area-chart\"></i> #{t("labels.work_status_graphs")}".html_safe, work_statuses_path, :id => "work-status-graph-link", method: :get) if can_view?(WorkStatusesController) %>
+
+    <%= drop_down_divider if has_admin_access? || can_view?(ProfilesController) %>
+    <% if has_admin_access? %>
+      <%= menu_item "<i class=\"fa fa-university\"></i> #{t("labels.admin_dashboard")}".html_safe, get_safest_permitted_path, :id => "admin-dashboard-link", method: :get %>
+    <% end %>
+    <%= menu_item("<i class=\"fa fa-cog\"></i> #{t("labels.settings")}".html_safe, settings_profiles_path) if can_view?(ProfilesController) %>
+    <%= drop_down_divider %>
+    <%= menu_item "<i class=\"fa fa-sign-out\"></i> #{t("actions.logout")}".html_safe, destroy_user_session_path, method: :delete, id: "logout-link" %>
+  <% end %>
+  <% else %>
+    <%= menu_item "<i class=\"fa fa-sign-in\"></i> #{t("actions.log_in")}".html_safe, new_user_session_path %>
+  <% end %>
+
+  <% if current_user.nil? %>
+  <%= render :partial => "shared/locale_changer", locals: {locale_path_string: change_locale_public_actions_path, placement: "left"} %>
+  <% else %>
+  <% if can_view?(LocalesController) %>
+  <%= render :partial => "shared/locale_changer", locals: {locale_path_string: locales_path, placement: "left"} %>
+  <% end %>
+  <% end %>
+
+  <% end %>
+<% end %>

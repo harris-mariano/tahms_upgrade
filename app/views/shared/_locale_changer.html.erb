@@ -1,0 +1,13 @@
+<%= form_for :settings, url: locale_path_string, method: :put, html: {class: "navbar-form navbar-#{placement} form-locale-form setting-section"} do |f| %>
+<div class="form-group form-locale-group">
+  <label for="current_locale" class="control-label text-right"><span class="text"><%= I18n.t("labels.locale") %></span>: </label>
+  <div class="switch-field">
+    <% Locale::ALLOWABLE_LOCALES.map(&:to_s).each do |locale| %>
+    <%= f.radio_button :locale, locale, checked: get_raw_locale.to_s == locale %>
+    <label for="<%= "settings_locale_#{locale}" %>" data-toggle="tooltip" data-placement="bottom" title="<%= I18n.t("labels.#{locale}") %>">
+      <i class="fa fa-<%= "#{Locale::ICONS[locale.to_sym]} #{Locale::COLOR[locale.to_sym]}" %>"></i> <span class="text"><%= I18n.t("labels.#{locale}") %></span>
+    </label>
+    <% end %>
+  </div>
+</div>
+<% end %>

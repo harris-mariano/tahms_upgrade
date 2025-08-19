@@ -1,0 +1,26 @@
+<%= CSV.generate_line(["#{t("labels.from")}: #{params[:from]}", "#{t("labels.to")}: #{params[:to]}", "#{Branch.model_name.human}: #{Branch.where(id: params[:branch_id]).first.try(:name) || t("labels.all_model", model_name: Branch.model_name.human)}"]).html_safe -%>
+<%= CSV.generate_line(["#{UserTeam.model_name.human}: #{UserTeam.where(id: params[:team_id]).first.try(:name) || t("labels.all_model", model_name: UserTeam.model_name.human)}", "#{User.model_name.human}: #{User.where(id: params[:user_id]).first.try(:name) || t("labels.all_model", model_name: User.model_name.human)}", "#{Company.model_name.human}: #{Company.where(id: params[:company_id]).first.try(:name) || t("labels.all_model", model_name: Company.model_name.human)}"]).html_safe -%>
+<%= CSV.generate_line(["#{SubCategory.model_name.human}: #{SubCategory.where(id: params[:action_id]).map(&:name).join(',') || t("labels.all_model", model_name: UserTeam.model_name.human)}"]).html_safe -%>
+
+
+<% if @objects_hashes.present? %>
+<% @objects_hashes.each do |user_key, object_hash| -%>
+  <% record_by = user_key == 'summary' ? "#{I18n.t('labels.summary').titleize}" : "#{User.find(user_key).name}" %>
+  <% record_by = [record_by]%>
+  
+  <%= CSV.generate_line(record_by).html_safe -%>
+  <% if object_hash.present? %>
+  <%= CSV.generate_line(Admin::Fields::GameStatistics::COMPLETE_GAME_STATISTICS.map{|title| t("labels.#{title == "count" ? "work_#{title}" : title}").titleize}).html_safe -%>
+  <% object_hash.each do |key, company_info| -%>
+  <% company_items = [company_info[:name], company_info[:count], duration_string(company_info[:average_time])]-%>
+  <% company_info[:games].each do |item| -%>  
+    <%= CSV.generate_line(company_items + [item[:name], item[:count], duration_string(item[:summary_time]), duration_string(item[:average_time])]).html_safe -%>
+  <% end %>
+  <% end %>
+  <% else%>
+  <%= CSV.generate_line(["#{I18n.t('messages.no_items_found')}"]).html_safe -%>
+  <% end %>
+<% end -%>
+<% else %>
+<%= CSV.generate_line(["#{I18n.t('messages.no_items_found')}"]).html_safe -%>
+<% end %>

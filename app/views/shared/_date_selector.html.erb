@@ -1,0 +1,15 @@
+<div>
+  <div class="col-xs-6 no-margin-padding">
+    <div class="input-group">
+      <%= label_tag from_symbol, "#{t("labels.from")}:", class: "input-group-addon" %>
+      <%= text_field_tag(from_symbol, params[from_symbol], class: "date form-control date-selection-no-edit", autocomplete: :off) %>
+    </div>
+  </div>
+  <div class="col-xs-6 no-margin-padding">
+    <div class="input-group">
+      <%= label_tag to_symbol, "#{t("labels.to")}:", class: "input-group-addon" %>
+      <%= text_field_tag(to_symbol, params[to_symbol], class: "date form-control date-selection-no-edit", autocomplete: :off) %>
+    </div>
+  </div>
+</div>
+<small class="date-auto-selector"><a id="click-today"><%= t("actions.today") %></a> / <a id="click-this-week"><%= t("actions.this_week") %></a> / <a id="click-this-month"><%= t("actions.this_month") %></a> / <a id="click-last-month"><%= t("actions.last_month") %></a></small>

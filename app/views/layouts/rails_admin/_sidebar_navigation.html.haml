@@ -1,0 +1,10 @@
+%ul.nav.nav-pills.nav-stacked= top_level_navigation
+%ul.nav.nav-pills.nav-stacked
+  = main_navigation
+  - if can_view?(:work_logs_ratio)
+    %li{'data-model' => 'work_logs_ratio', class: ("active" if current_page?(work_logs_ratio_path))}
+      = link_to I18n.t('admin.actions.work_logs_ratio.menu'), work_logs_ratio_path
+  - if can_view?(:work_log_tsv)
+    %li{'data-model' => 'work_log_tsv', class: ("active" if current_page?(work_log_tsv_path))}
+      = link_to I18n.t('admin.actions.work_log_tsv.menu'), work_log_tsv_path
+%ul.nav.nav-pills.nav-stacked= static_navigation

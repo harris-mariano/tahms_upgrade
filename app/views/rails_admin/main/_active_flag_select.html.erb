@@ -1,0 +1,13 @@
+<div class="col-sm-8">
+  <div class="switch-field">
+    <%= form.radio_button :active_flag, Manual::ACTIVE, checked: (form.object.active_flag.nil? ? true : form.object.active_flag == Manual::ACTIVE) %>
+    <label for="manual_active_flag_<%= Manual::ACTIVE %>" data-toggle="tooltip" data-placement="top" title="<%= I18n.t('labels.active') %>">
+      <i class="fa fa-check"></i> <span class="text"><%= I18n.t('labels.active') %></span>
+    </label>
+
+    <%= form.radio_button :active_flag, Manual::INACTIVE, checked: (form.object.active_flag == Manual::INACTIVE) %>
+    <label for="manual_active_flag_<%= Manual::INACTIVE %>" data-toggle="tooltip" data-placement="top" title="<%= I18n.t('labels.inactive') %>">
+      <i class="fa fa-times"></i> <span class="text"><%= I18n.t('labels.inactive') %></span>
+    </label>
+  </div>
+</div>

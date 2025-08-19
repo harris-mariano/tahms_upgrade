@@ -1,0 +1,27 @@
+<div class="row">
+  <div class="col-sm-4">
+    <span class="project-hover"><%= versions_path_link %></span>
+  </div>
+  <div class="col-sm-4 text-center">
+    <% if can_view?(MainController) %>
+    <span class="project-hover"><%= home_path_link %></span>
+    <% end %>
+
+    <% unless current_user.nil? %>
+    <% if can_view?(ProfilesController) %>
+    <span>&nbsp;|&nbsp;</span>
+    <span class="project-hover"><%= settings_path_link %></span>
+    <span>&nbsp;|&nbsp;</span>
+    <span class="project-hover"><%= wiki_path_link %></span>
+    <% end %>
+    <%= add_footer_site_manual_link if can_view?(ManualsController) %>
+    <% end %>
+  </div>
+  <div class="col-sm-4">
+    <span class="pull-right project-hover">
+      <%= link_to team_banana.about_index_path, class: "", target: "_blank" do %>
+        <i class="fa fa-copyright" aria-hidden="true"></i> <%= Time.current.year %> Team Banana Adish Co. LTD.
+      <% end %>
+    </span>
+  </div>
+</div>

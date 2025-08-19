@@ -1,0 +1,55 @@
+<%= form_for @object, url: permission_settings_path(format: :js), method: :post, html: { class: 'form-horizontal', id: 'form-permission-update' }, remote: true do |f| %>
+<div class="modal-body">
+  <div id='permission-notice'></div>
+  <div id="permission-form" data-default="<%= @object.to_json %>">
+    <%= f.hidden_field :id, value: @object.id %>
+    <%= f.hidden_field :user_group_id, value: @object.user_group_id %>
+    <%= f.hidden_field :key, value: @object.key %>
+    <%= f.hidden_field :category, value: @object.category %>
+
+    <div class=''>
+      <% @object.errors.full_messages.each do |error| %>
+      <p><%= error %></p>
+      <% end %>
+    </div>
+
+    <div class="form-group">
+      <label class="col-sm-4 control-label"><%= Permission.human_attribute_name :permit %>:</label>
+      <div class="col-sm-8">
+        <div class="switch-field">
+          <% [Permission::READ_PERMIT, Permission::EDIT_PERMIT, Permission::HIDE_PERMIT].each do |permit| %>
+          <% for_value = "#{Permission.name.downcase}_permit_#{permit}" %>
+
+          <%= f.radio_button :permit, permit, checked: @object.permit == permit %>
+          <%= f.label :permit, for: for_value, data: {toggle: 'tooltip', placement: 'top'}, title: permission_title(permit) do %>
+          <i class="fa fa-<%= permission_icon(permit) %>"></i> <span class="text"><%= permission_title(permit) %></span>
+          <% end %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="col-sm-4 control-label"><%= Permission.human_attribute_name :access_all_branch %>:</label>
+      <div class="col-sm-8">
+        <div class="switch-field">
+          <% {yes: true, no: false}.each do |label, bool| %>
+          <% for_value = "#{Permission.name.downcase}_access_all_branch_#{bool}" %>
+
+          <%= f.radio_button :access_all_branch, bool, checked: @object.access_all_branch == bool %>
+          <%= f.label :access_all_branch, for: for_value, data: {toggle: 'tooltip', placement: 'top'}, title: I18n.t("labels.#{label}_label") do %>
+          <i class="fa fa-<%= bool_icon(bool) %>"></i> <span class="text"><%= I18n.t("labels.#{label}_label") %></span>
+          <% end %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+  <%= f.submit class: 'btn btn-primary' do %>
+  Save
+  <% end %>
+</div>
+<% end %>

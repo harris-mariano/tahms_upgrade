@@ -1,0 +1,8 @@
+<tr>
+  <% fields.each do |field| %>
+  <th>
+    <% came_from = "_#{page}" if page %>
+    <%= (t("labels.#{field == "count" ? "work_#{field}#{came_from}" : field}")).titleize %> <%= "<i class='fa fa-question-circle' data-toggle='tooltip' title='#{t("labels.summary_time_work_count")}'></i>".html_safe if field == "average_time"%>
+  </th>
+  <% end %>
+</tr>

@@ -1,0 +1,2 @@
+class LocalesPolicy < HeadlessPolicy
+end

@@ -1,0 +1,8 @@
+<% if @work_logs_to_tsv.count != 0 %>
+  <%= CSV.generate_line(["#{t('admin.actions.work_log_tsv.year_month')}", "#{t('admin.actions.work_log_tsv.duration')}", "#{t('activerecord.attributes.user_task_log.count')}", "#{t('activerecord.attributes.user.employee_number')}", "#{t('admin.actions.work_log_tsv.employee_name')}", "#{t('activerecord.models.branch.one')}", "#{t('activerecord.models.user_team.one')}", "#{t('admin.actions.work_log_tsv.company_name')}", "#{t('activerecord.models.game.one')}", "#{t('activerecord.models.main_category.one')}", "#{t('activerecord.models.sub_category.one')}", "#{t('admin.actions.work_log_tsv.company_id')}", "#{t('admin.actions.work_log_tsv.game_id')}"], :col_sep => "\t").html_safe -%>
+  <% @work_logs_to_tsv.each do |year_and_month, task_duration, task_count, employee_number, user_name, branch_name, team_name, company_name, game_name, main_category, sub_category, company_wbd_number, game_oss_number| %>
+    <%= CSV.generate_line(["#{year_and_month}", "#{task_duration}", "#{task_count}", "#{employee_number}", "#{user_name}", "#{branch_name}", "#{team_name}", "#{company_name}", "#{game_name}", "#{main_category}", "#{sub_category}", "#{company_wbd_number}", "#{game_oss_number}"], :col_sep => "\t").html_safe -%>
+  <% end %>
+<% else %>
+  <%= CSV.generate_line(["#{I18n.t('messages.no_items_found')}"]).html_safe -%>
+<% end %>

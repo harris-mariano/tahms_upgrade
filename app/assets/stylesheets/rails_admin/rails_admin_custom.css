@@ -1,0 +1,41 @@
+.light-green-bg {
+  background-color: #eaf1dd;
+}
+
+.light-blue-bg {
+  background-color: #daeef3;
+}
+
+.peach-bg {
+  background-color: #fde9d9;
+}
+
+.tooltip {
+  font-weight: normal !important;
+  font-size: 15px;
+}
+
+.tooltip-inner {
+  max-width: 300px;
+}
+
+#real-aht td, .statistics-totals th{
+  border-top: 2px solid #6F6F6F !important;
+}
+
+
+.two-column {
+  position: relative;
+  min-height: 100px;
+}
+
+.two-column > div{
+  width: 45%;
+}
+
+.two-column > div:last-child{
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  max-height: 100px;
+}

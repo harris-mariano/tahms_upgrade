@@ -1,0 +1,17 @@
+<div id="locale-settings" class="col-sm-12 setting-section" data-path="<%= locales_path %>" data-original="<%= current_user.locale || Locale::DEFAULT %>">
+  <h2><i class="fa fa-language loading-icon" data-icon='fa-language' data-load='fa-spinner fa-pulse'></i> <%= I18n.t("labels.locale")%> <i class="fa result-icon" data-done='fa-check' data-fail='fa-times'></i></h2>
+  <div class="col-sm-6 settings-section-content">
+    <div class="form-group">
+      <label for="locale_en" class="pull-left control-label text-right switch-field-outside-label"><span class="text"><%= I18n.t("labels.en") %></span></label>
+      <div class="switch-field pull-left">
+        <% Locale::ALLOWABLE_LOCALES.map(&:to_s).each do |locale| %>
+          <%= radio_button_tag :locale, locale, current_user.locale.blank? ? locale == Locale::DEFAULT : current_user.locale == locale %>
+          <label for="<%= "locale_#{locale}" %>" data-toggle="tooltip" data-placement="top" title="<%= I18n.t("labels.#{locale}") %>">
+            <i class="fa fa-<%= "#{Locale::ICONS[locale.to_sym]} #{Locale::COLOR[locale.to_sym]}" %>"></i> <span class="text"><%= I18n.t("labels.#{locale}") %></span>
+          </label>
+        <% end %>
+      </div>
+      <label for="locale_ja" class="pull-left control-label text-left switch-field-outside-label text-left"><span class="text"><%= I18n.t("labels.ja") %></span></label>
+    </div>
+  </div>
+</div>

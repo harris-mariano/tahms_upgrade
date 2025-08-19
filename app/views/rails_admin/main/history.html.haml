@@ -1,0 +1,72 @@
+= stylesheet_link_tag 'rails_admin/ra.history'
+= javascript_include_tag 'rails_admin/diff_match_patch'
+= javascript_include_tag 'rails_admin/jquery.pretty-text-diff'
+= javascript_include_tag 'rails_admin/ra.history'
+
+- params = request.params.except(:action, :controller, :model_name)
+- query = params[:query]
+- filter = params[:filter]
+- sort = params[:sort]
+- sort_reverse = params[:sort_reverse]
+- path_method = params[:id] ? "history_show_path" : "history_index_path"
+
+= form_tag("", method: "get", class: "search pjax-form form-horizontal") do
+  = render partial: "history_filters", locals: {query: query}
+%table#history.table.table-striped.table-condensed
+  %thead
+    %tr
+      - columns = []
+      - columns << { property_name: "created_at",     css_class: "created_at",  link_text: t('admin.table_headers.created_at') }
+      - columns << { property_name: "updated_by",     css_class: "username",    link_text: t('admin.table_headers.updated_by') }
+      - columns << { property_name: "user_task_log",  css_class: "username",    link_text: @abstract_model.model_name.constantize.human_attribute_name(:user) }
+      - columns << { property_name: "item",           css_class: "item",        link_text: t('admin.table_headers.item')       } if @general
+      - columns << { property_name: "message",        css_class: "message",     link_text: t('admin.table_headers.message')    }
+      - columns << { property_name: "rollback",       css_class: "rollback",    link_text: t('admin.history_rollback.table_headers.changes')    }
+
+      - columns.each do |column|
+        - property_name = column[:property_name]
+        - selected = (sort == property_name)
+        - sort_direction = (sort_reverse ? "headerSortUp" : "headerSortDown" if selected)
+        - sort_location = send(path_method, params.except("sort_reverse").merge(model_name: @abstract_model.to_param, sort: property_name).merge(selected && sort_reverse != "true" ? {sort_reverse: "true"} : {}))
+        %th{class: "header pjax #{column[:css_class]} #{sort_direction if selected}", :'data-href' => sort_location}= column[:link_text]
+  %tbody
+    - @history.each_with_index do |object, index|
+      - deleted_object = @deleted_objects.find{|o| o.id == object.item_id }
+
+      %tr
+        - unless object.created_at.nil?
+          %td= l(object.created_at, format: :long, default: l(object.created_at, format: :long, locale: :en))
+          - if whodunnit_user = @users.find{|user| user.id == object.whodunnit.to_i } rescue nil
+            %td= link_to whodunnit_user.name, show_path(model_name: :user, id: whodunnit_user.id)
+          - else
+            %td= object.whodunnit || "--"
+
+          - if user = object.item.try(:user) || (@users.find{|user| user.id == deleted_object.try(:user_id) } rescue nil)
+            %td= link_to user.name, show_path(model_name: :user, id: user.id)
+          - else
+            %td --
+
+        - if @general
+          - if o = object.item
+            - label = "#{@abstract_model.config.label} ##{object.item_id}"
+            - if show_action = action(:show, @abstract_model, o)
+              %td= link_to(label, url_for(action: show_action.action_name, model_name: @abstract_model.to_param, id: o.id), class: 'pjax')
+            - else
+              %td= label
+          - else
+            - if object.item_id
+              %td= "#{@abstract_model.config.label} ##{object.item_id}"
+            - else
+              %td= "--"
+        %td= object.message.in?(['delete', 'new']) ? t("admin.actions.#{object.message}.done").capitalize : object.message
+        %td.text-center
+          - unless object.event == "destroy"
+            = link_to("#", class: "btn btn-xs btn-info changeset", :data => {:url => url_for(action: action(:history_index, @abstract_model).action_name, model_name: @abstract_model.to_param, version_id: object.id)}) do
+              %i.fa.fa-info
+
+- unless params[:all] || !@history.respond_to?(:current_page)
+  = paginate(@history, theme: lookup_context.exists?('kaminari/ra-twitter-bootstrap/_paginator') ? 'ra-twitter-bootstrap' : 'twitter-bootstrap', remote: true)
+  .row
+    .col-md-6= link_to(t("admin.misc.show_all"), send(path_method, params.merge(all: true)), class: "show-all btn btn-default clearfix pjax") unless (tc = @history.total_count) <= @history.size || tc > 100
+  %br
+.clearfix.total-count="#{@history.total_count} #{@model_config.pluralize(@history.total_count).downcase + " history" }"

@@ -1,0 +1,86 @@
+<%= form_tag(rails_admin.set_order_path(model_name: @abstract_model.model_name), method: :get, class: "form-horizontal", id: "user-today-status-filter-form") do -%>
+
+<div class="well">
+  <div>
+
+    <div class="form-group">
+      <%= label_tag :branch_id, "#{Branch.model_name.human}:", class: "col-sm-3 control-label" %>
+      <div class="col-sm-9">
+        <% if can_access_all_branches? %>
+        <%= select_tag :branch_id, options_for_select(Branch.all.map{|branch| [branch.name, branch.id]}, (params[:branch_id] || current_user.branch_id)), class: "form-control select-two-item", include_blank: I18n.t("labels.all_model", model_name: Branch.model_name.human), data: {blank_option: true} %>
+        <% else %>
+        <%= text_field_tag :branch_id, (current_user.branch || Branch.new).name, class: "form-control", disabled: true %>
+        <% end %>
+      </div>
+    </div>
+
+    <% if @abstract_model.model_name == "Game" %>
+      <div class="form-group">
+        <%= label_tag :user_team_id, "#{UserTeam.model_name.human}:", class: "col-sm-3 control-label" %>
+        <div class="col-sm-9">
+          <%= select_tag :user_team_id, options_for_select(UserTeam.all.map{|user_team| [user_team.name, user_team.id]}, params[:user_team_id]), class: "form-control select-two-item", include_blank: I18n.t("labels.all_model", model_name: UserTeam.model_name.human), data: {blank_option: true} %>
+        </div>
+      </div>
+    <% end %>
+
+  </div>
+
+  <br /><br />
+
+  <div class="action-buttons">
+    <div class="text-center">
+      <button class="btn btn-primary" type="submit"><i class="icon-white icon-refresh"></i><%= I18n.t('actions.refresh') %></button>
+      <%= link_to("Reset Order", rails_admin.set_order_path(model_name: @abstract_model.model_name, branch_id: params[:branch_id], user_team_id: params[:user_team_id], clear: true), class: "btn btn-danger") if can_edit?(@abstract_model.model) %>
+    </div>
+  </div>
+</div>
+
+<% end %>
+
+<div class="dragscroll">
+  <ul class="list-group order-list">
+    <% @objects.each do |object| %>
+      <li class="list-group-item" data-object-id="<%= object.id %>">
+        <div>
+          <span class="pull-right"><i class="fa fa-bars fa-lg" aria-hidden="true"></i></span>
+          <h5><%= object.name %></h5>
+          <p>
+            <%= object.try(:company).try(:name) || object.try(:main_category).try(:name) %>
+          </p>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+</div>
+<%= hidden_field_tag :target_model,@abstract_model.model_name %>
+<%= render partial: 'set_order' %>
+
+<style>
+body.dragging, body.dragging * {
+  cursor: move !important;
+}
+
+.dragged {
+  position: absolute;
+  opacity: 0.8;
+  z-index: 2000;
+  border-width: 1px;
+  border-style: dashed;
+  border-color: #777;
+}
+
+ol.company-list li {
+  list-style-type: none;
+}
+
+.company-name {
+  cursor: pointer;
+}
+
+i#drag-icon {
+  opacity: 0.2;
+}
+.company-name:hover #drag-icon {
+  opacity: 1;
+}
+</style>

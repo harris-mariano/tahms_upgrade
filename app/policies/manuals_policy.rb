@@ -1,0 +1,2 @@
+class ManualsPolicy < HeadlessPolicy
+end

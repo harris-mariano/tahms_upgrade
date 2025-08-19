@@ -1,0 +1,171 @@
+<%= form_tag(rails_admin.customer_cost_graph_path, method: :post, class: "form-horizontal dual-filter-export-form", id: "chart-filter-form") do -%>
+<div class="well">
+  <div class="row hidden-form-contents form-filter-contents">
+    <%= hidden_field_tag :submitted, 1 %>
+    <div class="col-md-12 date-collect">
+      <div class="col-md-6">
+        <%= render partial: 'from_to_selector' %>
+      </div>
+      <div class="col-md-6">
+        <label class="col-sm-3 control-label"><%= I18n.t("labels.scope") %>:</label>
+        <div class="col-sm-9">
+          <div class="switch-field">
+            <%= radio_button_tag :scope, Company.name.underscore, (params[:scope].blank? ? true : params[:scope] == Company.name.underscore) %>
+            <label for="<%= "scope_#{Company.name.underscore}" %>" data-toggle="tooltip" data-placement="top" title="<%= I18n.t('labels.human_cost_scopes.company') %>">
+              <i class="fa fa-suitcase"></i> <span class="text"><%= I18n.t('labels.human_cost_scopes.company') %></span>
+            </label>
+
+            <%= radio_button_tag :scope, Game.name.underscore, (params[:scope] == Game.name.underscore) %>
+            <label for="<%= "scope_#{Game.name.underscore}" %>" data-toggle="tooltip" data-placement="top" title="<%= I18n.t('labels.human_cost_scopes.game') %>">
+              <i class="fa fa-gamepad"></i> <span class="text"><%= I18n.t('labels.human_cost_scopes.game') %></span>
+            </label>
+
+            <%= radio_button_tag :scope, SubCategory.name.underscore, (params[:scope] == SubCategory.name.underscore) %>
+            <label for="<%= "scope_#{SubCategory.name.underscore}" %>" data-toggle="tooltip" data-placement="top" title="<%= I18n.t('labels.human_cost_scopes.sub_category') %>">
+              <i class="fa fa-hotel"></i> <span class="text"><%= I18n.t('labels.human_cost_scopes.sub_category') %></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br />
+    <hr />
+    <br />
+    <div class="col-md-12">
+      <div class="col-md-6">
+        <%= render partial: 'filter_branch', locals: { include_blank: I18n.t("labels.all_model", model_name: Branch.model_name.human), branches: Branch.all.map{|branch| [branch.name, branch.id]} } %>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group">
+          <%= render partial: 'filter_team', locals: { user_teams: UserTeam.all.map{|team| [team.name, team.id]} } %>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-12">
+      <div class="col-md-6">
+        <div class="form-group">
+          <% games = Game.all.map{|category| [category.name, category.id]} -%>
+          <%= label_tag :game_id, "#{Game.model_name.human}:", class: "col-sm-3 control-label" %>
+          <div class="col-sm-9 select-two-with-controls">
+            <%= select_tag :game_id, options_for_select(games, params[:game_id] || 0), class: "form-control select-two-item", multiple: true, data: {placeholder: I18n.t("labels.all_model", model_name: Game.model_name.human)} %>
+            <div class="text-right select-two-controls">
+              <small class='counter-box text-muted'><%= I18n.t('messages.nothing_selected') %></small>
+              <span class="btn-group btn-group-sm" role="group">
+                <button type="button" class="select-two-button btn btn-default" data-function="all"><i class="icon-plus"></i> <%= I18n.t('actions.select_all') %></button>
+                <button type="button" class="select-two-button btn btn-default" data-function="none"><i class="icon-remove"></i> <%= I18n.t('actions.select_none') %></button>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group">
+          <% options = MainCategory.first.sub_categories.map{|action| [action.name, action.id]} rescue [] -%>
+          <%= label_tag :action_id, "#{SubCategory.model_name.human}:", class: "col-sm-3 control-label" %>
+          <div class="col-sm-9 select-two-with-controls">
+            <%= select_tag :action_id, options_for_select(options, params[:action_id] || 0), class: "form-control select-two-item", multiple: true, data: {placeholder: I18n.t("labels.all_model", model_name: SubCategory.model_name.human)} %>
+            <div class="text-right select-two-controls">
+              <small class='counter-box text-muted'><%= I18n.t('messages.nothing_selected') %></small>
+              <span class="btn-group btn-group-sm" role="group">
+                <button type="button" class="select-two-button btn btn-default" data-function="all"><i class="icon-plus"></i> <%= I18n.t('actions.select_all') %></button>
+                <button type="button" class="select-two-button btn btn-default" data-function="none"><i class="icon-remove"></i> <%= I18n.t('actions.select_none') %></button>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr/>
+  <div class="action-buttons">
+    <div class="text-center">
+      <button class="btn btn-primary" type="submit" data-method="URL" data-url="<%= rails_admin.customer_cost_graph_path %>">
+        <i class="icon-white icon-refresh"></i> <%= t("actions.refresh") %>
+      </button>
+      <%= link_to "<i class='icon-remove'></i>#{I18n.t('actions.clear')}".html_safe, rails_admin.customer_cost_graph_path(clear: "true"), {method: :get, class: "btn btn-default"} %>
+      <div class="btn-group">
+        <button type="button" class="btn btn-warning dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <%= I18n.t('actions.export') %> <span class="caret"></span>
+        </button>
+        <ul class="dropdown-menu">
+          <li><a href="#" class="dual-form-submit" data-method="URL" data-url="<%= rails_admin.customer_cost_graph_path(format: "csv") %>"><i class="icon-download"></i> <%= I18n.t('labels.data_only') %></a></li>
+          <li>
+            <a href="#" class="dual-form-submit" data-method="METHOD" data-method-name="exportPlotImage" data-method-params="customer-cost-chart-area">
+              <i class="icon-picture"></i> <%= I18n.t('labels.image_only') %>
+            </a>
+          </li>
+          <li role="separator" class="divider"></li>
+          <li><a href="#" class="dual-form-submit" data-method="URL" data-url="<%= rails_admin.customer_cost_graph_path(format: "pdf") %>"><i class="icon-list"></i> <%= I18n.t('labels.all_as_pdf') %></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<% end -%>
+
+<% unless @errors.blank? %>
+<% @errors.each do |error| %>
+<div class="alert alert-danger" role="alert">
+  <%= error %>
+</div>
+<% end %>
+<% else %>
+<% if @objects_hashes.empty? %>
+<div class="alert alert-warning" role="alert">
+  <%= I18n.t('messages.no_items_found') %>
+</div>
+<% else %>
+<div class="panel panel-success">
+  <div class="panel-heading">
+    <h3><%= get_human_cost_scope_title(params[:scope]) %></h3>
+  </div>
+  <div class="panel-body">
+    <div id="customer-cost-chart-area">
+      <div class="sk-folding-cube">
+        <div class="sk-cube1 sk-cube"></div>
+        <div class="sk-cube2 sk-cube"></div>
+        <div class="sk-cube4 sk-cube"></div>
+        <div class="sk-cube3 sk-cube"></div>
+      </div>
+    </div>
+    <% if @scope == SubCategory %>
+    <div class='subcategory_html_data' data-action-names='<%= raw @objects_hashes.map{|item| item[:item_name] }.to_json %>' data-total-cost='<%= raw @objects_hashes.map{|item| [item[:item_name], item[:total_cost].round(2)] }.to_json %>' ></div>
+    <% else %>
+    <div class='non_subcategory_html_data' data-line='<%= raw @objects_hashes.map{|item| [item[:item_name], item[:item_cost].round(2)] }.to_json %>' data-bar='<%= raw @objects_hashes.map{|item| [item[:item_name], item[:total_cost].round(2)] }.to_json %>' ></div>
+    <% end %>
+  </div>
+  <table class="table table-bordered" id="chart-table">
+    <thead>
+      <tr>
+        <th class="text-center"><%= @scope.model_name.human rescue "" %></th>
+        <th class="text-center"><%= I18n.t("labels.customer_cost_graph.total_duration") %></th>
+        <th class="text-center"><%= I18n.t("labels.customer_cost_graph.total_cost") %></th>
+        <% if @scope != SubCategory %>
+        <th class="text-center"><%= I18n.t("labels.customer_cost_graph.total_count") %></th>
+        <th class="text-center"><%= I18n.t("labels.customer_cost_graph.item_cost") %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% @objects_hashes.each do |item| %>
+      <tr>
+        <td><%= item[:item_name] %></td>
+        <td><%= format_chart_text_value :total_duration, item[:total_duration] %></td>
+        <td><%= format_chart_text_value :total_cost, item[:total_cost] %></td>
+        <% if @scope != SubCategory %>
+        <td><%= format_chart_text_value :total_count, item[:total_count] %></td>
+        <td><%= format_chart_text_value :item_cost, item[:item_cost] %></td>
+        <% end %>
+      </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<div>
+</div>
+
+<% end %>
+<% end %>
+
+<%= render partial: 'date_script'%>

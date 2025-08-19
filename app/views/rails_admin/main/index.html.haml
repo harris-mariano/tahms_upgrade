@@ -1,0 +1,366 @@
+:ruby
+  require 'rails_admin/config/fields/types/datetime.rb'
+  query = params[:query]
+  params = request.params.except(:authenticity_token, :action, :controller, :utf8, :bulk_export, :_pjax)
+  params.delete(:query) if params[:query].blank?
+  params.delete(:sort_reverse) unless params[:sort_reverse] == 'true'
+  sort_reverse = params[:sort_reverse]
+  sort = params[:sort]
+  params.delete(:sort) if params[:sort] == @model_config.list.sort_by.to_s
+
+  export_action = RailsAdmin::Config::Actions.find(:export, { controller: self.controller, abstract_model: @abstract_model })
+  export_action = nil unless export_action && authorized?(export_action.authorization_key, @abstract_model)
+
+  description = RailsAdmin.config(@abstract_model.model_name).description
+  properties = @model_config.list.with(controller: self.controller, view: self, object: @abstract_model.model.new).visible_fields
+  # columns paginate
+  @filterable_fields = @model_config.list.fields.select(&:filterable?)
+  sets = get_column_sets(properties)
+  properties = sets[params[:set].to_i] || []
+  other_left = ((params[:set].to_i - 1) >= 0) && sets[params[:set].to_i - 1].present?
+  other_right = sets[params[:set].to_i + 1].present?
+  @index = 0
+  @ordered_filters = (params[:f] || @model_config.list.filters).inject({}) { |memo, filter|
+    field_name = filter.is_a?(Array) ? filter.first : filter
+  (filter.is_a?(Array) ? filter.last : { (@index += 1) => { "v" => '' } }) .each do |index, filter_hash|
+      unless filter_hash['disabled']
+        memo[index] = { field_name => filter_hash }
+      else
+        params[:f].delete(field_name)
+      end
+    end
+    memo
+  }.to_a.sort_by(&:first)
+
+  @ordered_filter_string = @ordered_filters.map do |duplet|
+    filter_index = duplet[0]
+    filter_for_field = duplet[1]
+    filter_name = filter_for_field.keys.first
+    filter_hash = filter_for_field.values.first
+    field = @filterable_fields.find{ |field| field.name == filter_name.to_sym }
+    next unless field
+    field_options = case field.type
+    when :enum
+      options_for_select(field.with(object: @abstract_model.model.new).enum, filter_hash['v'])
+    else
+      ''
+    end
+    %{
+      $.filters.append(#{field.label.to_json}, #{field.name.to_json}, #{field.type.to_json}, #{filter_hash['v'].to_json}, #{filter_hash['o'].to_json}, #{field_options.to_json}, #{filter_index.to_json});
+    }
+  end.join.html_safe if @ordered_filters
+
+
+= content_for :contextual_tabs do
+  = bulk_menu
+  - if @filterable_fields.present?
+    %li.dropdown{style: 'float:right'}
+      %a.dropdown-toggle{href: '#', :'data-toggle' => "dropdown"}
+        = t('admin.misc.add_filter')
+        %b.caret
+      %ul.dropdown-menu#filters{style: 'left:auto; right:0;'}
+        - @filterable_fields.each do |field|
+          - field_options = case field.type
+          - when :enum
+            - options_for_select(field.with(object: @abstract_model.model.new).enum)
+          - else
+            - ''
+          %li
+            %a{href: '#', :"data-field-label" => field.label, :"data-field-name" => field.name, :"data-field-options" => field_options.html_safe, :"data-field-type" => field.type, :"data-field-value" => ""}= capitalize_first_letter(field.label)
+
+#list
+  %script
+    jQuery(function($) {
+    $.filters.options.regional = {
+    datePicker: {
+    dateFormat: #{raw I18n.t("admin.misc.filter_date_format", default: I18n.t("admin.misc.filter_date_format", locale: :en)).to_json},
+    dayNames: #{raw RailsAdmin::Config::Fields::Types::Datetime.day_names.to_json},
+    dayNamesShort: #{raw RailsAdmin::Config::Fields::Types::Datetime.abbr_day_names.to_json},
+    dayNamesMin: #{raw RailsAdmin::Config::Fields::Types::Datetime.abbr_day_names.to_json},
+    firstDay: "1",
+    monthNames: #{raw RailsAdmin::Config::Fields::Types::Datetime.month_names.to_json},
+    monthNamesShort: #{raw RailsAdmin::Config::Fields::Types::Datetime.abbr_month_names.to_json}
+    }
+    }
+    = @ordered_filter_string
+    });
+
+  %style
+    - properties.select{ |p| p.column_width.present? }.each do |property|
+      = "#list th.#{property.css_class} { width: #{property.column_width}px; min-width: #{property.column_width}px; }"
+      = "#list td.#{property.css_class} { max-width: #{property.column_width}px; }"
+  = form_tag(index_path(params.except(*%w[page f query from to])), method: :post, class: "form-inline filter-form") do
+    .well
+      - if @abstract_model.model.include?(TimeScopable)
+        %div
+          .input-group
+            = label_tag :from, "From:", class: "input-group-addon"
+            = text_field_tag(:from, request.params[:from], class: "date form-control")
+            = label_tag :to, "To:", class: "input-group-addon"
+            = text_field_tag(:to, request.params[:to], class: "date form-control")
+          %br
+          = raw '<small><a id="click-today">today</a> / <a id="click-this-week">this week</a> / <a id="click-this-month">this month</a> / <a id="click-last-month">last month</a></small>'
+        %hr
+        = render partial: 'date_script'
+      %span#filters_box
+      %hr.filters_box{style: "display:#{@ordered_filters.empty? ? 'none' : 'block'}"}
+      .input-group
+        - if "#{@abstract_model}" != "SystemNotification"
+          %input.form-control.input-small{name: "query", type: "search", value: query, placeholder: t("admin.misc.filter")}
+
+        %span.input-group-btn
+          %button.btn.btn-primary{type: "submit", :'data-disable-with' => "<i class='icon-white icon-refresh'></i> ".html_safe + t("admin.misc.refresh")}
+            %i.icon-white.icon-refresh
+            = t("admin.misc.refresh")
+      - if export_action
+        %span{style: 'float:right'}= link_to "Export", "#", class: 'btn btn-info', id: "export-button-determine", data: {url: index_path({format: 'csv'})}
+      - if "#{@abstract_model}" != "SystemNotification"
+        %span#helpBlock2.help-block.info
+          - if Admin::Attributes::SEARCHABLE_ATTRIBUTES.key?(@abstract_model.model.name.underscore.to_sym)
+            %p.text-success
+              = t("messages.search_for", attributes: Admin::Attributes::SEARCHABLE_ATTRIBUTES[@abstract_model.model.name.underscore.to_sym].map{|attr| @abstract_model.model.human_attribute_name(attr)}.join(', '))
+
+  - unless @model_config.list.scopes.empty?
+    %ul.nav.nav-tabs#scope_selector
+      - @model_config.list.scopes.each_with_index do |scope, index|
+        - scope = '_all' if scope.nil?
+        %li{class: "#{'active' if scope.to_s == params[:scope] || (params[:scope].blank? && index == 0)}"}
+          %a{href: index_path(params.merge(scope: scope, page: nil)), class: 'pjax'}= I18n.t("admin.scopes.#{@abstract_model.to_param}.#{scope}", default: I18n.t("admin.scopes.#{scope}", default: scope.to_s.titleize))
+
+  = form_tag export_path(model_name: @abstract_model.to_param), method: :post, id: "bulk_form", class: "form" do
+    = hidden_field_tag :bulk_action
+    - if description.present?
+      <b>#{description}</b>
+    %table.table.table-condensed.table-striped
+      %thead
+        %tr
+          %th.shrink
+            %input.toggle{type: "checkbox"}
+          - if other_left
+            %th.other.left.shrink= "..."
+          - properties.each do |property|
+            - selected = (sort == property.name.to_s)
+            - if property.sortable
+              - sort_location = index_path params.except('sort_reverse').except('page').merge(sort: property.name).merge(selected && sort_reverse != "true" ? {sort_reverse: "true"} : {})
+              - sort_direction = (sort_reverse == 'true' ? "headerSortUp" : "headerSortDown" if selected)
+            %th{class: "#{property.sortable && "header pjax" || nil} #{sort_direction if property.sortable && sort_direction} #{property.css_class} #{property.type_css_class}", :'data-href' => (property.sortable && sort_location), rel: "tooltip", title: "#{property.hint}"}= capitalize_first_letter(property.label)
+          - if other_right
+            %th.other.right.shrink= "..."
+          %th.last.shrink
+      %tbody
+        - @objects = @objects.includes(:branch, :user_team) if @objects.first.class == UserWorkLog
+        - @objects.each do |object|
+          // will not check validity of UserWorkLog or UserTaskLog
+          // but will use client side validation for optimization
+          - should_check_validity = !(object.class == UserWorkLog || object.class == UserTaskLog)
+          - if should_check_validity
+            - is_invalid = !object.valid?
+          %tr{class: "#{@abstract_model.param_key}_row #{'bg-danger' if is_invalid || is_notifiable?(object)}"}
+            %td
+              = check_box_tag "bulk_ids[]", object.id, false
+              - if is_invalid
+                = content_tag(:span, "!", class: "badge badge-important")
+            - if @other_left_link ||= other_left && index_path(params.except('set').merge(params[:set].to_i != 1 ? {set: (params[:set].to_i - 1)} : {}))
+              %td.other.left= link_to "...", @other_left_link, class: 'pjax'
+            - properties.map{ |property| property.bind(:object, object) }.each do |property|
+              - value = property.pretty_value
+              %td{class: "#{property.css_class} #{property.type_css_class}", title: strip_tags(value.to_s)}= value
+            - if @other_right_link ||= other_right && index_path(params.merge(set: (params[:set].to_i + 1)))
+              %td.other.right= link_to "...", @other_right_link, class: 'pjax'
+            %td.last.links
+              %ul.inline.list-inline= menu_for :member, @abstract_model, object, true
+    - if @objects.respond_to?(:total_count)
+      - total_count = @objects.total_count.to_i
+      .row
+        .col-md-6= paginate(@objects, theme: 'twitter-bootstrap', remote: true) unless params[:all]
+      .row
+        .col-md-6= link_to(t("admin.misc.show_all"), index_path(params.merge(all: true)), class: "show-all btn btn-default clearfix pjax") unless total_count > 100 || total_count <= @objects.to_a.size
+      %br
+      .clearfix.total-count= "#{total_count} #{@model_config.pluralize(total_count).downcase}"
+    - else
+      .clearfix.total-count= "#{@objects.size} #{@model_config.pluralize(@objects.size).downcase}"
+
+= render partial: 'miscellaneous_script'
+
+:javascript
+  function stop_actions(e) {
+    var item_name = $(this).data().fieldName;
+    var filter = $('select[name*="f[' + item_name +']"]');
+
+    if(filter.length > 0) {
+      e.stopPropagation();
+      $(this).closest(".dropdown").children(".dropdown-toggle").dropdown("toggle");
+      filter.closest(".filter").animate({backgroundColor:'red'}, 300);
+      setTimeout(function(){
+        filter.closest(".filter").animate({backgroundColor:'transparent'}, 1000);
+      },1000);
+    }
+  }
+
+  function bulk_action_redirect(e){
+    var url     = $(this).attr('href');
+    var form    = $('<form action="' + url + '" method="POST"></form>');
+    var values  = $("#bulk_form").children().clone();
+
+    form.append(values);
+    form.find("#bulk_action").val("export");
+    form.find("input[name='bulk_ids[]']").each(function(){
+      $(this).prop('checked', true);
+    });
+    form.submit();
+
+    return false;
+  }
+
+  function determine_which_export(){
+    if($("[name='bulk_ids[]']:checked").length > 0){
+      bulk_export_from_checked()
+    } else {
+      var url = $(this).data('url');
+      bulk_export_from_filter(url)
+    }
+  }
+
+  function bulk_export_from_checked(){
+    var form = $("#bulk_form").clone();
+
+    form.append("<input name='send_data' value='true' />");
+    form.append("<input name='all' value='true' />");
+    form.append("<input name='return_to' value='" + location.href + "' />");
+    form.append("<input name='csv_options[generator][col_sep]' value=',' />");
+    form.append("<input name='csv' value='' />");
+
+    form.submit();
+
+    return false
+  }
+
+  function bulk_export_from_filter(url){
+    var form    = $('<form action="' + url + '" method="POST" style="display: none;"></form>');
+    var values  = $(".filter-form").children().clone();
+    var token = $('meta[name="csrf-token"]').attr('content');
+
+    form.append(values);
+    form.append("<input name='export_filtered' value='1' />");
+    form.append("<input name='send_data' value='1' />");
+    form.append("<input name='authenticity_token' value='" + token + "' />");
+    form.append("<input name='all' value='true' />");
+
+    if(QueryString.sort){
+      form.append("<input name='sort' value='" + QueryString.sort + "' />");
+    }
+
+    if(QueryString.sort_reverse){
+      form.append("<input name='sort_reverse' value='" + QueryString.sort_reverse + "' />");
+    }
+    $(document.body).append(form);
+    form.submit();
+    form.remove();
+    return false;
+  }
+
+  function bulk_action_from_filter(){
+    var url     = $(this).attr('href');
+    var form    = $('<form action="' + url + '" method="POST"></form>');
+    var values  = $(".filter-form").children().clone();
+    var token = $('meta[name="csrf-token"]').attr('content');
+
+    form.append(values);
+    form.append("<input name='export_filtered' value='1' />");
+    form.append("<input name='send_data' value='1' />");
+    form.append("<input name='authenticity_token' value='" + token + "' />");
+    form.append("<input name='all' value='true' />");
+
+    if(QueryString.sort){
+      form.append("<input name='sort' value='" + QueryString.sort + "' />");
+    }
+
+    if(QueryString.sort_reverse){
+      form.append("<input name='sort_reverse' value='" + QueryString.sort_reverse + "' />");
+    }
+
+    form.submit();
+
+    return false;
+  }
+
+  var QueryString = function () {
+    // This function is anonymous, is executed immediately and
+    // the return value is assigned to QueryString!
+    var query_string = {};
+    var query = window.location.search.substring(1);
+    var vars = query.split("&");
+    for (var i=0;i<vars.length;i++) {
+      var pair = vars[i].split("=");
+          // If first entry with this name
+      if (typeof query_string[pair[0]] === "undefined") {
+        query_string[pair[0]] = decodeURIComponent(pair[1]);
+          // If second entry with this name
+      } else if (typeof query_string[pair[0]] === "string") {
+        var arr = [ query_string[pair[0]],decodeURIComponent(pair[1]) ];
+        query_string[pair[0]] = arr;
+          // If third or later entry with this name
+      } else {
+        query_string[pair[0]].push(decodeURIComponent(pair[1]));
+      }
+    }
+      return query_string;
+  }();
+
+  //Document Ready:
+  $(function() {
+    $('#filters [data-field-type="enum"]').click(stop_actions);
+    $(".export-found-button").click(bulk_action_redirect);
+    $(".export-filter-button").click(bulk_action_from_filter);
+    $("#export-button-determine").click(determine_which_export);
+
+    // Validation check of UserTaskLog
+    $('.user_task_log_row .user_id_field[title="-"]').parent().removeClass('bg-danger').addClass('bg-danger')
+    $('.user_task_log_row .branch_id_field[title="-"]').parent().removeClass('bg-danger').addClass('bg-danger')
+    $('.user_task_log_row .user_team_id_field[title="-"]').parent().removeClass('bg-danger').addClass('bg-danger')
+    $('.user_task_log_row .category_id_field[title="-"]').parent().removeClass('bg-danger').addClass('bg-danger')
+    $('.user_task_log_row .action_id_field[title="-"]').parent().removeClass('bg-danger').addClass('bg-danger')
+
+    // Validation check of UserWorkLog
+    $('.user_work_log_row .user_id_field[title="-"]').parent().removeClass('bg-danger').addClass('bg-danger')
+    $('.user_work_log_row .branch_id_field[title="-"]').parent().removeClass('bg-danger').addClass('bg-danger')
+    $('.user_work_log_row .user_team_id_field[title="-"]').parent().removeClass('bg-danger').addClass('bg-danger')
+
+    // Validation check of UserWorkLog work_start and work_end
+    $.each($('.user_work_log_row .work_duration_field'), function(){
+      var workDuration = $(this).attr('title')
+
+      if (workDuration.startsWith("-")) {
+        $(this).parent().removeClass('bg-danger').addClass('bg-danger')
+      }
+    })
+
+    // Validation check of UserTaskLog task_start and task_end
+    $.each($('.user_task_log_row .task_duration_field'), function(){
+      var taskDuration = $(this).attr('title')
+
+      if (taskDuration.startsWith("-")) {
+        $(this).parent().removeClass('bg-danger').addClass('bg-danger')
+      }
+    })
+
+    // Badge Displayer
+    $.each($('.user_task_log_row'), function(){
+      if($(this).hasClass('bg-danger')) {
+        $(this).find('input[type="checkbox"]').parent().find('span').remove()
+        $(this).find('input[type="checkbox"]').parent().append('<span class="badge badge-important">!</span>')
+      }
+    })
+
+    $.each($('.user_work_log_row'), function(){
+      if($(this).hasClass('bg-danger')) {
+        $(this).find('input[type="checkbox"]').parent().find('span').remove()
+        $(this).find('input[type="checkbox"]').parent().append('<span class="badge badge-important">!</span>')
+      }
+    })
+  });
+
+:css
+  .export-links {
+    margin-left: 10px;
+  }

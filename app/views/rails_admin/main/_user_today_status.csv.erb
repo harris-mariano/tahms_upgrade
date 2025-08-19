@@ -1,0 +1,10 @@
+<% timeformat = t('time.formats.long') -%>
+<%= CSV.generate_line(["Name", "Start Time", "End Time", "Latest Task"]) -%>
+<% @objects.each do |obj| -%>
+<%= CSV.generate_line([
+  obj.name,
+  obj.user_task_logs.last.task_start.strftime(timeformat),
+  obj.user_task_logs.last.task_end.blank? ? "-" : obj.user_task_logs.last.task_end.strftime(timeformat),
+  obj.user_task_logs.last.current_activity
+  ]).html_safe -%>
+<% end -%>

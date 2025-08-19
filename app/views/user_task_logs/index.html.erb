@@ -1,0 +1,22 @@
+<div id="task_history_filter">
+	<div class="row">
+		<div class="col-xs-12">
+			<div class="panel panel-default">
+				<div class="panel-heading"><%= I18n.t('labels.filters') %></div>
+				<div class="panel-body">
+					<%= render :partial => "task_history_filters" %>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="task_history_logs">
+	<div class="row">
+		<div class="col-xs-12">
+      <%= render :partial => "task_history" %>
+		</div>
+	</div>
+</div>
+
+<%= render partial: 'shared/error_modals' %>

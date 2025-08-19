@@ -1,0 +1,16 @@
+# Ignore all log files and tmp files
+/log
+/tmp
+
+# Ignore backup & swap files
+*~
+*.swp
+.DS_Store
+
+# Ignore the default SQLite databases
+/db/*.sqlite3
+/db/*.sqlite3-journal
+
+/public/assets/*
+/public/manuals
+/public/manuals/*

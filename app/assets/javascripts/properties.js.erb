@@ -1,0 +1,36 @@
+var CONSTANTS = Object.freeze({
+  ADMIN_FORM_PURPOSE: Object.freeze({
+    LIST_ITEMS: "<%= Admin::FormPurpose::LIST_ITEMS %>",
+    TASK_END_CHECK: "<%= Admin::FormPurpose::TASK_END_CHECK %>",
+    WORK_END_CHECK: "<%= Admin::FormPurpose::WORK_END_CHECK %>",
+    TASK_END_EXEC: "<%= Admin::FormPurpose::TASK_END_EXEC %>",
+    WORK_END_EXEC: "<%= Admin::FormPurpose::WORK_END_EXEC %>"
+  }),
+  RESPONSE_CODES: Object.freeze({
+    SUCCESS: <%= API::ResponseCodes::SUCCESS %>,
+    BAD_REQUEST: <%= API::ResponseCodes::BAD_REQUEST %>,
+    UNAUTHORIZED: <%= API::ResponseCodes::UNAUTHORIZED %>,
+    VALIDATION_FAILED: <%= API::ResponseCodes::VALIDATION_FAILED %>,
+    WORKLOG_ALREADY_END: <%= API::ResponseCodes::WORKLOG_ALREADY_END %>,
+    TASKLOG_ALREADY_END: <%= API::ResponseCodes::TASKLOG_ALREADY_END %>,
+    ASSOCIATION_UNENDED: <%= API::ResponseCodes::ASSOCIATION_UNENDED %>,
+    ACTIVERECORD_MYSQL: <%= API::ResponseCodes::ACTIVERECORD_MYSQL %>
+  }),
+  DEFAULT_PROPERTIES: Object.freeze({
+    MAIN_CATEGORY: "<%= DefaultProperties::MainCategories::WORK %>"
+  }),
+  NOTIFICATION: "<%= image_path('notification.png') %>",
+  SORT: Object.freeze({
+    ASCENDING: '<%= Sort::ASCENDING %>',
+    DESCENDING: '<%= Sort::DESCENDING %>'
+  }),
+  MANUAL: {
+    FILE_SIZE_MAX: <%= Manual::FILE_SIZE_MAX %>
+  },
+  SYSTEM_NOTIFICATION_LIMIT: 5
+});
+
+var RAILS_PATHS = Object.freeze({
+  PROFILE_SETTINGS_PATH: "<%= Rails.application.routes.url_helpers.settings_profiles_path %>",
+  SYSTEM_NOTIFICATIONS_PATH: "<%= RailsAdmin::Engine.routes.url_helpers.index_path(model_name: :system_notification, compact: true, scope: :unread) %>"
+})

@@ -1,0 +1,43 @@
+<% if @time_sums.present? %>
+  <div id='bulk_form'>
+    <table class='table work-logs-ratio__table'>
+      <thead>
+        <tr>
+          <th class='work-logs-ratio__header--employee-number'><%= t('activerecord.attributes.user.employee_number')%></th>
+          <th><%= t('activerecord.attributes.user.name')%></th>
+          <th><%= t('activerecord.models.branch.one') %></th>
+          <th><%= t('activerecord.models.user_team.one') %></th>
+          <th><%= t('activerecord.models.company.one')%></th>
+          <th><%= t('activerecord.models.game.one')%></th>
+          <th class='work-logs-ratio__header--task-time'><%= t('labels.work_logs_ratio.task_time')%></th>
+          <th class='work-logs-ratio__header--total-work-ratio'><%= t('labels.work_logs_ratio.total_work_ratio')%></th>
+          <th class='work-logs-ratio__header--work-time'><%= t('labels.work_logs_ratio.work_time')%></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @time_sums.each do |ids, task_time| %>
+          <% user_id, game_id = ids %>
+          <% user = @users.select{ |user| user.id == user_id }[0] %>
+          <% game = @games.select{ |game| game.id == game_id }[0] %>
+          <% total_work = @user_time_sums[user_id] %>
+
+          <tr>
+            <td class='text-center'><%= user.employee_number || '---' %></td>
+            <td><%= user.name %></td>
+            <td><%= user.branch.try(:name) || '---' %></td>
+            <td><%= user.user_team.try(:name) || '---' %></td>
+            <td><%= game.try(:company).try(:name) || '---' %></td>
+            <td><%= game.try(:name) || '---' %></td>
+            <td><%= task_time %></td>
+            <td><%= (task_time.to_f / total_work).round(6) %></td>
+            <td><%= total_work %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% elsif @time_sums.blank? && params[:submitted].present? %>
+  <div class="alert alert-warning" role="alert">
+    <%= I18n.t('messages.no_items_found')%>
+  </div>
+<% end %>

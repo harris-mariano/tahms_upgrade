@@ -1,0 +1,195 @@
+<% @messages.each do |message| %>
+  <div class="alert alert-<%= message[:type] %>" role="alert">
+    <%= message[:message] %>
+  </div>
+<% end %>
+
+<div>
+  <div>
+    <h3>
+      <span><%= I18n.t("admin.actions.index.title", model_label_plural: Manual.model_name.human) %></span>
+      <% if can_edit?(:site_manual) %>
+      <small class="pull-right">
+        <%= button_tag I18n.t("admin.actions.new.menu"), class: "btn btn-default btn-sm form-trigger", data: {toggle: "modal", target: "#manual-modal-form", item: @manual.to_json(only: [:version, :id, :active_flag]), label: I18n.t("admin.actions.new.breadcrumb") }%>
+      </small>
+      <% end %>
+    </h3>
+  </div>
+  <hr />
+  <div>
+    <% if @manuals.count.zero? %>
+    <%= I18n.t("messages.no_items_found") %>
+    <% else %>
+    <table class="table table-bordered table-hover">
+      <thead>
+        <tr>
+          <th><%= Manual.human_attribute_name :version %></th>
+          <th><%= Manual.human_attribute_name :active_flag %></th>
+          <th><%= Manual.human_attribute_name :created_at %></th>
+          <th><%= Manual.human_attribute_name :updated_at %></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @manuals.each do |manual| %>
+        <%
+        en_path = site_manual_path(id: manual.id, locale: :en, purpose: Admin::SiteManual::DOWNLOAD_PURPOSE, format: :pdf) if manual.en_downloadable?
+        ja_path = site_manual_path(id: manual.id, locale: :ja, purpose: Admin::SiteManual::DOWNLOAD_PURPOSE, format: :pdf) if manual.ja_downloadable?
+
+        update_data = {
+          toggle: "modal",
+          target: "#manual-modal-form",
+          item: manual.to_json(only: [:version, :id, :active_flag]),
+          label: I18n.t("admin.actions.edit.breadcrumb"),
+          en_path: en_path,
+          ja_path: ja_path
+        }
+
+        version_delete_data = {
+          confirm: I18n.t("messages.delete_object_prompt", model_name: Manual.human_attribute_name(:version)),
+          title: I18n.t("admin.actions.delete.title", model_label: Manual.model_name.human, object_label: manual.version),
+          :method => :delete
+        }
+        %>
+        <tr class="<%= 'bg-success' if manual.active_flag == Manual::ACTIVE %>">
+          <td><%= manual.version %></td>
+          <td><%= I18n.t("labels.#{ 'in' if manual.active_flag != Manual::ACTIVE }active") %></td>
+          <td><%= manual.created_at.strftime("%m-%d-%Y %H:%M") %></td>
+          <td><%= manual.updated_at.strftime("%m-%d-%Y %H:%M") %></td>
+          <td class="text-center allow-overflow">
+            <% if can_edit?(:site_manual) %>
+            <%= button_tag class: "btn btn-default btn-xs form-trigger", data: update_data do %>
+            <i class="icon-pencil"></i>
+            <% end %>
+
+            <% if !manual.en_downloadable? && !manual.ja_downloadable? %>
+            <%= link_to site_manual_path(id: manual.id), class: "btn btn-xs btn-default", data: version_delete_data do %>
+            <i class="icon-remove"></i>
+            <% end %>
+            <% else %>
+            <div class="btn-group">
+              <button class="btn btn-default btn-xs dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="fa fa-remove" aria-hidden="true"></i> <span class="caret"></span>
+              </button>
+              <ul class="dropdown-menu">
+                <li>
+                  <%= link_to Manual.human_attribute_name(:version), site_manual_path(id: manual.id), data: version_delete_data %>
+                </li>
+
+                <% if manual.en_downloadable? %>
+                <%
+                en_delete_data = {
+                  confirm: I18n.t("messages.delete_object_prompt", model_name: Manual.model_name.human),
+                  title: I18n.t("admin.actions.delete.title", model_label: Manual.model_name.human, object_label: "#{manual.version}: #{Manual.human_attribute_name(:en_file)}"),
+                  :method => :delete
+                }
+                %>
+                <li>
+                  <%= link_to Manual.human_attribute_name(:en_file), site_manual_path(id: manual.id, locale: :en), data: en_delete_data %>
+                </li>
+                <% end %>
+
+                <% if manual.ja_downloadable? %>
+                <%
+                ja_delete_data = {
+                  confirm: I18n.t("messages.delete_object_prompt", model_name: Manual.model_name.human),
+                  title: I18n.t("admin.actions.delete.title", model_label: Manual.model_name.human, object_label: "#{manual.version}: #{Manual.human_attribute_name(:ja_file)}"),
+                  :method => :delete
+                }
+                %>
+                <li>
+                  <%= link_to Manual.human_attribute_name(:ja_file), site_manual_path(id: manual.id, locale: :ja), data: ja_delete_data %>
+                </li>
+                <% end %>
+              </ul>
+            </div>
+            <% end %>
+            <% end %>
+
+            <div class="btn-group">
+              <button class="btn btn-default btn-xs dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" <%= 'disabled' if en_path.blank? && ja_path.blank? %> >
+                <i class="fa fa-download" aria-hidden="true"></i> <span class="caret"></span>
+              </button>
+              <ul class="dropdown-menu">
+                <% unless en_path.blank? %>
+                <li><%= link_to I18n.t("labels.en"), en_path, target: "_blank" %></li>
+                <% end %>
+
+                <% unless ja_path.blank? %>
+                <li><%= link_to I18n.t("labels.ja"), ja_path, target: "_blank" %></li>
+                <% end %>
+              </ul>
+            </div>
+          </td>
+        </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <div class="text-center"><%= paginate @manuals %></div>
+    <% end %>
+  </div>
+</div>
+
+<!-- Form Modal -->
+<div class="modal fade" id="manual-modal-form" tabindex="-1" role="dialog" aria-labelledby="manual-modal-label">
+  <div class="modal-dialog" role="document">
+    <%= form_for @manual, url: site_manual_path(id: @manual.id), html: {id: "manual-form", class: "form-horizontal"} do |f| %>
+    <%= f.hidden_field :id %>
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title" id="manual-modal-label"><%= Manual.model_name.human %> <small class="action"></small></h4>
+      </div>
+      <div class="modal-body row">
+        <div class="notes alert-info">
+          <div><%= I18n.t("messages.upload_file_guide", limit: Manual::MAX_SIZE_MBTS.to_i) %></div>
+        </div>
+        <div class="validation-messages"></div>
+        <div class="form-group">
+          <%= f.label :version, class: "col-sm-4 control-label" %>
+          <div class="col-sm-8">
+            <%= f.text_field :version, class: "form-control" %>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :active_flag, class: "col-sm-4 control-label" %>
+          <div class="col-sm-8">
+            <div class="switch-field">
+              <%= f.radio_button :active_flag, Manual::ACTIVE %>
+              <label for="manual_active_flag_<%= Manual::ACTIVE %>" data-toggle="tooltip" data-placement="top" title="<%= I18n.t("labels.active") %>">
+                <i class="fa fa-thumbs-up"></i> <span class="text"><%= I18n.t("labels.active") %></span>
+              </label>
+
+              <%= f.radio_button :active_flag, Manual::INACTIVE %>
+              <label for="manual_active_flag_<%= Manual::INACTIVE %>" data-toggle="tooltip" data-placement="top" title="<%= I18n.t("labels.inactive") %>">
+                <i class="fa fa-thumbs-down"></i> <span class="text"><%= I18n.t("labels.inactive") %></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :en_file, class: "col-sm-4 control-label" %>
+          <div class="col-sm-8">
+            <%= f.file_field :en_file, data: {invalid: "#{Manual.human_attribute_name(:en_file)}: #{I18n.t('messages.upload_exceeds_max', size: "#{Manual::MAX_SIZE_MBTS}#{I18n.t("number.human.storage_units.units.mb")}")}"} %>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :ja_file, class: "col-sm-4 control-label" %>
+          <div class="col-sm-8">
+            <%= f.file_field :ja_file, data: {invalid: "#{Manual.human_attribute_name(:ja_file)}: #{I18n.t('messages.upload_exceeds_max', size: "#{Manual::MAX_SIZE_MBTS}#{I18n.t("number.human.storage_units.units.mb")}")}"} %>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal"><%= I18n.t("actions.cancel") %></button>
+        <button type="submit" class="btn btn-primary"><%= I18n.t("admin.form.save") %></button>
+      </div>
+    </div>
+    <% end %>
+  </div>
+</div>
+
+<%= render partial: 'site_manual'%>

@@ -1,0 +1,17 @@
+<% average_times = get_average_times(current_user) %>
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <% average_times.keys.each do |key| %>
+        <th><%= I18n.t("labels.#{key}") %></th>
+      <% end %>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <% average_times.each do |key, value| %>
+        <td id="user_work_log_<%= key %>"><%= duration_string value %></td>
+      <% end %>
+    </tr>
+  </tbody>
+</table>

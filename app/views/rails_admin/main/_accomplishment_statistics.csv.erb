@@ -1,0 +1,12 @@
+<%= CSV.generate_line(["#{t("labels.from")}: #{params[:from]}", "#{t("labels.to")}: #{params[:to]}", "#{Branch.model_name.human}: #{Branch.where(id: params[:branch_id]).first.try(:name) || t("labels.all_model", model_name: Branch.model_name.human)}"]).html_safe -%>
+<%= CSV.generate_line(["#{UserTeam.model_name.human}: #{UserTeam.where(id: params[:team_id]).first.try(:name) || t("labels.all_model", model_name: UserTeam.model_name.human)}", "#{User.model_name.human}: #{User.where(id: params[:user_id]).first.try(:name) || t("labels.all_model", model_name: User.model_name.human)}"]).html_safe -%>
+
+<% Admin::Fields::Accomplishments::TYPES.each do |type| -%>
+<% header = Admin::Fields::Accomplishments::MAIN_CATEGORIES.map do |field| -%>
+<% (t("labels.#{(field == "count" && Admin::Fields::Accomplishments::WORK_SUMMARY_TYPE == type) ? "work_#{field}" : field}")).titleize -%>
+<% end -%>
+<%= CSV.generate_line(header).html_safe -%>
+<% @objects[type].each do |item| -%>
+<%= CSV.generate_line([item[:key], duration_string(item[:summary_time] || 0), duration_string((item[:average_time] || 0).to_i), (item[:count] || 0)]).html_safe -%>
+<% end -%>
+<% end -%>

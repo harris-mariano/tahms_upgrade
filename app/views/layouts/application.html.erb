@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title><%= "#{I18n.t('project_title_no_version')} #{Version::CURRENT_VERSION}"%></title>
+  <%= stylesheet_link_tag    'application', media: 'all' %>
+	<%= javascript_include_tag "https://www.google.com/jsapi", 'chartkick' %>
+  <%= javascript_include_tag 'application' %>
+  <%= javascript_include_tag "i18n" %>
+  <%= javascript_include_tag "translations" %>
+ 	<link rel="stylesheet" href="//code.jquery.com/ui/1.11.3/themes/smoothness/jquery-ui.css">
+	<script src="//code.jquery.com/ui/1.11.3/jquery-ui.js"></script>
+	<%= csrf_meta_tags %>
+</head>
+
+<body data-no-turbolink>
+  <div id="pure-content" data-logged-out="<%= current_user.nil? %>">
+    <div id="heading-content">
+      <%= add_system_message unless current_user.nil? %>
+      <%= render :partial => "shared/navigation_bar" %>
+    </div>
+    <div id="main-content">
+      <%= render :partial => "shared/logout_modal" %>
+      <div id="flash">
+        <% flash.each do |key, value| %>
+        <% if key.to_s == "system" && !value.blank? %>
+        <div class="alert alert-warning alert-dismissible" role="alert">
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+          <%= value %>
+        </div>
+        <% elsif !value.blank? %>
+        <div class="alert alert-danger alert-dismissible" role="alert">
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          <%= content_tag(:div, value, data: {type: key}) %>
+        </div>
+        <% end %>
+        <% end %>
+      </div>
+      <%= yield %>
+    </div>
+    <div id="footer-content">
+      <%= render :partial => "shared/footer" %>
+    </div>
+  </div>
+	<%= render partial: 'shared/locale_data' %>
+</body>
+</html>

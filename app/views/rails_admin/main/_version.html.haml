@@ -1,0 +1,23 @@
+%table#version.table.table-striped{:data => { :title => "#{@abstract_model} version ##{@version.index + 1} <small>[#{@version.event}]</small>", :rollbackurl => url_for(action: action(:history_index, @abstract_model).action_name, model_name: @abstract_model.to_param, version_id: @version.id), rollback: t("admin.history_rollback.table_headers.rollback"), cancel: t("admin.history_rollback.cancel"), confirm: t("admin.history_rollback.confirm")}}
+  %thead
+    %tr
+      %th= "#{t('admin.history_rollback.table_headers.field')}"
+      %th{:colspan => 3}= "#{t('admin.history_rollback.table_headers.changes')}"
+  %tbody
+    - @version.changeset.sort.each do |changes|
+      - unless ["updated_at", "added_by_id", "updated_by_id"].include?(changes[0])
+        - name = changes[0].dup
+        - if name.include?("_id") && name != 'user_work_log_id'
+          - name.slice!("_id")
+          - with_association = true
+        - else
+          - with_association = false
+        %tr
+          %td= name
+          - if name == 'action'
+            - name = 'SubCategory'
+          - elsif name == 'category'
+            - name = 'MainCategory'
+          %td.original.hide= with_association ? name.camelize.constantize.where(id: changes[1][0]).first.try(:name) : changes[1][0]
+          %td.changed.hide= with_association ? name.camelize.constantize.where(id: changes[1][1]).first.try(:name) : changes[1][1]
+          %td.diff

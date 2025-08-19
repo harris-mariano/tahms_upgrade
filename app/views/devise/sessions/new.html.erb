@@ -1,0 +1,40 @@
+<div class="jumbotron col-sm-6 align-center col-sm-offset-3">
+  <div class="jumbotron-contents">
+    <h1><%= I18n.t("actions.log_in") %></h1>
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: {class: "form-horizontal"}) do |f| %>
+      <div class="form-group">
+        <%= f.label :user_id, nil, class: "col-sm-3 control-label" %>
+        <div class="col-sm-9">
+          <%= f.text_field :user_id, autofocus: true, class: "form-control" %>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :password, nil, class: "col-sm-3 control-label" %>
+        <div class="col-sm-9">
+          <%= f.password_field :password, autocomplete: "off", class: "form-control" %>
+        </div>
+      </div>
+
+      <% if devise_mapping.rememberable? -%>
+        <div class="field">
+          <div class="form-group">
+            <div class="col-sm-offset-3 col-sm-9">
+              <div class="checkbox">
+                <label>
+                  <%= f.check_box :remember_me %> <%= User.human_attribute_name :remember_me %>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end -%>
+
+      <div class="form-group">
+        <div class="col-sm-offset-3 col-sm-9">
+          <%= f.submit I18n.t("actions.log_in"), class: "btn btn-default" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

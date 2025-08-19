@@ -1,0 +1,78 @@
+<% permissions = form.object.find_or_build_permissions! %>
+<div class='col-sm-10'>
+  <div class='col-sm-12 no-padding bordered rounded'>
+    <% previous_category = nil %>
+    <% category_translations = {
+      Permission::MODEL_CATEGORY => I18n.t("admin.page_types.model_pages"),
+      Permission::ADMIN_CATEGORY => I18n.t("admin.page_types.admin_pages"),
+      Permission::FRONT_CATEGORY => I18n.t("admin.page_types.front_pages")
+      } %>
+    <%= form.fields_for :permissions, permissions do |permission_form| %>
+    <% permission = permission_form.object %>
+
+    <%= permission_form.hidden_field :id %>
+    <%= permission_form.hidden_field :key %>
+    <%= permission_form.hidden_field :category %>
+
+    <% if previous_category != permission.category %>
+    <% previous_category = permission.category %>
+    <div class='col-sm-12 bg-<%= permission_color_for(:category, permission.category) %>'>
+      <h4 class='text-center'><%= category_translations[permission.category] %></h4>
+    </div>
+    <div class='col-sm-12 content-line-header bg-<%= permission_color_for(:category, permission.category) %>'>
+      <div class="col-sm-4 text-right"><%= Permission.human_attribute_name :name %></div>
+      <div class="col-sm-4 text-left"><%= Permission.model_name.human %></div>
+      <div class="col-sm-4 text-left"><%= Branch.model_name.human %></div>
+    </div>
+    <% end %>
+
+    <div class='col-sm-12 content-line bg-<%= permission_color_for(:category, permission.category) %>'>
+      <div class="col-sm-4 text-right">
+        <label class='control-label'>
+        <% if link_path = permission_link(permission) %>
+        <%= link_to permission_name(permission), link_path, target: '_blank' %>
+        <% else %>
+        <%= permission_name(permission) %>
+        <% end %>
+        </label>
+      </div>
+      <div class="col-sm-4">
+        <div class="switch-field" id="<%= "#{permission.category}-#{permission.key}-permit" %>">
+          <% [Permission::READ_PERMIT, Permission::EDIT_PERMIT, Permission::HIDE_PERMIT].each do |permit| %>
+          <% for_value = "#{Permission.name.downcase}_#{permission.category}_#{permission.key}_permit_#{permit}" %>
+
+          <% if permit == Permission::READ_PERMIT %>
+          <% class_name ='permission-switch-label-read' %>
+          <% elsif permit == Permission::EDIT_PERMIT %>
+          <% class_name ="permission-switch-label-update #{'hidden' if Permission::UNEDITABLE.include?(permission.key)}" %>
+          <% else %>
+          <% class_name ='permission-switch-label-hidden' %>
+          <% end %>
+
+          <%= permission_form.radio_button :permit, permit, checked: permission.permit == permit, id: for_value %>
+          <%= permission_form.label :permit, for: for_value, data: {toggle: 'tooltip', placement: 'top'}, title: permission_title(permit), class: class_name do %>
+          <i class="fa fa-<%= permission_icon(permit) %>"></i> <span class="text"><%= permission_title(permit) %></span>
+          <% end %>
+          <% end %>
+        </div>
+      </div>
+      <% if permission.branchable? %>
+      <div class="col-sm-4 text-left">
+        <div class="switch-field" id="<%= "#{permission.category}-#{permission.key}-branch" %>">
+          <% [true, false].each do |bool| %>
+          <% for_value = "#{Permission.name.downcase}_#{permission.category}_#{permission.key}_access_all_branch_#{bool}" %>
+
+          <% class_name = bool ? 'permission-switch-label-all-branch' : 'permission-switch-label-own-branch' %>
+
+          <%= permission_form.radio_button :access_all_branch, bool, checked: permission.access_all_branch == bool, id: for_value %>
+          <%= permission_form.label :access_all_branch, for: for_value, data: {toggle: 'tooltip', placement: 'top'}, title: I18n.t("labels.permission_branch_#{bool}"), class: class_name do %>
+          <i class="fa fa-<%= permission_icon_for(:branch, bool) %>"></i> <span class="text"><%= I18n.t("labels.permission_branch_#{bool}") %></span>
+          <% end %>
+          <% end %>
+        </div>
+      </div>
+      <% end %>
+    </div>
+    <% end # Fields for permission %>
+  </div>
+</div>

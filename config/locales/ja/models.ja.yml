@@ -1,0 +1,264 @@
+---
+ja:
+  activerecord:
+    models: &models
+      branch:
+        one:    &branch   "拠点"
+        other:  &branches "拠点"
+      company:
+        one:    &company    "クライアント"
+        other:  &companies  "クライアント"
+      game:
+        one:    &game   "案件名"
+        other:  &games  "案件名"
+      human_cost:
+        one:    &human_cost   "人員原価"
+        other:  &human_costs  "人員原価"
+        rails_admin_nav: "コスト計算"
+      main_category: &main_action
+        one:    &main_category    "分類"
+        other:  &main_categories  "分類"
+      manual: &manual
+        one:    &manual   "マニュアル"
+        other:  &manuals  "マニュアル"
+      notification:
+        one:    &notification   "お知らせ"
+        other:  &notifications  "お知らせ"
+      role:
+        one:    &role   "権限"
+        other:  &roles  "権限"
+      setting:
+        one:    &setting  "Setting"
+        other:  &settings "Settings"
+      sub_category: &sub_action
+        one:    &sub_category   "アクション"
+        other:  &sub_categories "アクション"
+      system_notification: &system_notification
+        one:    &system_notification "System Notification"
+        other:  &system_notifications "System Notifications"
+      task_log_status:
+        one:    &task_log_status    "対応ログ"
+        other:  &task_log_statuses  "対応ログ"
+      user:
+        one:    &user   "ユーザー"
+        other:  &users  "ユーザー"
+      user_task_log:
+        one:    &user_task_log  "履歴"
+        other:  &user_task_logs "履歴"
+      user_team:
+        one:    &user_team  "チーム"
+        other:  &user_teams "チーム"
+      user_work_log:
+        one:    &user_work_log  "総業務時間"
+        other:  &user_work_logs "総業務時間"
+      permission:
+        one:    &permission     "アクセス制限"
+        other:  &permissions    "アクセス制限"
+      user_group:
+        one:    &user_group     "権限グループ"
+        other:  &user_groups    "権限グループ"
+
+
+    model_plurals: &model_plurals
+      branches:           *branches
+      companies:          *companies
+      games:              *games
+      human_costs:        *human_costs
+      main_categories:    *main_categories
+      manuals:            *manuals
+      notifications:      *notifications
+      roles:              *roles
+      settings:           *settings
+      sub_categories:     *sub_categories
+      system_notifications: *system_notifications
+      task_log_statuses:  *task_log_statuses
+      users:              *users
+      user_task_logs:     *user_task_logs
+      user_teams:         *user_teams
+      user_work_logs:     *user_work_logs
+      permissions:        *permissions
+      user_groups:        *user_groups
+
+    model_singulars: &model_singulars
+      branch:           *branch
+      company:          *company
+      game:             *game
+      human_cost:       *human_cost
+      main_category:    *main_category
+      manual:           *manual
+      notification:     *notification
+      role:             *role
+      setting:          *setting
+      sub_category:     *sub_category
+      system_notification: *system_notification
+      task_log_status:  *task_log_status
+      user:             *user
+      user_task_log:    *user_task_log
+      user_team:        *user_team
+      user_work_log:    *user_work_log
+      permission:       *permission
+      user_group:       *user_group
+
+    common_attributes: &common_attributes
+      <<: *models
+      <<: *model_plurals
+      <<: *model_singulars
+      action_id:        アクション
+      category_id:      分類
+      company_id:       クライアント
+      main_category_id: 分類
+      sub_category_id:  アクション
+      user_id:          ユーザー
+      user_team_id:     チーム
+
+      company:    クライアント
+      created_at: 作成
+      deleted:    削除
+      deleted_at: 削除
+      game_id:    案件名
+      id:         ID
+      name:       名前
+      name_lang:  "名前(%{lang})"
+      updated_at: 更新
+      
+      work_start: "総業務時間 START"
+
+      task_end:       "END"
+      task_start:     "START"
+      work_end:      総業務時間 END
+      work_start:    総業務時間 START
+
+      action:
+        <<: *sub_action
+      category:
+        <<: *main_action
+
+    attributes:
+      branch:
+        <<: *common_attributes
+
+      company:
+        <<: *common_attributes
+        wbd_number: 'C-ID'
+
+      game:
+        <<: *common_attributes
+        oss_number: 'OSS-ID'
+
+      human_cost:
+        <<: *common_attributes
+        month: 月
+        year:  年
+        cost:  コスト
+
+      manual:
+        <<: *common_attributes
+        version:      Version
+        en_file:      英語マニュアル
+        ja_file:      日本語マニュアル
+        active_flag:  現在
+
+      main_category:
+        <<: *common_attributes
+
+      notification:
+        <<: *common_attributes
+        message:          通知メッセージ
+        read_flag:        読む
+        sent_flag:        送信済み
+        notification_type: 種類
+        trigger_user:     チェッカー
+        trigger_user_id:  チェッカー
+
+      notification_time:
+        <<: *common_attributes
+        notify_time:  通知時間
+        comment:      コメント
+
+      role:
+        <<: *common_attributes
+
+      setting:
+        <<: *common_attributes
+        auto_end_time: 自動業務停止処理
+        edit_time_lock: "ロック時間"
+
+      sub_category:
+        <<: *common_attributes
+
+      system_notification:
+        <<: *common_attributes
+        notification_type:  種類
+        message_key:        Message
+        target:             Target
+
+      task_log_status:
+        <<: *common_attributes
+        comment:  コメント
+        status:   ステータス
+
+      user:
+        <<: *common_attributes
+        current_sign_in_at: 最新ログイン日時
+        current_sign_in_ip: 最新ログインIP
+        employee_number:    社員番号
+        last_sign_in_at:    前回ログイン日時
+        login_name:         ユーザー
+        locale:             言語
+        last_sign_in_ip:    Last IP
+        password:           パスワード
+        password_confirmation: 確認用パスワード
+        remember_me:        パスワード保存
+        sign_in_count:      ログイン回数
+        timezone:           タイムゾーン
+
+      user_task_log:
+        <<: *common_attributes
+        average_time:   "Average Time"
+        check_status:   "ステータス"
+        checker:        "チェッカー"
+        comment:        "コメント"
+        count:          "件数"
+        current_task:   "稼働状況"
+        date:           "日時"
+        duration:       "期間"
+        link:           "URL"
+        median_time:    "Median Time"
+        task_duration:  "期間"
+        task_duration_average: "期間 (平均)"
+        task_end:       "END"
+        task_start:     "START"
+        time:           "時間"
+
+      user_team:
+        <<: *common_attributes
+        default_main_category:    デフォルトカテゴリ
+        default_main_category_id: デフォルトカテゴリ
+
+      user_work_log:
+        forced_end:    "強制終了"
+        work_end:      "総業務時間 END"
+        work_duration: "期間"
+        work_start:    "総業務時間 START"
+        <<: *common_attributes
+
+      permission:
+        <<: *common_attributes
+
+      user_group:
+        <<: *common_attributes
+
+    errors:
+      models:
+        user_group:
+          attributes:
+            base:
+              restrict_dependent_destroy:
+                one:  "%{record}が存在しているので削除できません"
+                many: "%{record}が存在しているので削除できません"
+
+      messages:
+        record_invalid: "バリデーションに失敗しました: %{errors}"
+        restrict_dependent_destroy:
+          has_one:  "%{record}が存在しているので削除できません"
+          has_many: "%{record}が存在しているので削除できません"

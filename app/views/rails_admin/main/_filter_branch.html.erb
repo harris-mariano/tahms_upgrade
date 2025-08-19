@@ -1,0 +1,13 @@
+<% include_blank = false unless defined? include_blank %>
+
+<div class="form-group">
+  <%= label_tag :branch_id, "#{Branch.model_name.human}:", class: "col-sm-3 control-label" %>
+  <div class="col-sm-9">
+    <% if can_access_all_branches? %>
+    <%= select_tag :branch_id, options_for_select(branches, params[:branch_id]), class: "form-control select-two-item", include_blank: include_blank, data: {blank_option: true} %>
+    <% else %>
+    <%= hidden_field_tag :branch_id, (current_user.branch || Branch.new).id, class: "form-control", disabled: true %>
+    <label class='control-label'><%= (current_user.branch || Branch.new).name %></label>
+    <% end %>
+  </div>
+</div>

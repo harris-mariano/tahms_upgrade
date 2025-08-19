@@ -1,0 +1,3 @@
+<% partial = @common_category_key_names.collect{|x| "{\"label\":\"#{x.upcase}\"}" }.join(',') << ",{\"label\":\"BLANK\"}]" %>
+<div class='common_category_key_names' data-key-names='<%= partial.prepend('[') %>'></div>
+<div class='chart_type' data-chart-type='<%= params[:chart_type] == Admin::Fields::TodayStatus::PIE_GRAPH %>'></div>

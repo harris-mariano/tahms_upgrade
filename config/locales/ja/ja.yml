@@ -1,0 +1,349 @@
+ja:
+  project_title: "TAHMS v.4.2.3"
+  project_title_no_version: "TAHMS"
+  project_version: "4.2.3"
+
+  date:
+    formats:
+      long: "%Y/%m/%d"
+  time:
+    formats:
+      long: "%Y/%m/%d %H:%M:%S"
+
+
+  messages:
+    action_has_already_completed: "%{action}以前に既に終了しています！"
+    already_ended_number_of_work: "本日は既に仕事が終了しています"
+    an_error_happened:            "エラーが発生しました。再度実行してください。"
+    an_error_occured:             "エラーが発生しました。"
+    auto_end_time_notice:         "画面を操作せず、この時間が経過すると自動的に業務終了ボタンがシステムにより押されます。"
+
+    cannot_be_greater_than: "後の数字は前より大きい数字を入力してください。"
+    cannot_delete_admin:    "Cannot Delete Administrator"
+    cannot_find_manual:     "あなたが探しているマニュアルは、現在ご利用いただけません。"
+    click_to_edit:          "コメント編集をクリック"
+    click_to_edit_comment:  "コメント編集をクリック"
+    contact_admin:          "ユーザ情報は変更できません。システム管理者へ連絡し、変更を依頼してください。"
+    continue_current_work:  "おかえりなさい！現在の業務を続行することを選択しました。"
+    count_items_selected:   "%{count}項目選択"
+
+    daily_viewing_error:        "日毎の表示は最大31日までです。"
+    date_from_to_exceeded_year: "期間指定は最大12ヶ月までです。"
+    delete_object_prompt:       "本当にこの%{model_name}を削除してもいいですか？"
+    delete_user_group_prompt:   "\n\nUser Group with users can't be deleted."
+    delete_this_task_prompt:    "本当にこのタスクを削除してもいいですか？"
+    did_not_start_any_task:     "タスクが開始されていません。"
+    does_not_belong:            "does not belong to category"
+    employee_number_too_long: '7行以内にしてください。'
+
+    end_current_work:   "現在の業務を終了し新しい業務を選択しました。"
+    end_previous_work:  "稼働していた業務を終了し、新規に業務を開始します。"
+    end_task_prompt:    "タスクを終了してもよろしいですか？"
+    end_work_prompt:    "本当に業務終了しますか？"
+    edit_time_lock:     "Time alloted to lock a resource when updating."
+
+    item_is_invalid: "%{item} の値が入っていないか、不正な値です。"
+    invalid_to_date: "入力値が不正です。"
+    input_graph_options:      "オプションを選択してフレッシュボタンを押すとグラフが表示されます。"
+    input_statistics_options: "オプションを選択してれフレッシュボタンを押すとグラフが表示されます。"
+
+    loading_graph: "グラフ読み込み中"
+    log_caught_an_error: "System detected a User Log Error"
+    logout_prompt: "ログアウトしていいですか？"
+
+    mark_the_log_checked_prompt:  "チェックしで良いですか？"
+    monthly_viewing_error:        "月毎の表示は最大12ヶ月までです。"
+
+    new_manual_announcement:    " 新しいマニュアルが更新されました！"
+    no_data_for_item_on_range:  "%{item} のデータはありません。"
+    no_data_for_range:          "この期間で該当するデータはありません。"
+    no_items_found: "履歴が存在しません。"
+    no_task_yet:    "タスクを開始していません。"
+    not_permitted:          'あなたのユーザ権限ではこの動作は許可されていません。'
+    nothing_selected:       "選択しない場合、全て出力します。"
+    notifications_default:  "ブラウザ上で通知機能が無効になっています。"
+    notifications_granted:  "通知機能が有効になりました。"
+    notifications_denied:   "通知機能が無効になりました。通知機能をブラウザの設定で有効にしてください。TAHMSからの通知が行えるように鳴ります。"
+
+    is_out_of_bounds: "時間が業務時間と一致していません。"
+
+    page_is_loading:      "読み込み中"
+    please_press_select:  "データを表示するには更新ボタンを押してください。"
+    please_make_sure_its_link: "リンクを確認してください。"
+    please_select_item:   "%{item} を選択してください。"
+    please_try_again: '再度実行してください。'
+    plenty_ng_tasks:      "%{count} 事のタスクが %{status} の状態です。"
+    problem_ending_previous_work: "エラー：前回のエンディングで問題が発生しました。再度試してください。"
+    problem_loading_graphs:       "グラフの読み込みに失敗しました。通信を確認し再度実行してください。"
+    problem_starting_new_work:    "エラー：業務の開始に失敗しました。再度実行してください。"
+    pwd_required_if_changing:     "新規の場合は必須。変更時は必要な場合のみ入力してください。"
+
+    ready_for_work_prompt: "業務準備は良いですか？"
+    requires_model: 'Requires %{item} Model'
+
+    select_filter: 'フィルタを選択肢てください。'
+    should_be_pdf:        "PDFファイルでなければなりません"
+    should_be_uploaded: "should be uploaded"
+    start_new_one_prompt: "新しいものを開始して良いですか？"
+    start_working:        "業務を開始します。"
+    search_for:           "%{attributes} を検索"
+    similar_record_found: "重複するデータが見つかりました。管理者に連絡してデータの修正を依頼してください。"
+    someone_updates_record: “現在%{someone} が %{record}を編集中です。 %{time}後に編集してください。”
+
+    task_already_checked_by_checker: "このタスクは既に %{checker} によりチェックされています。"
+    task_cant_create_prompt:  "タスクが作成されていません!"
+    task_cant_be_deleted:     "タスクは削除できません。再度試してください。"
+    task_comment_updated:     "タスクコメントを更新しました"
+    task_created:             "正常にタスクが作成されました"
+    task_has_been_checked:    "タスクは確認されています"
+    task_has_been_deleted:    "タスクは削除されています"
+    task_log_passed_mins:     "%{duration}既存タスクは%{duration} 分（時間）経過しました。"
+    task_not_within_work_log: "The current task is not within its parent work log."
+    task_not_yet_ended:       "既存の業務が実施中です。"
+    task_has_been_ended_after_time: "This Work Log has a Task that has ended after that time."
+    time_overlaps: "時間の重複"
+    task_end_before_work_end: "作業は既に終了している為、作成できません。作業終了前にタスク終了を設定してください。"
+    total_records_found:      "合計: %{total}"
+    there_are_unchecked_task: "%{count}のタスクが未確認です。"
+
+    user_not_working:   "業務を開始していません。"
+    upload_exceeds_max: "ファイルサイズが上限(%{size})を超えています。"
+
+    viewing_for_all_users:  "全てのユーザを表示しています。"
+    viewing_for_user:       "%{user} のデータを表示しています。"
+    viewing_status_of_item: "%{item} を表示しています。"
+    upload_file_guide:      "ファイルはそれぞれ最大%{limit}Mbyteまでアップロード可能です。"
+
+    work_in_progress: "開始したタスクが終了していません。"
+    work_undone_yet:  "業務が終了していません。業務を終了せずにページを閉じて宜しいですか？"
+    work_log_created: "正常に業務ログが作成されました"
+    work_not_ended:   "注意：業務が終了していません。"
+    wrong_user_in_log: "作業ログからユーザーを一致していません"
+    work_start_less_task_start: "task start よりも小さい数値の必要があります。"
+    work_end_required: "必要とされています。"
+    work_end_greater_task_end: "Task end よりも大きい数値の必要があります  %{task_end}。"
+
+    your_task_marked_by:    "%{user} により差し戻しになりました。"
+    you_are_viewing_tasks:  "%{category} のリストを表示しています。"
+
+
+  labels:
+    action:       "アクション"
+    active:       "表示"
+    admin_dashboard: "管理画面"
+    all:          "すべて"
+    all_as_pdf:   "PDFレポート出力"
+    all_model:    "all %{model_name}"
+    attributes:   "属性"
+    average:      "平均"
+    average_time: "実績値"
+    average_time_summary: "実績値"
+    average_time_summary_game_statistics: "平均値"
+    average_work_time: "一処理平均速度"
+
+    bar_chart:  "グラフ"
+    blank_time: "空白時間"
+    boost:      "全て"
+    breakdown_by_game: "案件内訳"
+
+    can_be_edited: "編集することができます"
+
+    chart:            "グラフ種別"
+    check_task_logs:  "確認"
+    choose_search_target: "ターゲット検索を選択"
+    company:          "クライアント"
+    company_total_count: "Company Total Count"
+    company_total_average_time: "Company Total Average Time"
+    continue_work:    "業務継続"
+    count:            "件数"
+    current_status:   "ステータス"
+    current_task:     "進行中のタスク"
+    current_work:     "業務状況"
+    created_by:       "作成者"
+
+    daily_date: "日毎"
+    data_only:  "CSV"
+    deleted:    '[削除済] %{name}'
+
+    edit_model: "%{model_name}の編集"
+    en:     "ENGLISH"
+    error:  "エラー"
+    errors: "エラー"
+
+    filters:  "フィルター"
+    for:      "対象切替"
+    for_date: "表示日 %{date}"
+    forced_end: "作業ログを強制終了しました。"
+    from:     "from"
+    from_first_to_next: "表示期間 %{first} 〜 %{next}"
+
+    game_count: "案件"
+    game_name:  "Game Name"
+    generic:    "汎用の"
+    group_by:   "表示単位"
+
+    home: "ホーム"
+    hotkey: "HOTKEY"
+
+    image_only: "グラフ画像"
+    inactive:   "使用しない"
+
+    ja: "日本語"
+
+    locale: "言語"
+    log_in: "ログイン"
+
+    mapping: "Mappings"
+    mark_checked: "確認済み"
+    median_time:  "中央値"
+    monthly_date: "月次"
+
+    name:     "名前"
+    notification_settings:  "通知設定"
+    no_current_work:        "-- -- --"
+    no_label: "NO"
+    notice:   "注意"
+    no_permissions: "まだ権限はありません"
+
+    own_team: "所属チーム"
+
+    per_page:   "表示件数"
+    pie_chart:  "円グラフ"
+    purpose:    "目的"
+    permission_settings: "パーミッション"
+    permission_branch_true: "全拠点"
+    permission_branch_false: "自分の拠点"
+
+    real_aht:     "平均/day"
+    records_for:  "Records for"
+
+    scope:        "対象"
+    select_model: "select %{model_name}"
+    self:         "本人"
+    settings:     "設定"
+    show_average: "平均の表示"
+    show_users_no_data: "0件表示"
+    shortcut_keys:      "Shortcut Keys"
+    someone:      "誰か"
+    sort_by:      "ソート"
+    status:       "ステイタス"
+    status_ng:    "差戻し"
+    status_ok:    "確認済"
+    status_wt:    "未確認"
+    summary: "概要"
+    summary_time: "Total"
+    summary_time_count:       "対応時間を対応回数で割った平均時間です。"
+    summary_time_work_count:  "稼働時間を出勤日で割った平均時間です"
+
+    task: "タスクは"
+    task_data_per_day:  "稼働グラフ"
+    task_log_status_ng: "差戻し"
+    task_log_status_ok: "確認済"
+    task_log_status_wt: "未確認"
+    time_zone_settings: "タイムゾーンの設定"
+    to: "to"
+    today_user_average: "一処理平均"
+    total:      "合計"
+    total_count: "総対応数"
+    total_count_game_statistics: "合計件数"
+    total_average_time: "作業平均(本日)"
+    total_average_time_user_rank: "一処理平均速度"
+    total_login_time:   "TOTAL LOGIN TIME"
+    total_work_time:    "合計稼働時間"
+
+    unread_count: "%{count} unread"
+    user_data:          "ユーザデータ"
+    user_settings_page: "設定画面"
+
+    wait:       "やめる"
+    warning:    "注意"
+    wiki:       "WIKI"
+    work:       "作業は"
+    work_count: "稼働日数"
+    work_count_sub_category_statistics: "work カウント"
+
+    work_logs_ratio:
+      task_time: 'メール対応時間(秒)'
+      total_work_ratio: '稼働割合'
+      work_time: '業務時間合計(秒)'
+
+    work_started_at:      "業務開始日時"
+    work_status_graphs:   "稼働グラフ"
+    work_time_breakdown:  "稼働時間比率"
+
+    yes_label: "YES"
+    yesterday_team_average: "作業チーム平均(昨日)"
+    yesterday_user_average: "作業平均(昨日)"
+
+    branch_time_graph:
+      average:  平均
+      median:   中央値
+      total:    合計
+
+    customer_cost_graph:
+      cash_out:       キャッシュアウト
+      item_cost:      一処理原価（AVG）
+      item_name:      案件名
+      total_cost:     工数原価（合計）
+      total_count:    処理件数（合計）
+      total_duration: アサイン時間
+
+    human_cost_scopes:
+      company:      顧客
+      game:         案件
+      sub_category: その他/休憩
+
+
+  actions:
+    apply_filters: "フィルタの適用"
+
+    cancel:        "キャンセル"
+    check:         "確認"
+    clear:         "クリア"
+    clear_filters: "フィルターのクリア"
+    close:         "クローズ"
+    collapse_all:  "collapse all"
+
+    delete: "削除"
+    download: "ダウンロード"
+
+    end_work: "業務終了"
+    end_task: "End Task"
+    enable_notifications: "通知設定有効"
+    export:   "エクスポート"
+
+    go_to_settings: "go to settings"
+
+    hide_all:     "全件非表示"
+    hide_history: "履歴を隠す"
+
+    last_month: "先月"
+    logout:     "ログアウト"
+    log_in:     "ログイン"
+
+    ok: "Ok"
+
+    refresh:  "更新"
+    resubmit: "確認が完了した場合はチェック"
+
+    save: "セーブ"
+    select_all:   "全てを選択"
+    select_none:  "クリア"
+    show_all:     "全件表示"
+    start_task:   "START"
+    start_work:   "業務開始"
+
+    today:      "本日"
+    this_month: "今月"
+    this_week:  "今週"
+
+    view_history: "履歴を表示"
+    visit:        "URL Link"
+
+  views:
+    pagination:
+      first: "&laquo; 最初"
+      last: "最後 &raquo;"
+      previous: "&lsaquo; 前"
+      next: "次 &rsaquo;"
+      truncate: "&hellip;"

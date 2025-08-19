@@ -1,0 +1,74 @@
+<%= form_tag(rails_admin.game_statistics_path, method: :post, class: "form-horizontal dual-filter-export-form") do -%>
+<div class="well">
+  <div class="row hidden-form-contents form-filter-contents">
+    <%= hidden_field_tag :submitted, 1 %>
+
+    <div class="col-md-12 date-collect">
+      <div class="col-md-6">
+        <%= render partial: 'from_to_selector' %>
+      </div>
+
+      <div class="col-md-6">
+        <%= render partial: 'filter_branch', locals: { include_blank: I18n.t("labels.all_model", model_name: Branch.model_name.human), branches: Branch.all.map{|branch| [branch.name, branch.id]} } %>
+      </div>
+    </div>
+    <br />
+    <hr />
+    <br />
+    <%= render partial: 'filter_user_and_team' %>
+
+    <div class="col-md-12 date-collect">
+      <div class="col-md-6">
+        <div class="form-group">
+          <%= label_tag :company_id, "#{Company.model_name.human}:", class: "col-sm-3 control-label" %>
+          <div class="col-sm-9">
+            <% company_options = Company.all.map{|company| [company.name, company.id]} -%>
+            <%= select_tag :company_id, options_for_select(company_options, params[:company_id]), class: "form-control select-two-item", include_blank: t('labels.all'), data: {allow_clear: true} %>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="form-group">
+          <% options = MainCategory.first.sub_categories.map{|action| [action.name, action.id]} rescue [] -%>
+          <%= label_tag :action_id, "#{SubCategory.model_name.human}:", class: "col-sm-3 control-label" %>
+          <div class="col-sm-9 select-two-with-controls">
+            <%= select_tag :action_id, options_for_select(options, params[:action_id] || 0), class: "form-control select-two-item", multiple: true, data: {placeholder: I18n.t("labels.select_model", model_name: SubCategory.model_name.human) } %>
+            <div class="text-right select-two-controls">
+              <small class='counter-box text-muted'><%= I18n.t('messages.nothing_selected') %></small>
+              <span class="btn-group btn-group-sm" role="group">
+                <button type="button" class="select-two-button btn btn-default" data-function="all"><i class="icon-plus"></i> <%= I18n.t('actions.select_all') %></button>
+                <button type="button" class="select-two-button btn btn-default" data-function="none"><i class="icon-remove"></i> <%= I18n.t('actions.select_none') %></button>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr/>
+    <div class="action-buttons">
+      <div class="text-center">
+        <button class="btn btn-primary" type="submit" data-method="URL" data-url="<%= rails_admin.game_statistics_path %>">
+          <i class="icon-white icon-refresh"></i> <%= t("actions.refresh") %>
+        </button>
+        <%= link_to "<i class='icon-remove'></i> #{I18n.t('actions.clear')}".html_safe, rails_admin.game_statistics_path(clear: "true"), {method: :post, class: "btn btn-default"} %>
+        <button class="btn btn-warning" type="submit" data-method="URL" data-url="<%= rails_admin.game_statistics_path(format: "csv") %>">
+          <i class="icon-white icon-download"></i> <%= t("actions.export") %>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<% end -%>
+
+<% if @errors.empty? %>
+  <%= render partial: 'game_statistics'%>
+<% else %>
+  <% @errors.each do |error| %>
+  <div class="alert alert-warning" role="alert">
+    <%= error %>
+  </div>
+  <% end %>
+<% end %>
+<%= render partial: 'date_script'%>

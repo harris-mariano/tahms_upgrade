@@ -1,0 +1,32 @@
+<div class="col-sm-10" id="user-group-permission-mapping">
+  <div class="panel panel-default" id="accordion">
+    <% @groupings.keys.sort{|a,b| a.nil? ? -1 : 1}.each do |user_group_id| %>
+    <% user_group = @groups.find{|group| group.id == user_group_id } || UserGroup.new %>
+    <% members    = @groupings[user_group_id] %>
+    <% label      = user_group.id.nil? ? 'danger' : 'success'%>
+
+    <div class="panel-heading">
+      <a class="btn btn-xs" role="button" data-toggle="collapse" href="#group-<%= user_group_id %>" aria-expanded="false" aria-controls="group-<%= user_group_id %>" <%= 'disabled' if members.length.zero? %>>
+        <i class="fa fa-plus" aria-hidden="true"></i>
+      </a>
+      <% if user_group.id.nil? %>
+      <i class="fa fa-ban text-danger" aria-hidden="true"></i>
+      <% else %>
+      <small class="edit-user-group" data-toggle='tooltip' data-placement='right' data-container='body' title="<%= I18n.t('admin.actions.edit.title', model_label: UserGroup.model_name.human, object_label: user_group.name) %>">
+        <%= link_to '#', class: 'create btn btn-xs', data: {link: rails_admin.edit_path(model_name: :user_group, modal: true, id: user_group.id), id: user_group.id, show: rails_admin.show_path(model_name: :user_group, id: user_group.id) } do %>
+        <i class="fa fa-pencil text-info"></i>
+        <% end %>
+      </small>
+      &nbsp;<%= user_group.name %>
+      <% end %>
+      <span class="label label-default pull-right <%= "label-#{label}" unless members.length.zero? %>"><%= members.length %></span>
+    </div>
+
+    <ul class="list-group panel-collapse collapse" id="group-<%= user_group_id %>" role="tabpanel" aria-labelledby="group-<%= user_group_id %>"  aria-expanded="false">
+      <% members.each do |member| %>
+      <li href="#" class="list-group-item <%= 'text-danger' if user_group.id.nil? %>">&nbsp;&nbsp;&nbsp;<%= member.name %></li>
+      <% end %>
+    </ul>
+    <% end %>
+  </div>
+</div>

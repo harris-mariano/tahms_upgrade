@@ -1,0 +1,2 @@
+<% collections = SubCategory.pluck("#{I18n.locale}_name".to_sym, :id, :main_category_id) %>
+<%= form.select :action_id, collections.map{|item| item.take(2)}, {include_blank: true}, class: "form-control auto-width select-two-item", data: { values: collections.group_by(&:last), selected: form.object.action_id } %>

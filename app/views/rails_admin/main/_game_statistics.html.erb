@@ -1,0 +1,97 @@
+<% if @objects_hashes.present? %>
+<div class="pull-right">
+  <small><a href="javascript:void(0);" id="show-all"><%= t("actions.show_all") %></a> / <a href="javascript:void(0);" id="collapse-all"><%= t("actions.collapse_all") %></a></small>
+</div>
+<br/>
+<div class="statistics">
+  <% @objects_hashes.each do |user_key, object_hash| %>
+   <% user = @users.select{ |u| u.id == user_key }[0] %> 
+   <div class="panel panel-default">
+     <div class="panel-heading">
+        <%= user_key == 'summary' ? "<h3>#{I18n.t('labels.summary').titleize}</h3>".html_safe : "<h4 class = 'panel-title'>#{user.name}</h4>".html_safe %>
+     </div>
+       <div class="panel-body">
+          <% if object_hash.blank?%>
+            <%= I18n.t('messages.no_items_found')%>
+          <% else%>
+            <ol class="company-list">
+            <% object_hash.each do |key, company_info| %>
+            <% #object_hashes_company = @objects_hashes.select{ |x| x[:company] == c } %>
+            <% #total_count_company = object_hashes_company.map{ |x| x[:count] }.sum %>
+            <% #total_average_time_company = object_hashes_company.map{ |x| x[:average_time] }.sum %>
+              <li>
+                <div class="company-name">
+                  <i class="fa fa-bars pull-right" id="drag-icon"></i>
+                   <span class="arrow-button" data-close='&#9658;' data-open='&#9660;'><small>&#9658;</small></span>
+                   <h4 class="slide-toggle-btn" style="display: inline;">
+                     &nbsp;<%= company_info[:name] %>&nbsp;<small><%= "#{t("labels.total_count_game_statistics")}: #{company_info[:count]}, #{t("labels.average_time_summary_game_statistics")}: #{duration_string(company_info[:average_time])}" %></small>
+                   </h4>
+                </div>
+                <div class="table-container" style="border: 1px solid transparent;">
+                  <table class="table table-condensed table-striped" style="border: 1px solid transparent;">
+                    <thead>
+                      <tr>
+                        <% @fields.each do |field| %>
+                          <%= "<th>#{t("labels.#{field}").titleize}</th>".html_safe unless field == "company" %>
+                        <% end %>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <% company_info[:games].each do |item| %>
+                        <tr>
+                          <td style="width: 40%"><%= item[:name] %></td>
+                          <td style="width: 10%"><%= item[:count] %></td>
+                          <td style="width: 25%"><%= duration_string(item[:summary_time]) %></td>
+                          <td style="width: 25%"><%= duration_string(item[:average_time]) %></td>
+                        </tr>
+                      <% end %>
+                    </tbody>
+                  </table>
+                </div>
+                <hr>
+              </li>
+              <% end %>
+          </ol>
+          <% end %>
+       </div>
+
+       <div class="panel-footer clearfix total-count"><%= "#{object_hash.size} #{I18n.t('labels.game_count')}" %>
+       </div>
+  </div>
+
+  <% end %>
+</div>
+<% else %>
+  <div class="alert alert-warning" role="alert">
+    <%= I18n.t('messages.no_items_found')%>
+  </div>
+<% end %>
+<style>
+body.dragging, body.dragging * {
+  cursor: move !important;
+}
+
+.dragged {
+  position: absolute;
+  opacity: 0.8;
+  z-index: 2000;
+  border-width: 1px;
+  border-style: dashed;
+  border-color: #777;
+}
+
+ol.company-list li {
+  list-style-type: none;
+}
+
+.company-name {
+  cursor: pointer;
+}
+
+i#drag-icon {
+  opacity: 0.2;
+}
+.company-name:hover #drag-icon {
+  opacity: 1;
+}
+</style>

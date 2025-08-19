@@ -1,0 +1,61 @@
+<div>
+  <ul class="nav nav-tabs" role="tablist">
+    <li role="presentation" class="active">
+      <%= link_to UserGroup.model_name.human(count: 2), '#user-group-tab', role: 'tab', data: {toggle: 'tab'}, 'aria-controls' => 'home' %>
+    </li>
+    <li role="presentation">
+      <%= link_to I18n.t('labels.mapping'), '#group-mapping-tab', role: 'tab', data: {toggle: 'tab'}, 'aria-controls' => 'home' %>
+    </li>
+  </ul>
+
+  <div class="tab-content">
+    <div role="tabpanel" class="tab-pane" id="user-group-tab">
+      <div class="well">
+        <div class="row">
+          <div class="col-sm-12">
+            <div class="col-sm-3 text-danger">
+              <span class="label label-danger"><i class="fa fa-ban"></i></span> <%= I18n.t("admin.legends.hidden")%>
+            </div>
+            <div class="col-sm-3 text-info">
+              <span class="label label-info"><i class="fa fa-eye"></i></span> <%= I18n.t("admin.legends.read")%>
+            </div>
+            <div class="col-sm-3 text-success">
+              <span class="label label-success"><i class="fa fa-pencil"></i></span> <%= I18n.t("admin.legends.edit")%>
+            </div>
+          </div>
+          <div class="col-sm-12">
+            <div class="col-sm-3 text-default">
+              <span class="label label-default"><i class="fa fa-sitemap"></i></span> <%=I18n.t("admin.legends.all_branch")%>
+            </div>
+            <div class="col-sm-3 text-warning">
+              <span class="label label-warning"><i class="fa fa-map-pin"></i></span> <%=I18n.t("admin.legends.own_branch")%>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h4>
+        <%= @objects.total_count %> <%= UserGroup.model_name.human(count: @objects.length) %>
+        <% if can_edit?(:permission_settings) %>
+        <small id="new-user-group" class="pull-right">
+          <%= link_to '#', class: 'create btn btn-primary btn-xs', data: {link: rails_admin.new_path(model_name: :user_group, modal: true) } do %>
+          <i class="icon-plus icon-white"></i> <%= I18n.t('admin.actions.new.link', model_label: UserGroup.model_name.human ) %>
+          <% end %>
+        </small>
+        <% end %>
+      </h4>
+      <% unless @objects.blank? %>
+
+      <%= render partial: "permission_settings_table" %>
+
+      <div class="text-center">
+        <%= paginate @objects %>
+      </div>
+      <% end %>
+    </div>
+
+    <div role="tabpanel" class="tab-pane" id="group-mapping-tab">
+      <%= render partial: "permission_settings_mapping" %>
+    </div>
+  </div>
+</div>

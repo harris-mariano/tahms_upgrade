@@ -1,0 +1,16 @@
+<% grouping     = defined?(grouping) ? grouping : nil %>
+<% allow_blank  = defined?(allow_blank) ? allow_blank : (form.object.class.is_required_field(field.name) == false) %>
+<% field_klass  = form.object.class.reflect_on_association(field.name).klass %>
+<% fields       = [field_klass.label_column(I18n.locale), :id] + (grouping.nil? ? [] : [grouping]) %>
+<% class_name   = "form-control auto-width select-two-item #{defined?(add_class) ? add_class : ''}" %>
+<% collections  = if field_klass == UserWorkLog %>
+  <% field_klass.where("work_start > ?", Date.today - 60.days).pluck(*fields) %>
+<% else %>
+  <% field_klass.pluck(*fields) %>
+<% end %>
+<% values       = grouping.nil? ? collections : collections.group_by(&:last) %>
+<% placeholder  = I18n.t("labels.select_model", model_name: form.object.class.human_attribute_name(field.name)) %>
+<% data_options = { values: values, selected: form.object.send(field.method_name), placeholder: placeholder, allow_clear: allow_blank }.merge(local_assigns[:data] || {}) %>
+<% is_multiple  = ( field.method_name.to_s == field.method_name.to_s.pluralize && field.method_name.to_s != field.method_name.to_s.singularize) %>
+
+<%= form.select field.method_name, collections.map{|item| item.take(2)}, {include_blank: allow_blank}, class: class_name, data: data_options, multiple: is_multiple %>

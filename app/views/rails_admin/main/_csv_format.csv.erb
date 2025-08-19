@@ -1,0 +1,17 @@
+<%= CSV.generate_line(@fields.map(&:titleize)).html_safe -%>
+<% @objects_hashes.each do |object| -%>
+  <% if(object.nil?) %>
+    <%= CSV.generate_line([]) -%>
+    <%= CSV.generate_line(@fields.map(&:titleize)) -%>
+  <% else %>
+    <%= CSV.generate_line(@fields.map {|field| Admin::CommonColumns::TIME_COLUMNS.include?(field) ? (duration_string(object[field.to_sym].to_i) if object[field.to_sym].present?) : object[field.to_sym] }).html_safe -%>
+  <% end %>
+<% end -%>
+<% if defined? @totals -%>
+<%
+footer = ["TOTAL"] + @fields.drop(1).map do |field|
+  ["average_time", "summary_time"].include?(field) ? duration_string(@totals[field.to_sym]) : @totals[field.to_sym] if @totals.has_key?(field.to_sym)
+end
+-%>
+<%= CSV.generate_line(footer).html_safe -%>
+<% end -%>

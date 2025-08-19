@@ -1,0 +1,33 @@
+<% (objects.is_a?(Array) ? objects : [objects]).each do |item| %>
+<tr class="<%= (@work_category.id == category ? "work_trs" : "trs") if local_assigns[:checkable] %>">
+  <% fields.each do |field| %>
+  <td data-value="<%= item[field.to_sym] %>">
+    <% if(["average_time", "summary_time"].include?(field)) %>
+    <%= duration_string(item[field.to_sym]) %>
+    <% elsif field == "name" %>
+    <%= check_box_tag("action_id[]", item[:id], is_action_checked(item[:id]), id: "action_id_#{item[:id]}", class: "action_ids_selection") if local_assigns[:checkable] %> <%= item[field.to_sym] %>
+    <% else %>
+    <%= item[field.to_sym] %>
+    <% end %>
+  </td>
+  <% end %>
+</tr>
+<% end %>
+
+<% if local_assigns[:add_total] %>
+<tr class="statistics-totals">
+  <th><%= local_assigns[:total_name] || I18n.t('labels.total_count') %></th>
+
+  <% if fields.include? "summary_time" %>
+  <th><%= duration_string (objects.is_a?(Array) ? objects : [objects]).inject(0){|sum, i| sum + i[:summary_time]} %></th>
+  <% end %>
+
+  <% if fields.include? "average_time" %>
+  <th><%= duration_string (objects.is_a?(Array) ? objects : [objects]).inject(0){|sum, i| sum + i[:average_time]} %></th>
+  <% end %>
+
+  <% if fields.include? "count" %>
+  <th><%= (objects.is_a?(Array) ? objects : [objects]).inject(0){|sum, i| sum + i[:count]} %></th>
+  <% end %>
+</tr>
+<% end %>

@@ -1,0 +1,67 @@
+<div id="permissions-table" class="fill-and-scroll-child scrollbar-rail">
+  <table id='data-table-admin' class="table table-hover table-bordered">
+    <thead>
+      <tr>
+        <th rowspan="2"><%= UserGroup.model_name.human %></th>
+        <th colspan="<%= Permission::MODEL_OBJECTS.length %>" class='success'><%= I18n.t("admin.page_types.model_pages")%></th>
+        <th colspan="<%= Permission::ADMIN_OBJECTS.length %>" class='danger'><%= I18n.t("admin.page_types.admin_pages")%></th>
+        <th colspan="<%= Permission::FRONT_OBJECTS.length %>" class='warning'><%= I18n.t("admin.page_types.front_pages")%></th>
+      </tr>
+      <tr class=''>
+        <% Permission::MODEL_OBJECTS.each do |model_object| %>
+        <th class='success'>
+          <div><span><%= model_object.model_name.human %></span></div>
+        </th>
+        <% end %>
+        <% Permission::ADMIN_OBJECTS.each do |custom_action| %>
+        <th class='danger'>
+          <div><span><%= I18n.t("admin.actions.#{custom_action.i18n_key}.title") %></span></div>
+        </th>
+        <% end %>
+        <% Permission::FRONT_OBJECTS.each do |front_controller| %>
+        <th class='warning'>
+          <div><span><%= I18n.t(front_controller.i18n_key) %></span></div>
+        </th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% @objects.each do |user_group| %>
+      <tr class='user-group-permissions'>
+        <td>
+          <% if can_edit?(:permission_settings) %>
+          <small class="edit-user-group" data-toggle='tooltip' data-placement='right' data-container='body' title="<%= I18n.t('admin.actions.edit.title', model_label: UserGroup.model_name.human, object_label: user_group.name) %>">
+            <%= link_to '#', class: 'create btn btn-primary btn-xs', data: {link: rails_admin.edit_path(model_name: :user_group, modal: true, id: user_group.id), id: user_group.id, show: rails_admin.show_path(model_name: :user_group, id: user_group.id) } do %>
+            <i class="icon-pencil icon-white"></i>
+            <% end %>
+          </small>
+
+          <span class="delete-user-group pull-left">
+            <%= button_to rails_admin.delete_path(model_name: :user_group, id: user_group.id, format: :js), class: "delete btn btn-danger btn-xs #{ 'disabled' if user_group.users.count > 0 }", data: { confirm: I18n.t('messages.delete_object_prompt', model_name: UserGroup.model_name.human), toggle: :tooltip, placement: :right, container: :body }, params: {return_to: request.fullpath}, method: :delete, remote: true, title: I18n.t('admin.actions.delete.title', model_label: UserGroup.model_name.human, object_label: user_group.name) do %>
+            <i class="fa fa-times icon-white"></i>
+            <% end %>
+          </span>
+          <% end %>
+          <span class='user-group-name'><%= user_group.name %></span>
+        </td>
+        <% Permission::MODEL_OBJECTS.each do |model_object| %>
+        <td class='success'>
+          <%= permission_icon_description(model_object, user_group) %>
+        </td>
+        <% end %>
+        <% Permission::ADMIN_OBJECTS.each do |custom_action| %>
+        <td class='danger'>
+          <%= permission_icon_description(custom_action, user_group) %>
+        </td>
+        <% end %>
+        <% Permission::FRONT_OBJECTS.each do |front_controller| %>
+        <td class='warning'>
+          <%= permission_icon_description(front_controller, user_group) %>
+        </td>
+        <% end %>
+      </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <div id='toggle-count' data-count='0' class='hidden'></div>
+</div>

@@ -1,0 +1,149 @@
+<%= form_tag(work_statuses_path, method: :get, class: "form-horizontal filter", id: "work-status-filter") do -%>
+<div class="well">
+  <div class="filter form-search hidden-form-contents">
+    <div class="col-md-12 date-collect">
+      <div class="col-md-5">
+        <%= render partial: "shared/date_selector", locals: { to_symbol: :to, from_symbol: :from } %>
+      </div>
+      <div class="col-md-7">
+        <div class="col-sm-5">
+          <div class="form-group">
+            <label class="col-sm-4 control-label no-padding"><%= I18n.t("labels.scope") %>:</label>
+            <div class="col-sm-8">
+              <div class="switch-field">
+                <%= radio_button_tag :date_scope, RadioScope::DAILY, (params[:date_scope].blank? ? true : params[:date_scope] == RadioScope::DAILY) %>
+                <label for="date_scope_<%= RadioScope::DAILY %>" data-toggle="tooltip" data-placement="top" title="<%= I18n.t("labels.daily_date") %>">
+                  <i class="fa fa-calendar-o"></i> <span class="text"><%= I18n.t("labels.daily_date") %></span>
+                </label>
+
+                <%= radio_button_tag :date_scope, RadioScope::MONTHLY, params[:date_scope] == RadioScope::MONTHLY %>
+                <label for="date_scope_<%= RadioScope::MONTHLY %>" data-toggle="tooltip" data-placement="top" title="<%= I18n.t("labels.monthly_date") %>">
+                  <i class="fa fa-calendar"></i> <span class="text"><%= I18n.t("labels.monthly_date") %></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-7">
+          <div class="form-group">
+            <label class="col-sm-4 control-label no-padding"><%= I18n.t("labels.for") %>:</label>
+            <div class="col-sm-8">
+              <div class="switch-field">
+                <% data_option = { data: { toggle: :tooltip, placement: :top } } %>
+
+                <%= radio_button_tag :scope, User.name.underscore, (params[:scope].blank? ? true : params[:scope] == User.name.underscore) %>
+                <%= label_tag nil, data_option.merge("for" => "scope_#{User.name.underscore}", title: t('labels.self')) do %>
+                <i class="fa fa-user"></i> <span class="text"><%= I18n.t('labels.self') %></span>
+                <% end %>
+
+                <%= radio_button_tag :scope, UserTeam.name.underscore, params[:scope] == UserTeam.name.underscore %>
+                <%= label_tag nil, data_option.merge("for" => "scope_#{UserTeam.name.underscore}", title: t('labels.own_team')) do %>
+                <i class="fa fa-users"></i> <span class="text"><%= I18n.t('labels.own_team') %></span>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <br />
+  </div>
+  <hr/>
+  <div class=".col-md-12">
+    <p class="text-center">
+      <button class="btn btn-primary" type="submit"><i class="icon-white icon-refresh"></i><%= t("actions.refresh") %></button>
+      <%= link_to "<i class='icon-remove'></i>#{t("actions.clear")}".html_safe, work_statuses_path(clear: true), {method: :get, class: "btn btn-default"} %>
+    </p>
+  </div>
+</div>
+<% end %>
+
+<% if @valid_time && @summarized_daily.size > 0 %>
+  <div class="row">
+    <div class="col-xs-12" style="padding-bottom: 20px;">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h4><%= I18n.t("labels.task_data_per_day")%></h4>
+        </div>
+        <div class="panel-body min-height-500">
+          <div id="chart_container">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-sm-6">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h4><%= I18n.t("labels.breakdown_by_game")%></h4>
+        </div>
+        <div class="panel-body">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="col-sm-7"><%= Game.model_name.human %></th>
+                <th class="col-sm-1 text-center"><%= UserTaskLog.human_attribute_name :count %></th>
+                <th class="col-sm-2 text-center"><%= I18n.t("labels.average_time_summary") %></th>
+                <th class="col-sm-2 text-center"><%= I18n.t("labels.median_time") %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @mapped_games.sort_by{|id, g| g[:game_name]}.each do |game_id, game| %>
+                <tr>
+                  <td><%= game[:game_name] %></td>
+                  <td class="text-center"><%= game[:log_count] || 0 %></td>
+                  <td class="text-center"><%= duration_string(game[:summary_average_time].to_i || 0) %></td>
+                  <td class="text-center"><%= duration_string(get_median_from_string(game[:mean]) || 0) %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h4><%= I18n.t("labels.work_time_breakdown") %></h4>
+        </div>
+        <div class="panel-body">
+          <% @work_log_object.each do |key, value| %>
+          <div class="row">
+            <% value_point_label, graph_data = format_pie_data(value) %>
+            <% height = "height: 400px;" %>
+            <% value[:name] = "#{h value[:name]}"%>
+            <%= content_tag :div, id: "status-chart-#{key}", class: "chart-div", data: { point: value_point_label, values: graph_data, value: value }, style: height do %>
+            <div class="loading-graph center-block text-center" style="width: 300px;">
+              <i class="fa fa-spinner fa-spin"></i> <%= t("messages.loading_graph") %>
+            </div>
+            <% end %>
+          </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% elsif (!@valid_time ) %>
+  <div class="col-xs-4 col-xs-offset-4">
+    <div class="alert alert-danger" role="alert" style="margin-bottom: 0px;"><%= params[:date_scope] == RadioScope::DAILY ? I18n.t('messages.daily_viewing_error') : I18n.t('messages.monthly_viewing_error') %></div>
+  </div>
+<% else %>
+  <div class="col-xs-4 col-xs-offset-4">
+    <div class="alert alert-warning" role="alert" style="margin-bottom: 0px;"><%= I18n.t('messages.no_data_for_range') %></div>
+  </div>
+<% end %>
+
+<% if (@valid_time) %>
+<% partial = @common_category_key_names.collect{|x| "{\"label\":\"#{x.upcase}\"}" }.join(',') << ",{\"label\":\"BLANK\"}]" %>
+<div class='normal-common-category-names' data-key-names='<%= partial.prepend('[') %>'></div>
+<div class='normal-data' data-totals='<%= raw (@summarized_daily.collect{|data| [data[:date], data[:total_count]] } || []).to_json %>'
+                         data-averages='<%= raw (@summarized_daily.collect{|data| [data[:date], data[:average_time]] } || []).to_json %>'
+                         data-medians='<%= raw (@summarized_daily.collect{|data| [data[:date], data[:median_time]] } || []).to_json %>'
+                         data-formatted-values='<%= raw (@summarized_daily.collect{|data| [duration_string(data[:total_count]), duration_string(data[:average_time].to_i), (duration_string(data[:median_time].to_i))]} || []).to_json %>'
+                         data-tick-limit='<%= @maximum_vaxis_tick_2 %>' data-sumarrized-size='<%= @summarized_daily.size %>'
+>
+</div>
+<% end %>

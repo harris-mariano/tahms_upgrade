@@ -1,0 +1,3 @@
+class UserTaskLogsPolicy < HeadlessPolicy
+
+end

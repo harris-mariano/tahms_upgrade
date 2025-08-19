@@ -1,0 +1,46 @@
+<div class="panel panel-default">
+  <div class="panel-heading">
+    <div class='row'>
+      <span class='col-sm-6'>
+        <% count = user_work_log.user_task_logs.count %>
+        <label><%= count %> <%= UserTaskLog.model_name.human(count: count) %></label>
+      </span>
+      <span class='col-sm-6 text-right'>
+        <small id="new-user-task-log">
+          <%= link_to '#', class: 'create btn btn-xs btn-info', data: {link: new_path(model_name: :user_task_log, user_task_log: {user_id: user_work_log.user_id, user_work_log_id: user_work_log.id}, modal: true)} do %>
+          <i class="icon-plus"></i> <%= I18n.t('admin.actions.new.menu') %>
+          <% end %>
+        </small>
+      </span>
+    </div>
+  </div>
+
+  <% unless count.zero? %>
+  <table class="table table-hover">
+    <thead>
+      <tr>
+        <th><%= UserTaskLog.human_attribute_name :id %></th>
+        <th><%= UserTaskLog.human_attribute_name :task_start %></th>
+        <th><%= UserTaskLog.human_attribute_name :task_end %></th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% user_work_log.user_task_logs.each do |user_task_log|%>
+      <tr>
+        <th scope="row"><%= link_to user_task_log.id, show_path(model_name: :user_task_log, id: user_task_log.id) %></th>
+        <td><%= user_task_log.task_start.strftime("%m-%d-%Y %H:%M:%S") if user_task_log.task_start %></td>
+        <td><%= user_task_log.task_end.strftime("%m-%d-%Y %H:%M:%S") if user_task_log.task_end %></td>
+        <td>
+          <% title = [user_task_log.category.try(:name), (user_task_log.action.try(:name)), (user_task_log.game.try(:name))] %>
+          <% data  = { toggle: :tooltip, placement: :right, title: title.join('<br/>'), html: true }%>
+          <%= link_to show_path(model_name: :user_task_log, id: user_task_log.id), class: 'btn btn-xs btn-default', data: data do %>
+          <i class="icon-info-sign"></i>
+          <% end %>
+        </td>
+      </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <% end %>
+</div>

@@ -1,0 +1,85 @@
+<%= stylesheet_link_tag 'rails_admin/rails_admin_custom'%>
+
+<div id="accomplishment-statistics-containment-div">
+  <%= form_tag(rails_admin.accomplishment_statistics_path, method: :post, class: "form-horizontal dual-filter-export-form", id: "accomplishment-statistics-filter") do -%>
+  <div class="well">
+    <div class="filter form-search hidden-form-contents">
+      <%= hidden_field_tag :submitted, 1 %>
+
+      <div class="col-md-12 date-collect">
+        <div class="col-md-6">
+          <%= render partial: 'from_to_selector' %>
+        </div>
+        <div class="col-md-6">
+          <%= render partial: 'filter_branch', locals: { include_blank: I18n.t('labels.all_model', model_name: Branch.model_name.human), branches: Branch.all.map{|branch| [branch.name, branch.id]} } %>
+        </div>
+      </div>
+      <br />
+      <hr />
+      <br />
+      <%= render partial: 'filter_user_and_team' %>
+    </div>
+    <hr/>
+    <div class=".col-md-12">
+      <p class="text-center">
+        <button class="btn btn-primary form-submit" type="submit" data-method="URL" data-url="<%= rails_admin.accomplishment_statistics_path %>">
+          <i class="icon-white icon-refresh"></i> <%= t("actions.refresh") %>
+        </button>
+        <%= link_to "<i class='icon-remove'></i> #{I18n.t('actions.clear')}".html_safe, rails_admin.accomplishment_statistics_path(clear: "true"), {method: :post, class: "btn btn-default"} %>
+        <button class="btn btn-warning" type="submit" data-method="URL" data-url="<%= rails_admin.accomplishment_statistics_path(format: "csv") %>">
+          <i class="icon-white icon-download"></i> <%= t("actions.export") %>
+        </button>
+      </p>
+    </div>
+    <hr>
+    <% if params[:submitted].present? %>
+      <% if @targets.blank? %>
+        <p class='bg-info'><%= t("messages.viewing_for_all_users") %></p>
+      <% else %>
+        <p class="bg-info"><%= t("messages.viewing_for_user", user: @targets.pluck(:name).join(', ')) %></p>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div>
+    <% if @errors.empty? %>
+      <table class="table table-condensed table-hover statistics-table">
+        <% Admin::Fields::Accomplishments::TYPES.each do |type| %>
+        <thead>
+          <tr>
+            <% Admin::Fields::Accomplishments::MAIN_CATEGORIES.each_with_index do |field, index| %>
+            <th class="col-sm-<%= index.zero? ? "6" : "2" %>">
+              <%= (t("labels.#{(field == "count" && Admin::Fields::Accomplishments::ZERO_SUMMARY_TYPE == type) ? "work_#{field}" : field}")).titleize %>&nbsp;
+              <%= "<i class='fa fa-question-circle' title='#{t("labels.summary_time_work_count")}'></i>".html_safe if field == "average_time"%>
+            </th>
+            <% end %>
+          </tr>
+        </thead>
+        <tbody class="<%= accomp_table_color(type) %> hidden-form-contents">
+          <% @objects[type].each do |item| %>
+          <tr class="<%= 'table-total' if item[:for] == Admin::Fields::TOTAL %> <%= 'work_trs' if type == Admin::Fields::Accomplishments::WORK_SUMMARY_TYPE %>">
+            <td data-value="<%= item[:key] %>">
+              <%= check_box_tag("action_id[]", item[:id], is_action_checked(item[:id]), id: "action_id_#{item[:id]}", class: "action_ids_selection") if item[:id] && type == Admin::Fields::Accomplishments::WORK_SUMMARY_TYPE %>&nbsp;
+              <%= item[:key] %>
+            </td>
+            <td data-value="<%= item[:summary_time] %>"><%= duration_string(item[:summary_time] || 0) %></td>
+            <td data-value="<%= item[:average_time] %>"><%= duration_string((item[:average_time] || 0).to_i) %></td>
+            <td data-value="<%= item[:count] %>"><%= item[:count] || 0 %></td>
+          </tr>
+          <% end %>
+        </tbody>
+        <% end %>
+      </table>
+    <% else %>
+      <% @errors.each do |error| %>
+      <div class="alert alert-warning" role="alert">
+        <%= error %>
+      </div>
+      <% end %>
+    <% end %>
+  </div>
+
+  <% end -%>
+</div>
+
+<%= render partial: 'date_script'%>

@@ -1,0 +1,12 @@
+<% if @time_sums.present? %>
+  <%= CSV.generate_line(["#{t('activerecord.attributes.user.employee_number')}", "#{t('activerecord.attributes.user.name')}", "#{t('activerecord.models.branch.one')}", "#{t('activerecord.models.user_team.one')}", "#{t('activerecord.models.company.one')}", "#{t('activerecord.models.game.one')}", "#{t('labels.work_logs_ratio.task_time')}", "#{t('labels.work_logs_ratio.total_work_ratio')}", "#{t('labels.work_logs_ratio.work_time')}"]).html_safe -%>
+  <% @time_sums.each do |ids, task_time| %>
+    <% user_id, game_id = ids %>
+    <% user = @users.select{ |user| user.id == user_id }[0] %>
+    <% game = @games.select{ |game| game.id == game_id }[0] %>
+    <% total_work = @user_time_sums[user_id] %>
+    <%= CSV.generate_line([("#{user.employee_number}".presence || '---'), "#{user.name}", ("#{user.branch.try(:name)}".presence || '---'), ("#{user.user_team.try(:name)}".presence || '---'), ("#{game.try(:company).try(:name)}".presence || '---'), ("#{game.try(:name)}".presence || '---'), "#{task_time}", "#{(task_time.to_f / total_work).round(6)}", "#{total_work}"]).html_safe -%>
+  <% end %>
+<% else %>
+  <%= CSV.generate_line(["#{I18n.t('messages.no_items_found')}"]).html_safe -%>
+<% end %>

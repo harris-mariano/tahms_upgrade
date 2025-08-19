@@ -1,0 +1,8 @@
+$("#task_area_log").html("<%= escape_javascript(render(:partial => "task_logs")) %>");
+$("#average-times-for-user").html("<%= escape_javascript(render(:partial => "average_times")) %>");
+
+$('.pagination a').on("click", function() {
+	$('#loading_msg').html('Page is loading...');
+	$.getScript(this.href);
+	return false;
+});

@@ -1,0 +1,351 @@
+en:
+  project_title: "TAHMS v.4.2.3"
+  project_title_no_version: "TAHMS"
+  project_version: "4.2.3"
+
+  date:
+    formats:
+      long: "%Y/%m/%d"
+  time:
+    formats:
+      long: "%Y/%m/%d %H:%M:%S"
+
+  # MESSAGES
+  messages:
+    action_has_already_completed: "%{action} has already been ended before!"
+    already_ended_number_of_work: "You already have %{count} ended work for today."
+    an_error_happened:            "An error occurred. Please try again."
+    an_error_occured:             "An error occurred."
+    auto_end_time_notice:         "Unattended tasks will automatically end after this time. (HH:MM)"
+
+    cannot_be_greater_than: "First element cannot be greater than second element"
+    cannot_delete_admin:    "Cannot Delete Administrator"
+    cannot_find_manual:     "The manual you are looking is not available right now."
+    click_to_edit:          "Click text to edit comment."
+    click_to_edit_comment:  "Click to edit."
+
+    contact_admin:          "Note: Please contact the administrator or your manager for detail changes."
+    continue_current_work:  "Welcome back! You selected to continue your current work."
+    count_items_selected:   "%{count} items selected"
+
+    daily_viewing_error:        "Daily viewing can only show a maximum of 1 month."
+    date_from_to_exceeded_year: "From and to date cannot exceed 12 months."
+    delete_object_prompt:       "Are you sure you want to delete this %{model_name}?"
+    delete_user_group_prompt:   "\n\nUser Group with users can't be deleted."
+    delete_this_task_prompt:    "Are you sure you want to delete this task?"
+    did_not_start_any_task:     "You have not started a task!"
+    does_not_belong:            "does not belong to category"
+    employee_number_too_long: 'is at most 7 digits long'
+
+    end_current_work:   "You selected to end your current work and start a new one"
+    end_previous_work:  "End previous work and start a new one"
+    end_task_prompt:    "Are you sure you want to End Task?"
+    end_work_prompt:    "Are you sure you want to End Work?"
+    edit_time_lock:     "Time allotted to lock a resource when updating."
+
+    item_is_invalid: "%{item} is invalid."
+    invalid_to_date: "Invalid To Date Value!"
+    input_graph_options:      "Please input graph options and click the refresh button to load graph."
+    input_statistics_options: "Please input statistics options and click the refresh button to load data."
+
+    loading_graph: "Loading graph..."
+    log_caught_an_error: "System detected a User Log Error"
+    logout_prompt: "Are you sure you want to Logout?"
+
+    mark_the_log_checked_prompt:  "Are you sure you want to mark the log checked?"
+    monthly_viewing_error:        "Monthly viewing can only show a maximum of 12 months."
+
+    new_manual_announcement:    "A new version of manual has been uploaded!"
+    no_data_for_item_on_range:  "No work data for %{item} for this date range."
+    no_data_for_range:          "No work data for this date range."
+    no_items_found:             "No Items found"
+    no_task_yet:                "No task yet."
+    not_permitted:              'You are not authorized to perform this action.'
+    nothing_selected:           "Nothing selected automatically includes all"
+    notifications_default:      "You currently do not have web notifications enabled on your browser."
+    notifications_granted:      "Notifications are now enabled."
+    notifications_denied:       "Notifications are disabled. Please change your browser's settings in order to receive notifications, in order to be more easily notified by TAHMS."
+
+    is_out_of_bounds: "is not within work time."
+
+    page_is_loading:      "Page is loading..."
+    please_press_select:  "Please click refresh to view table"
+    please_make_sure_its_link: "Please make sure it is a link."
+    please_select_item:   "Please select %{item}"
+    please_try_again: 'Please try again.'
+    plenty_ng_tasks:      "You have %{count} tasks marked as %{status}"
+    problem_ending_previous_work: "ERROR: There was a problem in ending the previous work. Please try again."
+    problem_loading_graphs:     "There seems to be a problem loading the graphs. Please check your internet connection and try again."
+    problem_starting_new_work:  "ERROR: There was a problem in starting a new work. Please try again."
+    pwd_required_if_changing:   "Only required if it is being changed"
+
+    ready_for_work_prompt: "Are you ready to work?"
+    requires_model: 'Requires %{item} Record'
+
+    select_filter: 'Please select filter to show data.'
+    should_be_pdf: "should be PDF"
+    should_be_uploaded: "should be uploaded"
+    start_new_one_prompt: "Are you sure you want to start a new one?"
+    start_working: "Start working!"
+    search_for: Search for %{attributes}
+    similar_record_found: "similar to a user marked for deletion was found. Ask administrator to delete the user if you want to use the user id"
+    someone_updates_record: "%{someone} is currently updating this %{record}. Please reopen after about %{time}"
+
+
+    task_already_checked_by_checker: "The Task has already been checked by %{checker}"
+    task_cant_create_prompt:  "Task cannot be created!"
+    task_cant_be_deleted:     "Task cannot be deleted. Please try again"
+    task_comment_updated:     "Task comment updated."
+    task_created:             "Task was successfully created."
+    task_has_been_checked:    "Task has been checked."
+    task_has_been_deleted:    "Task has been deleted."
+    task_log_passed_mins:     "Your current task log has been running for about %{duration}"
+    task_not_yet_ended:       "There is a current task not yet ended."
+    task_has_been_ended_after_time: "This Work Log has a Task that has ended after that time."
+    task_not_within_work_log: "The current task is not within its parent work log."
+    time_overlaps: "Time overlaps with another record"
+    task_end_before_work_end: "cannot be created since work is already ended. Set the Task End before Work End."
+    total_records_found:      "Total Records Found: %{total}"
+    there_are_unchecked_task: "There are %{count} unchecked tasks."
+
+    user_not_working:   "User has not started working."
+    upload_exceeds_max: "File size exceeds limit(%{size})."
+    upload_file_guide:  "File upload is limited to %{limit}mb each"
+
+    viewing_for_all_users:  "You are viewing for all users."
+    viewing_for_user:       "You are viewing for %{user}."
+    viewing_status_of_item: "You are viewing the work status of %{item}"
+
+    work_in_progress: "A work is in progress!"
+    work_undone_yet:  "A work is still in progress. Are you sure you want to proceed with your actions?"
+    work_log_created: "Work log was successfully created."
+    work_not_ended:   "Previous work has not yet ended!"
+    wrong_user_in_log: "does not match user from work log"
+    work_start_less_task_start: "must be less than task start."
+    work_end_required: "is required."
+    work_end_greater_task_end: "must be greater than your last Task End which is %{task_end}"
+
+    your_task_marked_by:    "Your task has been marked as not good by %{user}"
+    you_are_viewing_tasks:  "You are viewing %{category} tasks."
+
+  # LABELS
+  labels:
+    action:           "action"
+    active:           "active"
+    admin_dashboard:  "admin dashboard"
+    all:              "all"
+    all_as_pdf:       "All as PDF"
+    all_model:        "all %{model_name}"
+    attributes:       "Attributes"
+    average:          "AVE"
+    average_time:     "Average Time"
+    average_time_summary: &average_time_summary "average time"
+    average_time_summary_game_statistics: *average_time_summary
+    average_work_time: "Average work time"
+
+    bar_chart:  "bar chart"
+    blank_time: "BLANK TIME"
+    boost:      "Boost"
+    breakdown_by_game: "Breakdown by Game"
+
+    can_be_edited: "can be edited"
+    chart:            "Chart"
+    check_task_logs:  "Check Task Logs"
+    choose_search_target: "choose search target"
+    company:          "Company"
+    company_total_count: "Company Total Count"
+    company_total_average_time: "Company Total Average Time"
+    continue_work:    "Continue work"
+    count:            "Count"
+    current_status:   "Current Status"
+    current_task:     "Current Task"
+    current_work:     "Current Work"
+    created_by:       "Created by"
+
+    daily_date: "Daily"
+    data_only:  "Data Only"
+    deleted:    '[DELETED] %{name}'
+
+    edit_model: "Edit %{model_name}"
+    en:     "ENGLISH"
+    error:  "error"
+    errors: "errors"
+
+    filters:  "filters"
+    for:      "for"
+    for_date: "for %{date}"
+    forced_end: "This work log was ended forcibly."
+    from:     "from"
+    from_first_to_next: "from %{first} to %{next}"
+
+    game_count: "Games"
+    game_name:  "Game Name"
+    generic:    "Generic"
+    group_by:   "Group by"
+
+    home: "Home"
+    hotkey: "HOTKEY"
+
+    image_only: "Image Only"
+    inactive:   "inactive"
+
+    ja: "日本語"
+
+    locale: "Locale"
+    log_in: "Log In"
+
+    mapping: "Mappings"
+    mark_checked: "Mark Checked"
+    median_time:  "Median Time"
+    monthly_date: "Monthly"
+
+    name: "name"
+    notification_settings:  "Notification Settings"
+    no_current_work:        "No current Work"
+    no_label: "no"
+    notice: "Notice"
+    no_permissions: "No permissions yet"
+
+    own_team: "own team"
+
+    per_page:   "Per Page"
+    pie_chart:  "pie chart"
+    purpose:    "purpose"
+    permission_settings: "Permission"
+    permission_branch_true: "All Branch"
+    permission_branch_false: "Own Branch"
+
+    real_aht:     "REAL AHT"
+    records_for:  "Records for"
+
+    scope:        "Scope"
+    select_model: "select %{model_name}"
+    self:         "self"
+    settings:     "settings"
+    show_average: "Show average"
+    show_users_no_data: "Show users with no data"
+    shortcut_keys:      "Shortcut Keys"
+    someone:      "Someone"
+    sort_by:      "Sort by"
+    status:       "Status"
+    status_ng: "NG Status"
+    status_ok: "OK Status"
+    status_wt: "WT Status"
+    summary: "summary"
+    summary_time: "Summary Time"
+    summary_time_count: "Summary Time &divide; Count"
+    summary_time_work_count: "Summary Time &divide; Work Count"
+
+    task: "task"
+    task_data_per_day:  "Task Date per Day"
+    task_log_status_ng: "NG"
+    task_log_status_ok: "OK"
+    task_log_status_wt: "WT"
+    time_zone_settings: "Timezone Settings"
+    to: "to"
+    today_user_average: "Today User Average"
+    total: "total"
+    total_count: &total_count "total count"
+    total_count_game_statistics: *total_count
+    total_average_time: &total_average_time "Total average time"
+    total_average_time_user_rank: *total_average_time
+    total_login_time:   "TOTAL LOGIN TIME"
+    total_work_time:    "Total work time"
+
+    unread_count: "%{count} unread"
+    user_data: "User Data"
+    user_settings_page: "User Settings Page"
+
+    wait:    "wait"
+    warning: "Warning"
+    wiki:    "WIKI"
+    work:    "Work"
+    work_count: &work_count "Work Count"
+    work_count_sub_category_statistics: *work_count
+
+    work_logs_ratio:
+      task_time: 'Task Time'
+      total_work_ratio: 'Total Work Ratio'
+      work_time: 'Work Time'
+
+    work_started_at: "Work started at"
+    work_status_graphs: "Work Status graphs"
+    work_time_breakdown: "Work Time Breakdown"
+
+    yes_label: "yes"
+    yesterday_team_average: "Yesterday Team Average"
+    yesterday_user_average: "Yesterday User Average"
+
+    branch_time_graph:
+      average:  Average
+      median:   Median
+      total:    Total
+
+    customer_cost_graph:
+      cash_out:       Cash out
+      item_cost:      Average cost
+      item_name:      Game
+      total_cost:     Cost per 1
+      total_count:    Total Count
+      total_duration: Assign Time
+
+    human_cost_scopes:
+      company:      Company
+      game:         Games
+      sub_category: ETC/Rest
+
+  # ACTIONS
+  actions:
+    apply_filters: "Apply Filters"
+
+    cancel: "cancel"
+    check:  "check"
+    clear:  "clear"
+    clear_filters: "Clear Filters"
+    close:  "close"
+    collapse_all: "collapse all"
+
+    delete: "delete"
+    download: "download"
+
+    end_work: "End Work"
+    end_task: "End Task"
+    enable_notifications: "Enable Notifications"
+    export: "export"
+
+    go_to_settings: "go to settings"
+
+    hide_history: "Hide History"
+    hide_all:     "hide all"
+
+    last_month: "last month"
+    logout:     "logout"
+    log_in:     "Log In"
+
+    ok: "Ok"
+
+    refresh:  "refresh"
+    resubmit: "Resubmit"
+
+    save:         "save"
+    save_changes: "Save changes"
+    select_all:   "Select All"
+    select_none:  "Select None"
+    show_all:     "show all"
+    start_task:   "START"
+    start_work:   "Start Work"
+
+    today:      "today"
+    this_month: "this month"
+    this_week:  "this week"
+
+    view_history: "View History"
+    visit:        "visit"
+
+  views:
+    pagination:
+      first: "&laquo; First"
+      last: "Last &raquo;"
+      previous: "&lsaquo; Prev"
+      next: "Next &rsaquo;"
+      truncate: "&hellip;"

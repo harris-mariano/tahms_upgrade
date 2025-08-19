@@ -1,0 +1,9 @@
+<div class='branch_time_graph_data' data-totals='<%= "#{raw (@data_hash.collect{|data| [data[0], data[1][:sum]]} || []).to_json}" %>' data-averages='<%= "#{raw (@data_hash.collect{|data| [data[0], data[1][:average]]} || []).to_json}" %>' data-medians='<%= "#{raw (@data_hash.collect{|data| [data[0], data[1][:median]]} || []).to_json}" %>' data-formatted-values='<%= raw (@data_hash.collect{|data| [duration_string(data[1][:sum].to_i), duration_string(data[1][:average].to_i), (duration_string(data[1][:median].to_i))]} || []).to_json %>' data-hash-size='<%= @data_hash.size %>' data-max-vaxis1='<%= @maximum_vaxis_tick_1 %>' data-max-vaxis2='<%= @maximum_vaxis_tick_2 %>'
+data-vaxis1-string-op1='<%= duration_string @maximum_vaxis_tick_1/4 %>'
+data-vaxis1-string-op2='<%= duration_string @maximum_vaxis_tick_1/2 %>'  
+data-vaxis1-string-op3='<%= duration_string ((3 * @maximum_vaxis_tick_1)/4) %>'
+data-vaxis1-string-op4='<%= duration_string @maximum_vaxis_tick_1 %>'
+data-vaxis2-string-op1='<%= duration_string @maximum_vaxis_tick_2/4 %>'
+data-vaxis2-string-op2='<%= duration_string @maximum_vaxis_tick_2/2 %>'  
+data-vaxis2-string-op3='<%= duration_string ((3 * @maximum_vaxis_tick_2)/4) %>'
+data-vaxis2-string-op4='<%= duration_string @maximum_vaxis_tick_2 %>'></div>
